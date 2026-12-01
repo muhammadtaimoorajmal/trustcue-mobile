@@ -106,5 +106,147 @@ void main() {
         expect(bytes.isNotEmpty, isTrue);
       },
     );
+
+    test('Module 72: normalizes BiDi marks, NBSP, Euro symbol, smart quotes, and strips control chars', () async {
+      final data = ExportReportData(
+        reportId: 'tc-pdf-m72-unicode-${"x" * 40}',
+        analyzedAt: DateTime.utc(2026, 12, 1, 10, 0, 0),
+        exportedAt: DateTime.utc(2026, 12, 1, 12, 0, 0),
+        inputSource: InputSource.messageText,
+        hasAiAnalysis: true,
+        aiProvider: 'Groq™',
+        aiModel: 'llama-3.3-70b-versatile',
+        outcomeState: AssessmentOutcomeState.indicatorsDetected,
+        outcomeSummary:
+            '\u200ESummary:\u00A0“Pay\u202F€250\u200B now\u2014urgent…”\u200F',
+        findings: const [
+          ExportFindingItem(
+            category: 'investment_or_return_promises',
+            origin: FindingOrigin.localRule,
+            producerId: 'rule.investment.guaranteed_return',
+            explanation: 'Claimed “risk‑free” • rapid €500 payout\u0007.',
+            evidenceQuotes: ['“Earn €500” — act now…'],
+          ),
+        ],
+        limitations: const ['Evaluates English patterns only…'],
+        suggestedActions: const ['Verify\u00A0through official bank'],
+        reviewedText: '\uFEFFHello\u200E, pay €250\u200B at https://example.test/claim?id=1234567890',
+        isCloudSummaryOnly: false,
+      );
+
+      expect(PdfExportBuilder.canRenderFaithfully(data), isTrue);
+      final bytes = await PdfExportBuilder.buildPdf(data);
+      expect(bytes.isNotEmpty, isTrue);
+      expect(latin1.decode(bytes.sublist(0, 5)), '%PDF-');
+    });
+
+    test('Module 72: handles multi-page PDF pagination cleanly with many findings without overflow', () async {
+      final findings = List<ExportFindingItem>.generate(
+        18,
+        (i) => ExportFindingItem(
+          category: 'category_with_long_name_for_layout_audit_$i',
+          origin: i.isEven ? FindingOrigin.localRule : FindingOrigin.remoteAi,
+          producerId: 'rule.audit.long_producer_identifier_$i',
+          explanation:
+              'Detailed multi-sentence explanation #$i verifying clean A4 wrapping, margin alignment, and multi-page header/footer continuation across page boundaries.',
+          evidenceQuotes: ['Excerpt #$i: urgent request to verify account'],
+        ),
+      );
+
+      final data = ExportReportData(
+        reportId: 'tc-pdf-m72-multipage',
+        analyzedAt: DateTime.utc(2026, 12, 1, 10, 0, 0),
+        exportedAt: DateTime.utc(2026, 12, 1, 12, 0, 0),
+        inputSource: InputSource.screenshot,
+        hasAiAnalysis: true,
+        aiProvider: 'Groq',
+        aiModel: 'llama-3.3-70b-versatile',
+        outcomeState: AssessmentOutcomeState.indicatorsDetected,
+        outcomeSummary: 'Multi-page export stress verification report.',
+        findings: findings,
+        limitations: const ['Evaluates observable patterns only.'],
+        suggestedActions: const ['Verify independently before responding.'],
+        reviewedText: List<String>.filled(
+          12,
+          'Sample reviewed text line for monospace layout wrapping.',
+        ).join('\n'),
+      );
+
+      final bytes = await PdfExportBuilder.buildPdf(data);
+      final decoded = latin1.decode(bytes, allowInvalid: true);
+      expect(bytes.length, greaterThan(2000));
+      expect(decoded.startsWith('%PDF-'), isTrue);
+    });
+
+    test('Module 72: normalizes BiDi marks, NBSP, Euro symbol, smart quotes, and strips control chars', () async {
+      final data = ExportReportData(
+        reportId: 'tc-pdf-m72-unicode-${"x" * 40}',
+        analyzedAt: DateTime.utc(2026, 12, 1, 10, 0, 0),
+        exportedAt: DateTime.utc(2026, 12, 1, 12, 0, 0),
+        inputSource: InputSource.messageText,
+        hasAiAnalysis: true,
+        aiProvider: 'Groq™',
+        aiModel: 'llama-3.3-70b-versatile',
+        outcomeState: AssessmentOutcomeState.indicatorsDetected,
+        outcomeSummary:
+            '\u200ESummary:\u00A0“Pay\u202F€250\u200B now\u2014urgent…”\u200F',
+        findings: const [
+          ExportFindingItem(
+            category: 'investment_or_return_promises',
+            origin: FindingOrigin.localRule,
+            producerId: 'rule.investment.guaranteed_return',
+            explanation: 'Claimed “risk‑free” • rapid €500 payout\u0007.',
+            evidenceQuotes: ['“Earn €500” — act now…'],
+          ),
+        ],
+        limitations: const ['Evaluates English patterns only…'],
+        suggestedActions: const ['Verify\u00A0through official bank'],
+        reviewedText: '\uFEFFHello\u200E, pay €250\u200B at https://example.test/claim?id=1234567890',
+        isCloudSummaryOnly: false,
+      );
+
+      expect(PdfExportBuilder.canRenderFaithfully(data), isTrue);
+      final bytes = await PdfExportBuilder.buildPdf(data);
+      expect(bytes.isNotEmpty, isTrue);
+      expect(latin1.decode(bytes.sublist(0, 5)), '%PDF-');
+    });
+
+    test('Module 72: handles multi-page PDF pagination cleanly with many findings without overflow', () async {
+      final findings = List<ExportFindingItem>.generate(
+        18,
+        (i) => ExportFindingItem(
+          category: 'category_with_long_name_for_layout_audit_$i',
+          origin: i.isEven ? FindingOrigin.localRule : FindingOrigin.remoteAi,
+          producerId: 'rule.audit.long_producer_identifier_$i',
+          explanation:
+              'Detailed multi-sentence explanation #$i verifying clean A4 wrapping, margin alignment, and multi-page header/footer continuation across page boundaries.',
+          evidenceQuotes: ['Excerpt #$i: urgent request to verify account'],
+        ),
+      );
+
+      final data = ExportReportData(
+        reportId: 'tc-pdf-m72-multipage',
+        analyzedAt: DateTime.utc(2026, 12, 1, 10, 0, 0),
+        exportedAt: DateTime.utc(2026, 12, 1, 12, 0, 0),
+        inputSource: InputSource.screenshot,
+        hasAiAnalysis: true,
+        aiProvider: 'Groq',
+        aiModel: 'llama-3.3-70b-versatile',
+        outcomeState: AssessmentOutcomeState.indicatorsDetected,
+        outcomeSummary: 'Multi-page export stress verification report.',
+        findings: findings,
+        limitations: const ['Evaluates observable patterns only.'],
+        suggestedActions: const ['Verify independently before responding.'],
+        reviewedText: List<String>.filled(
+          12,
+          'Sample reviewed text line for monospace layout wrapping.',
+        ).join('\n'),
+      );
+
+      final bytes = await PdfExportBuilder.buildPdf(data);
+      final decoded = latin1.decode(bytes, allowInvalid: true);
+      expect(bytes.length, greaterThan(2000));
+      expect(decoded.startsWith('%PDF-'), isTrue);
+    });
   });
 }

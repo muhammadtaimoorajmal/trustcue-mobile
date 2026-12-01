@@ -36,27 +36,61 @@ class PdfExportBuilder {
     return checkUnsupportedScript(data) == null;
   }
 
-  /// Checks whether a single string contains any characters that cannot be faithfully rendered
-  /// in Type-1 PDF fonts.
+  static const Set<int> _ignorableFormatRunes = <int>{
+    0x200B, // Zero-width space
+    0x200C, // Zero-width non-joiner
+    0x200D, // Zero-width joiner
+    0x200E, // Left-to-right mark
+    0x200F, // Right-to-left mark
+    0x202A, // LRE
+    0x202B, // RLE
+    0x202C, // PDF
+    0x202D, // LRO
+    0x202E, // RLO
+    0x2060, // Word joiner
+    0x2066, // LRI
+    0x2067, // RLI
+    0x2068, // FSI
+    0x2069, // PDI
+    0xFEFF, // BOM
+  };
+
+  static const Map<int, String> _asciiFallbackMap = <int, String>{
+    0x00A0: ' ', // NBSP
+    0x2007: ' ', // Figure space
+    0x202F: ' ', // Narrow NBSP
+    0x2018: "'",
+    0x2019: "'",
+    0x201A: "'",
+    0x2039: '<',
+    0x203A: '>',
+    0x201C: '"',
+    0x201D: '"',
+    0x201E: '"',
+    0x2010: '-',
+    0x2011: '-',
+    0x2012: '-',
+    0x2013: '-',
+    0x2014: '-',
+    0x2015: '-',
+    0x2212: '-',
+    0x2022: '*',
+    0x2023: '*',
+    0x25AA: '*',
+    0x25CF: '*',
+    0x2026: '...',
+    0x20AC: 'EUR',
+    0x2122: '(TM)',
+  };
+
+  /// Checks whether a single string contains only Latin-1/ASCII or supported
+  /// typographical characters that can render faithfully in standard PDF fonts.
   static bool isStringSupported(String text) {
     for (final rune in text.runes) {
       if (rune <= 255) continue;
-      // Allow common typographical punctuation with standard ASCII mappings
-      switch (rune) {
-        case 0x2018: // ‘
-        case 0x2019: // ’
-        case 0x201A: // ‚
-        case 0x201C: // “
-        case 0x201D: // ”
-        case 0x201E: // „
-        case 0x2013: // –
-        case 0x2014: // —
-        case 0x2022: // •
-        case 0x2026: // …
-          continue;
-        default:
-          return false;
-      }
+      if (_ignorableFormatRunes.contains(rune)) continue;
+      if (_asciiFallbackMap.containsKey(rune)) continue;
+      return false;
     }
     return true;
   }
@@ -64,6 +98,11 @@ class PdfExportBuilder {
   /// Returns a detailed explanation if [data] contains non-Latin scripts that would cause
   /// content loss in PDF, or null if the report can be rendered faithfully.
   static String? checkUnsupportedScript(ExportReportData data) {
+    if (!isStringSupported(data.reportId) ||
+        (data.aiProvider != null && !isStringSupported(data.aiProvider!)) ||
+        (data.aiModel != null && !isStringSupported(data.aiModel!))) {
+      return 'PDF export is unavailable because report metadata contains unsupported non-Latin script. Please export as Plain Text (.txt) for full, complete, and unredacted fidelity.';
+    }
     if (!isStringSupported(data.outcomeSummary)) {
       return 'PDF export is unavailable because the summary contains unsupported non-Latin script (such as Urdu or emojis). Please export as Plain Text (.txt) for full, complete, and unredacted fidelity.';
     }
@@ -154,32 +193,40 @@ class PdfExportBuilder {
       ),
       child: pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              pw.Text(
-                'TRUSTCUE SCAM ANALYSIS REPORT',
-                style: pw.TextStyle(
-                  fontSize: 14,
-                  fontWeight: pw.FontWeight.bold,
-                  color: PdfColors.blueGrey900,
+          pw.Expanded(
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text(
+                  'TRUSTCUE SCAM ANALYSIS REPORT',
+                  style: pw.TextStyle(
+                    fontSize: 14,
+                    fontWeight: pw.FontWeight.bold,
+                    color: PdfColors.blueGrey900,
+                  ),
                 ),
-              ),
-              pw.Text(
-                'Automated On-Device Evidence & Threat Pattern Assessment',
-                style: const pw.TextStyle(
-                  fontSize: 8,
-                  color: PdfColors.blueGrey600,
+                pw.Text(
+                  'Automated On-Device Evidence & Threat Pattern Assessment',
+                  style: const pw.TextStyle(
+                    fontSize: 8,
+                    color: PdfColors.blueGrey600,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-          pw.Text(
-            _sanitizeForPdf(urduNotice),
-            style: const pw.TextStyle(
-              fontSize: 6.5,
-              color: PdfColors.blueGrey500,
+          pw.SizedBox(width: 12),
+          pw.ConstrainedBox(
+            constraints: const pw.BoxConstraints(maxWidth: 190),
+            child: pw.Text(
+              _sanitizeForPdf(urduNotice),
+              textAlign: pw.TextAlign.right,
+              style: const pw.TextStyle(
+                fontSize: 6.5,
+                color: PdfColors.blueGrey500,
+              ),
             ),
           ),
         ],
@@ -232,15 +279,19 @@ class PdfExportBuilder {
         children: [
           pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text(
-                'Report ID: ${data.reportId}',
-                style: pw.TextStyle(
-                  fontSize: 8.5,
-                  fontWeight: pw.FontWeight.bold,
-                  color: PdfColors.grey800,
+              pw.Expanded(
+                child: pw.Text(
+                  'Report ID: ${_sanitizeForPdf(data.reportId)}',
+                  style: pw.TextStyle(
+                    fontSize: 8.5,
+                    fontWeight: pw.FontWeight.bold,
+                    color: PdfColors.grey800,
+                  ),
                 ),
               ),
+              pw.SizedBox(width: 8),
               pw.Container(
                 padding: const pw.EdgeInsets.symmetric(
                   horizontal: 8,
@@ -378,17 +429,21 @@ class PdfExportBuilder {
                 children: [
                   pw.Row(
                     mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text(
-                        '#$index ${_sanitizeForPdf(finding.category)}',
-                        style: pw.TextStyle(
-                          fontSize: 9,
-                          fontWeight: pw.FontWeight.bold,
-                          color: PdfColors.blueGrey900,
+                      pw.Expanded(
+                        child: pw.Text(
+                          '#$index ${_sanitizeForPdf(finding.category)}',
+                          style: pw.TextStyle(
+                            fontSize: 9,
+                            fontWeight: pw.FontWeight.bold,
+                            color: PdfColors.blueGrey900,
+                          ),
                         ),
                       ),
+                      pw.SizedBox(width: 8),
                       pw.Text(
-                        '$originLabel (${finding.producerId})',
+                        _sanitizeForPdf('$originLabel (${finding.producerId})'),
                         style: const pw.TextStyle(
                           fontSize: 7.5,
                           color: PdfColors.grey600,
@@ -545,10 +600,11 @@ class PdfExportBuilder {
                     pw.SizedBox(height: 4),
                     pw.Text(
                       _sanitizeForPdf(data.reviewedText!),
-                      style: const pw.TextStyle(
+                      style: pw.TextStyle(
+                        font: pw.Font.courier(),
                         fontSize: 8,
                         color: PdfColors.grey900,
-                        lineSpacing: 1.3,
+                        lineSpacing: 1.35,
                       ),
                     ),
                   ],
@@ -613,44 +669,34 @@ class PdfExportBuilder {
         '${utc.second.toString().padLeft(2, '0')} UTC';
   }
 
-  /// Maps common typographical punctuation to Latin-1/ASCII for PDF Type-1 font rendering.
+  /// Normalizes invisible formatting marks and typographical symbols into
+  /// Latin-1/ASCII for safe Type-1 PDF font rendering.
   static String _sanitizeForPdf(String text) {
     final sb = StringBuffer();
 
     for (final rune in text.runes) {
-      if (rune <= 255) {
-        sb.writeCharCode(rune);
-      } else {
-        // Map common high-code-point typographical punctuation to ASCII
-        switch (rune) {
-          case 0x2018: // ‘
-          case 0x2019: // ’
-          case 0x201A: // ‚
-            sb.write("'");
-            break;
-          case 0x201C: // “
-          case 0x201D: // ”
-          case 0x201E: // „
-            sb.write('"');
-            break;
-          case 0x2013: // –
-          case 0x2014: // —
-            sb.write('-');
-            break;
-          case 0x2022: // •
-            sb.write('*');
-            break;
-          case 0x2026: // …
-            sb.write('...');
-            break;
-          default:
-            throw UnsupportedPdfScriptException(
-              'Encountered unrenderable character U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} in PDF export. '
-              'Standard PDF typography cannot faithfully render this character without data corruption. '
-              'Please export as Plain Text (.txt) for 100% complete, lossless fidelity.',
-            );
-        }
+      if (_ignorableFormatRunes.contains(rune)) {
+        continue;
       }
+      final mapped = _asciiFallbackMap[rune];
+      if (mapped != null) {
+        sb.write(mapped);
+        continue;
+      }
+      if (rune <= 255) {
+        // Strip non-printable ASCII control characters except tab/LF/CR.
+        if ((rune < 0x20 && rune != 0x09 && rune != 0x0A && rune != 0x0D) ||
+            rune == 0x7F) {
+          continue;
+        }
+        sb.writeCharCode(rune);
+        continue;
+      }
+      throw UnsupportedPdfScriptException(
+        'Encountered unrenderable character U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} in PDF export. '
+        'Standard PDF typography cannot faithfully render this character without data corruption. '
+        'Please export as Plain Text (.txt) for 100% complete, lossless fidelity.',
+      );
     }
 
     return sb.toString();
