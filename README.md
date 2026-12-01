@@ -15,7 +15,7 @@
 
 ---
 
-## Project Progress (Modules 01–75 Verified; Phase 8 Signed Off)
+## Project Progress (Modules 01–76 Verified; Phase 9 Active)
 
 TrustCue follows a bounded 100-module engineering roadmap across three active development branches (`frontend`, `backend`, `database`):
 
@@ -37,6 +37,8 @@ TrustCue follows a bounded 100-module engineering roadmap across three active de
   - **Module 73:** Verified Privacy Center retention automation (`days30`/`days60`/`days90`), guest-scoped startup pruning (`account_id IS NULL`), cache cleanup, and isolated guest wipes.
   - **Module 74:** Verified permanent account deletion end-to-end across PostgreSQL 16 cascade tests (`profiles`, `ai_usage_quotas`, `ai_quota_reservations`, `synced_reports`), strict post-Admin-delete backend `AppState` cleanup, local SQLite guest preservation & fail-closed abort on upstream `401`/`500`, live `Vivo V2207` modal flow, and `docs/privacy/account_deletion.html` fallback.
   - **Module 75 (Phase 8 Sign-Off):** Locked down `AndroidManifest.xml` (`allowBackup="false"`, `usesCleartextTraffic="false"`, `backup_rules.xml`, `data_extraction_rules.xml`), wired startup stale-export pruning, and verified non-debuggable `/data/data/` & backup exclusion on `Vivo V2207`.
+- **Phase 9 — Accessibility, Usability, Localization & Design Polish (Modules 76–82, Active):**
+  - **Module 76:** Completed Google TalkBack & widget semantics audit across Home, Input, Analysis, History, Account, and Privacy Center (`Semantics(header: true)`, `Semantics(liveRegion: true)`, labeled selection checkboxes, `Profile avatar` exclusion, non-wrapping Account email layout).
 
 ---
 
