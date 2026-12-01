@@ -39,6 +39,7 @@ class ReportSyncService {
   final CloudReportSummaryCodec summaryCodec;
 
   DateTime? _lastSyncTime;
+  String? _activeAccountId;
   bool _isSyncing = false;
 
   ReportSyncService({
@@ -50,6 +51,12 @@ class ReportSyncService {
 
   DateTime? get lastSyncTime => _lastSyncTime;
   bool get isSyncing => _isSyncing;
+
+  /// Clears in-memory sync cursor and session tracking upon sign-out or account switch.
+  void resetSessionState() {
+    _lastSyncTime = null;
+    _activeAccountId = null;
+  }
 
   /// Executes a full synchronization cycle (push pending local changes, pull remote tombstones/updates).
   Future<Result<SyncCycleResult>> synchronize({
@@ -79,6 +86,11 @@ class ReportSyncService {
     }
 
     _isSyncing = true;
+
+    if (_activeAccountId != null && _activeAccountId != accountId) {
+      _lastSyncTime = null;
+    }
+    _activeAccountId = accountId;
 
     try {
       // 1. Collect pending uploads and pending tombstones
@@ -235,15 +247,22 @@ class ReportSyncService {
     String? accountId,
   }) async {
     if (!enabled && purgeCloud && accountId != null) {
-      await purgeCloudBackups(accountId: accountId);
+      final purgeRes = await purgeCloudBackups(accountId: accountId);
+      if (purgeRes.isFailure) {
+        return Result.failure(purgeRes.failureOrNull!);
+      }
     }
 
     final updateRes = await accountApiClient.updateProfile(
       syncEnabled: enabled,
     );
     if (updateRes.isSuccess && enabled && accountId != null) {
-      // Trigger initial sync upon enabling
-      await synchronize(accountId: accountId, syncEnabled: true);
+      // Trigger initial sync upon enabling using authoritative server syncGeneration
+      await synchronize(
+        accountId: accountId,
+        syncEnabled: true,
+        syncGeneration: updateRes.valueOrNull!.syncGeneration,
+      );
     }
     return updateRes;
   }

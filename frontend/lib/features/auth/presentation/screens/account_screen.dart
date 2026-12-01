@@ -394,9 +394,19 @@ class AccountScreen extends GetView<AuthController> {
                           value: syncEnabled,
                           onChanged: isSyncing
                               ? null
-                              : (val) {
+                              : (val) async {
                                   if (val) {
-                                    controller.toggleCloudSync(true);
+                                    final ok = await controller.toggleCloudSync(
+                                      true,
+                                    );
+                                    if (!ok &&
+                                        controller.syncError.value != null) {
+                                      Get.snackbar(
+                                        'Sync Unavailable',
+                                        controller.syncError.value!,
+                                        snackPosition: SnackPosition.BOTTOM,
+                                      );
+                                    }
                                   } else {
                                     _showDisableSyncDialog(context);
                                   }
@@ -1422,7 +1432,18 @@ class AccountScreen extends GetView<AuthController> {
           OutlinedButton(
             onPressed: () async {
               Get.back();
-              await controller.toggleCloudSync(false, purgeCloud: false);
+              final ok = await controller.toggleCloudSync(
+                false,
+                purgeCloud: false,
+              );
+              if (!ok) {
+                Get.snackbar(
+                  'Cloud Backup Update Failed',
+                  controller.syncError.value ??
+                      'Unable to turn off cloud backup. Please try again.',
+                  snackPosition: SnackPosition.BOTTOM,
+                );
+              }
             },
             child: const Text('Keep Cloud Copies'),
           ),
@@ -1432,7 +1453,24 @@ class AccountScreen extends GetView<AuthController> {
             ),
             onPressed: () async {
               Get.back();
-              await controller.toggleCloudSync(false, purgeCloud: true);
+              final ok = await controller.toggleCloudSync(
+                false,
+                purgeCloud: true,
+              );
+              if (ok) {
+                Get.snackbar(
+                  'Cloud Backups Deleted',
+                  'Cloud report summaries have been erased. Local reports remain intact.',
+                  snackPosition: SnackPosition.BOTTOM,
+                );
+              } else {
+                Get.snackbar(
+                  'Cloud Purge Failed',
+                  controller.syncError.value ??
+                      'Unable to delete cloud copies. Please try again.',
+                  snackPosition: SnackPosition.BOTTOM,
+                );
+              }
             },
             child: const Text('Delete Cloud Copies'),
           ),
@@ -1463,6 +1501,13 @@ class AccountScreen extends GetView<AuthController> {
                 Get.snackbar(
                   'Cloud Backups Deleted',
                   'Cloud report summaries have been erased. Local reports remain intact.',
+                  snackPosition: SnackPosition.BOTTOM,
+                );
+              } else {
+                Get.snackbar(
+                  'Cloud Purge Failed',
+                  controller.syncError.value ??
+                      'Unable to delete cloud backups. Please try again.',
                   snackPosition: SnackPosition.BOTTOM,
                 );
               }

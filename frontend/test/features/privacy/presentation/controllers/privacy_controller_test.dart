@@ -202,5 +202,44 @@ void main() {
         expect(testCtrl.isLoading.value, isFalse);
       },
     );
+
+    test('toggleCloudSync with purgeCloud=true fails safely when syncService is missing', () async {
+      final fakeAuth = FakeAuthRepository();
+      final user = AuthUser(
+        id: 'acc-no-sync-svc',
+        email: 'user@example.com',
+        emailVerified: true,
+      );
+      fakeAuth.setStatus(AuthStatus.authenticated, user: user);
+
+      final authController = AuthController(authRepository: fakeAuth);
+      authController.user.value = user;
+      authController.status.value = AuthStatus.authenticated;
+
+      final ok = await authController.toggleCloudSync(false, purgeCloud: true);
+      expect(ok, isFalse);
+      expect(authController.syncError.value, contains('unavailable'));
+    });
+
+    test(
+      'toggleCloudSync with purgeCloud=true fails safely when syncService is missing',
+      () async {
+        final fakeAuth = FakeAuthRepository();
+        final user = AuthUser(
+          id: 'acc-no-sync-svc',
+          email: 'user@example.com',
+          emailVerified: true,
+        );
+        fakeAuth.setStatus(AuthStatus.authenticated, user: user);
+
+        final authController = AuthController(authRepository: fakeAuth);
+        authController.user.value = user;
+        authController.status.value = AuthStatus.authenticated;
+
+        final ok = await authController.toggleCloudSync(false, purgeCloud: true);
+        expect(ok, isFalse);
+        expect(authController.syncError.value, contains('unavailable'));
+      },
+    );
   });
 }

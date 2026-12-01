@@ -71,12 +71,17 @@ class AuthController extends GetxController {
       final newUser = authRepository.currentUser;
       if (user.value?.id != newUser?.id) {
         profile.value = null;
+        lastSyncTime.value = null;
+        syncError.value = null;
+        _effectiveSyncService?.resetSessionState();
       }
       user.value = newUser;
       if (newStatus == AuthStatus.authenticated) {
         await fetchProfile();
       } else {
         profile.value = null;
+        lastSyncTime.value = null;
+        syncError.value = null;
       }
       if (newStatus == AuthStatus.recoverySession) {
         if (Get.currentRoute != AppRoutes.authResetPassword) {
@@ -280,11 +285,17 @@ class AuthController extends GetxController {
   Future<void> signOut({bool global = false}) async {
     profile.value = null;
     user.value = null;
+    lastSyncTime.value = null;
+    syncError.value = null;
+    isSyncing.value = false;
+    isPurgingSync.value = false;
+    _effectiveSyncService?.resetSessionState();
     await authRepository.signOut(global: global);
     status.value = authRepository.currentStatus;
     user.value = authRepository.currentUser;
     if (status.value != AuthStatus.authenticated) {
       profile.value = null;
+      lastSyncTime.value = null;
     }
   }
 
@@ -323,6 +334,11 @@ class AuthController extends GetxController {
         return false;
       }
     } else {
+      if (purgeCloud) {
+        isSyncing.value = false;
+        syncError.value = 'Sync service unavailable to purge cloud backups.';
+        return false;
+      }
       final res = await accountApiClient.updateProfile(syncEnabled: enabled);
       isSyncing.value = false;
       if (res.isSuccess) {

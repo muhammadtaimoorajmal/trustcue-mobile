@@ -18,6 +18,8 @@ import 'package:trustcue_mobile/features/auth/presentation/controllers/auth_cont
 import 'package:trustcue_mobile/features/auth/presentation/screens/account_screen.dart';
 import 'package:trustcue_mobile/features/input/domain/models/input_source.dart';
 import 'package:trustcue_mobile/features/input/domain/models/text_snapshot.dart';
+import 'package:trustcue_mobile/features/reports/data/services/report_sync_service.dart';
+import 'package:trustcue_mobile/features/reports/data/services/sync_api_client.dart';
 import 'package:trustcue_mobile/features/reports/domain/contracts/local_report_repository.dart';
 import 'package:trustcue_mobile/features/reports/domain/models/saved_report.dart';
 
@@ -32,7 +34,9 @@ void main() {
     late AuthUser testUser;
     String? currentDisplayName;
     bool syncEnabledState = false;
+    int syncGenerationState = 1;
     bool deleteAccountCalled = false;
+    bool syncPurgeCalled = false;
 
     setUp(() {
       Get.testMode = true;
@@ -42,7 +46,9 @@ void main() {
       fakeRepo = FakeReportRepository();
       currentDisplayName = 'Original Name';
       syncEnabledState = false;
+      syncGenerationState = 1;
       deleteAccountCalled = false;
+      syncPurgeCalled = false;
 
       testUser = AuthUser(
         id: 'user-uuid-1111',
@@ -63,6 +69,7 @@ void main() {
                 'createdAt': (testUser.createdAt ?? DateTime.utc(2026, 10, 1))
                     .toIso8601String(),
                 'syncEnabled': syncEnabledState,
+                'syncGeneration': syncGenerationState,
                 'quotaRemainingToday': 14,
               }),
               200,
@@ -85,7 +92,35 @@ void main() {
                 'createdAt': (testUser.createdAt ?? DateTime.utc(2026, 10, 1))
                     .toIso8601String(),
                 'syncEnabled': syncEnabledState,
+                'syncGeneration': syncGenerationState,
                 'quotaRemainingToday': 14,
+              }),
+              200,
+            );
+          }
+        }
+        if (request.url.path == '/api/v1/sync/reports') {
+          if (request.method == 'DELETE') {
+            syncPurgeCalled = true;
+            syncEnabledState = false;
+            syncGenerationState++;
+            return http.Response(
+              jsonEncode({
+                'status': 'success',
+                'purgedCount': 2,
+                'message': 'Purged.',
+                'serverTimestamp': DateTime.now().toUtc().toIso8601String(),
+              }),
+              200,
+            );
+          }
+          if (request.method == 'GET') {
+            return http.Response(
+              jsonEncode({
+                'status': 'success',
+                'reports': [],
+                'hasMore': false,
+                'serverTimestamp': DateTime.now().toUtc().toIso8601String(),
               }),
               200,
             );
@@ -111,11 +146,22 @@ void main() {
         httpClient: mockHttp,
         tokenProvider: () async => 'test-bearer-token',
       );
+      final syncApiClient = SyncApiClient(
+        baseUrl: 'https://api.trustcue.test',
+        httpClient: mockHttp,
+        tokenProvider: () async => 'test-bearer-token',
+      );
+      final syncService = ReportSyncService(
+        repository: fakeRepo,
+        syncApiClient: syncApiClient,
+        accountApiClient: accountApiClient,
+      );
 
       authController = AuthController(
         authRepository: fakeAuth,
         accountApiClient: accountApiClient,
         reportRepository: fakeRepo,
+        syncService: syncService,
       );
 
       Get.put<AuthRepository>(fakeAuth, permanent: true);
@@ -373,6 +419,59 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(syncEnabledState, isFalse);
+        expect(syncPurgeCalled, isFalse);
+        expect(find.text('Disabled (Local only)'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'toggling switch off with Delete Cloud Copies purges cloud while keeping local reports',
+      (tester) async {
+        syncEnabledState = true;
+        fakeAuth.setStatus(AuthStatus.authenticated, user: testUser);
+        await authController.fetchProfile();
+
+        final snap = TextSnapshot(
+          id: 'snap-keep-local',
+          text: 'Preserved local report text',
+          source: InputSource.messageText,
+          createdAt: DateTime.utc(2026, 11, 1, 10, 0, 0),
+        );
+        await fakeRepo.saveReport(
+          SavedReport(
+            id: 'rep-keep-local',
+            snapshot: snap,
+            accountId: testUser.id,
+            analyzedAt: DateTime.utc(2026, 11, 1, 10, 0, 0),
+            savedAt: DateTime.utc(2026, 11, 1, 10, 0, 0),
+            localReport: AnalysisReport(
+              id: 'rep-keep-local',
+              snapshot: snap,
+              analyzedAt: DateTime.utc(2026, 11, 1, 10, 0, 0),
+              findings: const [],
+              limitations: const [],
+              suggestedActions: const [],
+            ),
+          ),
+        );
+
+        await tester.pumpWidget(createTestApp());
+        await tester.pumpAndSettle();
+
+        final switchFinder = find.byType(Switch);
+        await tester.ensureVisible(switchFinder);
+        await tester.tap(switchFinder);
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Delete Cloud Copies'));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+        await tester.pumpAndSettle();
+
+        expect(syncPurgeCalled, isTrue);
+        expect(syncEnabledState, isFalse);
+        expect(syncGenerationState, equals(2));
+        expect(fakeRepo.storage.containsKey('rep-keep-local'), isTrue);
         expect(find.text('Disabled (Local only)'), findsOneWidget);
       },
     );

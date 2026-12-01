@@ -233,5 +233,52 @@ void main() {
       expect(controller.profile.value?.displayName, equals('Account B'));
       expect(controller.profile.value?.quotaRemainingToday, equals(15));
     });
+
+    test('signOut resets lastSyncTime and sync session state', () async {
+      final user = AuthUser(
+        id: 'user-sync-out',
+        email: 'syncout@test.com',
+        emailVerified: true,
+        createdAt: DateTime.utc(2026, 1, 1),
+      );
+      fakeAuth.setStatus(AuthStatus.authenticated, user: user);
+
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'userId': 'user-sync-out',
+            'email': 'syncout@test.com',
+            'displayName': 'Sync Out User',
+            'emailVerified': true,
+            'createdAt': '2026-01-01T00:00:00Z',
+            'syncEnabled': true,
+            'syncGeneration': 1,
+            'quotaRemainingToday': 15,
+          }),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      });
+
+      final controller = AuthController(
+        authRepository: fakeAuth,
+        accountApiClient: AccountApiClient(
+          baseUrl: 'https://test.trustcue.internal',
+          httpClient: mockClient,
+          tokenProvider: () async => 'token-out',
+        ),
+      );
+      controller.onInit();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      controller.lastSyncTime.value = DateTime.utc(2026, 12, 1);
+      controller.syncError.value = 'Previous sync error';
+
+      await controller.signOut();
+
+      expect(controller.lastSyncTime.value, isNull);
+      expect(controller.syncError.value, isNull);
+      expect(controller.profile.value, isNull);
+    });
   });
 }

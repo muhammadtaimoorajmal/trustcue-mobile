@@ -1,21 +1,45 @@
 # TrustCue
 
-TrustCue is a privacy-first mobile cybersecurity application designed to help people worldwide understand and identify potential scam indicators in suspicious digital communication.
+TrustCue is an offline-first, privacy-conscious Android application engineered to help people understand and identify potential scam indicators in suspicious digital communication—without surrendering private conversations or screenshots to automatic cloud uploads.
 
-## Project Status
-The application foundation is implemented across 49 comprehensive modules:
-- **Core Mobile Client (Modules 01–46):** First-run onboarding with remembered safe-use acknowledgment; Home dashboard with direct input method routing (`/input/text`, `/input/screenshot`, `/input/link`); local message text validation (`MessageTextValidator`, 10k code points, 40k UTF-8 bytes); screenshot selection, validation, and local pan/zoom preview (`ImageValidator`, 20MP / 10MB limits); local on-device Latin OCR via Google ML Kit (`google_mlkit_text_recognition: 0.17.1`); shared text review and PII redaction (`LocalSensitiveDataDetector` covering payment cards via Luhn, OTPs, phone numbers, and emails); link inspection and on-device QR decoding (`UrlInspectionService`, `google_mlkit_barcode_scanning: 0.16.1`); Android Sharesheet receiver; pure-Dart deterministic 10-rule heuristics engine (`UrgencyRule`, `CredentialRequestRule`, `AccountThreatRule`, etc.); local assessment synthesis and evidence spans; optional remote Groq AI scam analysis with explicit pre-upload consent; pure-local SQLite report persistence; local report history, full-text search, and filtering (`/history`); Supabase GoTrue authentication, email verification, password recovery, and encrypted hardware token storage (`flutter_secure_storage: 11.2.0`); optional opted-in metadata-only cloud report sync; dedicated Privacy Center (`/privacy`) with retention policies and scoped purgers; Education Center across 10 categories; bilingual English/Urdu localization; user-controlled plain text and PDF export; and extensive accessibility (WCAG 2.1 AA) and native physical device benchmarks.
-- **Hosted Backend & Cloud Integration (Module 47):** Production FastAPI web service deployed and live on Render (`https://trustcue-backend.onrender.com`); hosted Supabase PostgreSQL migrations 00007–00008 applied and verified; `ENABLE_CLOUD_SYNC` enabled; atomic purge/push synchronization with generation fencing; and live authenticated AI proxy and quota verification.
-- **Android Release Packaging & Signing (Module 48):** Production release configuration with R8 code and resource shrinking (`isMinifyEnabled = true`, `isShrinkResources = true`); custom hardened ProGuard rules; official TrustCue visual identity, adaptive launcher drawables, and branded splash screen; 4096-bit RSA release signing architecture with fail-safe Gradle verification; release artifacts generated (`app-release.aab` and `app-release.apk`) verified with `apksigner` (APK Signature Scheme v2); zero secrets packaged; and live installation, process, and functional verification on physical Vivo V2207 Android 14.
-- **Google Play Store Listing & Compliance (Module 49):** Complete Google Play Store listing metadata (title, short description, full description adhering to Google Play 2026 content and metadata guidelines); store graphic assets (512x512 icon, 1024x500 feature graphic, authentic device-captured 9:16 screenshots); exhaustive code-backed Data Safety section and declarations; standalone responsive HTML and Markdown Privacy Policy (`docs/privacy/privacy_policy.html`); compliant two-pathway Account Deletion resource (`docs/privacy/account_deletion.html`); and reviewer access credentials guide and closed testing track strategy (distinguishing prepared artifacts from pending owner actions). See [Play Store Listing](docs/PLAY_STORE_LISTING_MODULE_49.md) and [Data Safety Disclosures](docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md).
-- **Final Audit, Real-Device Testing & Handover Dossier (Module 50):** Comprehensive reconciliation of all 50 roadmap modules; execution of real-world test fixtures (`Testing Data/`) spanning 26 scam scenarios, 6 benign counterexamples (no indicators matched in the six tested benign fixtures), 57 offline-inspected links, on-device OCR benchmarks, and QR code inspections on physical Vivo V2207 (Android 14 API 34; see authoritative [Completion Register](docs/COMPLETION_REGISTER.md) and evidence dossiers in `docs/evidence/` for verified hardware journeys and carried-forward items); generalized heuristic rule improvements across 5 local warning rules; 1,136 automated tests passing (981 Flutter, 142 backend, 13 database); strict four-branch repository structure (`main`, `frontend`, `backend`, `database`) enforced with `main` untouched (`a785db8`); reproducible cloud-configured release builds via `frontend/scripts/build_release.ps1` with APK/AAB cryptographic provenance verified; and ongoing device-attached live sync and missing acceptance checks. See [Final Audit & Acceptance Register](docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md) and [Fixture Acceptance Matrix](docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md).
+---
 
-## Repository Structure
-- `frontend/`: The Flutter application (TrustCue), including its client services and future local-storage adapters.
-- `backend/`: Server APIs, configuration, health probes, and protected AI-provider integration (on `backend` branch).
-- `database/`: Database schema, versioned migrations, ownership policies, fixtures, SQL regression suites, and CI (on `database` branch).
+## Project Status (Modules 01–69 Verified; Phase 7 Signed Off)
+
+TrustCue follows a bounded 100-module engineering roadmap across three modular development branches (`frontend`, `backend`, `database`):
+
+- **Core Mobile Client & Local Analysis (Modules 01–46, 51–58 — Phase 6 Complete):**
+  - First-run onboarding with versioned safe-use acknowledgment (`SharedPreferencesAsync`).
+  - Message text validation (10,000 Unicode code points / 40,000 UTF-8 bytes), modern Android Photo Picker screenshot preview (20MP / 10MB limits), and offline Google ML Kit Latin OCR.
+  - On-device URL/IP inspection and offline QR decoding, plus Android `ACTION_SEND` single-item Sharesheet intake.
+  - Privacy review and redaction pipeline (`LocalSensitiveDataDetector` for Luhn cards, OTPs, phone numbers, and emails) executed strictly before any optional upload.
+  - Deterministic 10-rule pure-Dart heuristics engine with uncertainty-preserving synthesis and interactive evidence-span trail.
+  - Pure-local SQLite persistence (`trustcue_local.db`), search/filtering, Privacy Center retention policies, bilingual English/Urdu localization, sanitized TXT/PDF export, and WCAG 2.1 AA accessibility polish.
+- **Release Engineering & Play Store Readiness (Modules 47–50):**
+  - R8 code/resource shrinking, 4096-bit RSA APK/AAB release signing, Play Store listing copy, 512x512 icon, 1024x500 feature graphic, device screenshots, and standalone HTML Privacy Policy & Account Deletion resources.
+- **Live Cloud Auth, Protected AI & Metadata Sync (Modules 59–69 — Phase 7 Complete):**
+  - Production FastAPI service deployed on Render (`https://trustcue-backend.onrender.com`) with hardened `/health` and `/ready` probes, structured privacy-safe observability, and persistent Supabase PostgreSQL quota enforcement.
+  - Live Supabase GoTrue registration, deep-link auth callback repair, password recovery, profile editing, and avatar lifecycle (hosted migrations `00009_00010` ready for Supabase Studio SQL execution).
+  - Opt-in metadata-only cloud sync (`sync_push_reports`, 6-key JSONB allowlist, deterministic conflict resolution, tombstone precedence, post-purge resurrection fencing, cross-account cursor isolation, and fail-closed DB error handling).
+
+---
+
+## Repository & Four-Branch Architecture
+
+Development strictly follows a four-branch model on `muhammadtaimoorajmal/trustcue-mobile`:
+
+| Branch | Directory / Scope | Automated CI |
+| :--- | :--- | :--- |
+| **`frontend`** *(this branch)* | `frontend/`: Flutter client, native Android bridge, local SQLite, widget/unit suites, shared `docs/` | `.github/workflows/frontend-ci.yml` (`dart format`, `flutter analyze`, 1,130+ tests, debug APK build) |
+| **`backend`** | `backend/`: FastAPI service, Groq AI grounding, persistent quota store, sync APIs, Render deploy | `.github/workflows/backend-ci.yml` (`ruff check`, OpenAPI 3.1 validation, 190+ pytest tests) |
+| **`database`** | `database/`: PostgreSQL 16 migrations (`00001`–`00010`), RLS policies, SQL regression tests `01`–`10` | `.github/workflows/database-ci.yml` (15 static schema checks + live `postgres:16-alpine` RLS suite) |
+| **`main`** | Reserved clean baseline (`a785db8`) | Held until final multi-branch integration gate (Module 100) |
+
+---
 
 ## Project Documentation
+- [Completion Register (Modules 01–100)](docs/COMPLETION_REGISTER.md)
+- [Whole-Project Status Review](docs/reports/PROJECT_STATUS_AFTER_MODULE_65.md)
 - [Final Audit & Acceptance Register (Module 50)](docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md)
 - [Fixture Acceptance Matrix (Module 50)](docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md)
 - [Project State](docs/PROJECT_STATE.md)

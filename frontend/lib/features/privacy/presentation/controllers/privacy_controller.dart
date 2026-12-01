@@ -277,8 +277,29 @@ class PrivacyController extends GetxController {
 
     isLoading.value = true;
     try {
-      await auth.purgeCloudBackups();
+      final success = await auth.purgeCloudBackups();
       await loadStatus();
+      if (success) {
+        statusMessage.value =
+            'Cloud backups erased. Local reports remain intact.';
+        if (Get.context != null) {
+          Get.snackbar(
+            'Cloud Backups Deleted',
+            'Cloud report summaries have been erased. Local reports remain intact.',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        }
+      } else {
+        final msg = auth.syncError.value ?? 'Failed to delete cloud backups.';
+        statusMessage.value = msg;
+        if (Get.context != null) {
+          Get.snackbar(
+            'Cloud Purge Failed',
+            msg,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        }
+      }
     } finally {
       isLoading.value = false;
     }
