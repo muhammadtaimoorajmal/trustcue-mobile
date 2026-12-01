@@ -68,10 +68,15 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  sourceBadge,
-                  const SizedBox(width: 8),
-                  provenanceBadge,
-                  const Spacer(),
+                  Expanded(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [sourceBadge, provenanceBadge],
+                    ),
+                  ),
+                  const SizedBox(width: 4),
                   if (widget.isSelectionMode)
                     SizedBox(
                       width: 48,
@@ -106,10 +111,12 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
               const SizedBox(height: 8),
 
               // Outcome badge & findings count
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   outcomeBadge,
-                  const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
@@ -212,8 +219,11 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
               const SizedBox(height: 12),
 
               // Footer: Date and View Details cue
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 6,
                 children: [
                   Text(
                     _formatTimestamp(widget.summary.savedAt),

@@ -470,23 +470,24 @@ class AccountScreen extends GetView<AuthController> {
                   const SizedBox(height: 8),
 
                   // Last synced time & Sync Now button
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
-                      Expanded(
-                        child: Obx(() {
-                          final lastTime = controller.lastSyncTime.value;
-                          final text = lastTime != null
-                              ? 'Last synced: ${_formatDateTime(lastTime)}'
-                              : 'Not synced yet';
-                          return Text(
-                            text,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.hintColor,
-                            ),
-                          );
-                        }),
-                      ),
+                      Obx(() {
+                        final lastTime = controller.lastSyncTime.value;
+                        final text = lastTime != null
+                            ? 'Last synced: ${_formatDateTime(lastTime)}'
+                            : 'Not synced yet';
+                        return Text(
+                          text,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.hintColor,
+                          ),
+                        );
+                      }),
                       Obx(() {
                         final isSyncing = controller.isSyncing.value;
                         return OutlinedButton.icon(

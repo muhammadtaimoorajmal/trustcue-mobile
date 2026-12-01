@@ -66,11 +66,18 @@ class _TrustCueAppState extends State<TrustCueApp> {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return GetMaterialApp(
       title: 'TrustCue',
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
+      defaultTransition: reduceMotion
+          ? Transition.noTransition
+          : Transition.cupertino,
+      transitionDuration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 220),
       translations: AppTranslations(),
       locale: const Locale('en', 'US'),
       fallbackLocale: const Locale('en', 'US'),

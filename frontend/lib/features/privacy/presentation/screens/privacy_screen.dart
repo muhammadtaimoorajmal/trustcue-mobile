@@ -216,6 +216,7 @@ class PrivacyScreen extends GetView<PrivacyController> {
             return DropdownButtonFormField<RetentionPolicy>(
               key: ValueKey(activePolicy),
               initialValue: activePolicy,
+              isExpanded: true,
               decoration: const InputDecoration(
                 labelText: 'Retention Policy',
                 border: OutlineInputBorder(),

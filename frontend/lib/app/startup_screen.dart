@@ -26,14 +26,45 @@ class StartupScreen extends StatefulWidget {
   State<StartupScreen> createState() => _StartupScreenState();
 }
 
-class _StartupScreenState extends State<StartupScreen> {
+class _StartupScreenState extends State<StartupScreen>
+    with SingleTickerProviderStateMixin {
   bool _loading = true;
   bool _reading = false;
+  late final AnimationController _splashController;
+  late final Animation<double> _fadeAnimation;
+  late final Animation<double> _scaleAnimation;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    _splashController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 520),
+    );
+    _fadeAnimation = CurvedAnimation(
+      parent: _splashController,
+      curve: Curves.easeOut,
+    );
+    _scaleAnimation = Tween<double>(begin: 0.88, end: 1.0).animate(
+      CurvedAnimation(parent: _splashController, curve: Curves.easeOutBack),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final reduceMotion =
+          MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+      if (reduceMotion) {
+        _splashController.value = 1.0;
+      } else {
+        _splashController.forward();
+      }
+      _load();
+    });
+  }
+
+  @override
+  void dispose() {
+    _splashController.dispose();
+    super.dispose();
   }
 
   void _pruneExpiredReportsOnStartup() {
@@ -104,12 +135,55 @@ class _StartupScreenState extends State<StartupScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: _loading
                   ? [
-                      Semantics(
-                        label: 'TrustCue logo',
-                        child: Image.asset(
-                          'assets/branding/logo.png',
-                          width: 72,
-                          height: 72,
+                      FadeTransition(
+                        opacity: _fadeAnimation,
+                        child: ScaleTransition(
+                          scale: _scaleAnimation,
+                          child: Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: theme.colorScheme.primaryContainer
+                                  .withValues(alpha: 0.25),
+                              border: Border.all(
+                                color: theme.colorScheme.primary.withValues(
+                                  alpha: 0.35,
+                                ),
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Semantics(
+                              label: 'TrustCue logo',
+                              child: Image.asset(
+                                'assets/branding/logo.png',
+                                width: 72,
+                                height: 72,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      FadeTransition(
+                        opacity: _fadeAnimation,
+                        child: Column(
+                          children: [
+                            Text(
+                              'Understand the signals.',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Privacy-first on-device scam inspection',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -119,6 +193,7 @@ class _StartupScreenState extends State<StartupScreen> {
                       const SizedBox(height: 16),
                       Text(
                         'Getting TrustCue ready…',
+                        textAlign: TextAlign.center,
                         style: theme.textTheme.bodyMedium,
                       ),
                     ]
