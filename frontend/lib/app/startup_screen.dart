@@ -6,6 +6,7 @@ import 'package:trustcue_mobile/app/routes/app_routes.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
 import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
 import 'package:trustcue_mobile/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:trustcue_mobile/features/export/data/services/export_storage_service.dart';
 import 'package:trustcue_mobile/features/onboarding/data/onboarding_preferences.dart';
 import 'package:trustcue_mobile/features/reports/data/database/app_database.dart';
 import 'package:trustcue_mobile/features/reports/data/services/retention_preferences.dart';
@@ -53,6 +54,10 @@ class _StartupScreenState extends State<StartupScreen> {
           includeGuest: true,
         ),
       );
+      final exportStorage = Get.isRegistered<ExportStorageService>()
+          ? Get.find<ExportStorageService>()
+          : DefaultExportStorageService();
+      unawaited(exportStorage.pruneOldExports());
     } catch (_) {}
   }
 
