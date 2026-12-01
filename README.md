@@ -47,9 +47,10 @@ trustcue-database/
 │   │   │   ├── 08_test_concurrent_upload_purge.sql  # Concurrent upload/purge serialization regression test
 │   │   │   ├── 09_test_avatar_storage_rls.sql    # Private avatars storage bucket RLS regression test
 │   │   │   └── 10_test_durable_quota_reservations.sql # v2 reservation lifecycle & safe reaper regression test
-│   │   └── test_static_schema.py                 # Offline Python static schema and policy test suite (15 tests)
+│   │   └── test_static_schema.py                 # Offline Python static schema and policy test suite (16 tests)
 │   └── pyproject.toml
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -77,3 +78,9 @@ python -m unittest discover database/tests
 Continuous integration runs on GitHub Actions using a real `postgres:16-alpine` service container. It applies all migrations sequentially, injects synthetic seeds, and executes all SQL test suites to verify genuine PostgreSQL RLS enforcement.
 
 For local execution with Docker or PostgreSQL, refer to [database/docs/SETUP_AND_MIGRATION_GUIDE.md](database/docs/SETUP_AND_MIGRATION_GUIDE.md).
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
