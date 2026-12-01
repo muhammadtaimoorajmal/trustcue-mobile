@@ -271,5 +271,63 @@ void main() {
       expect(find.byType(HistoryReportCard), findsOneWidget);
       expect(fakeRepo.storage.containsKey('rep-keep'), isTrue);
     });
+
+    testWidgets(
+      'multi-select mode supports selecting multiple reports and batch deletion',
+      (tester) async {
+        tester.view.physicalSize = const Size(1080, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await fakeRepo.saveReport(
+          createReport(id: 'rep-multi-1', text: 'Batch delete item one'),
+        );
+        await fakeRepo.saveReport(
+          createReport(id: 'rep-multi-2', text: 'Batch delete item two'),
+        );
+        await fakeRepo.saveReport(
+          createReport(id: 'rep-multi-3', text: 'Keep item three'),
+        );
+
+        controller = HistoryController(
+          repository: fakeRepo,
+          authRepository: fakeAuth,
+        );
+
+        await tester.pumpWidget(createTestApp(controller));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(HistoryReportCard), findsNWidgets(3));
+
+        // Enter multi-select via checklist AppBar button
+        await tester.tap(find.byTooltip('Select multiple reports'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('0 selected'), findsOneWidget);
+
+        // Select first two checkboxes
+        final checkboxes = find.byType(Checkbox);
+        await tester.tap(checkboxes.at(0));
+        await tester.tap(checkboxes.at(1));
+        await tester.pumpAndSettle();
+
+        expect(find.text('2 selected'), findsOneWidget);
+
+        // Tap batch delete
+        await tester.tap(find.byTooltip('Delete selected reports'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Delete 2 saved reports?'), findsOneWidget);
+        await tester.tap(find.text('Delete from device'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(HistoryReportCard), findsOneWidget);
+        expect(fakeRepo.storage.length, equals(1));
+        expect(find.text('Saved Reports'), findsOneWidget);
+      },
+    );
   });
 }

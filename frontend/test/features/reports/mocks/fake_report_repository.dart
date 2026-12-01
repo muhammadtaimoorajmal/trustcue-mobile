@@ -175,6 +175,33 @@ class FakeReportRepository implements LocalReportRepository {
   }
 
   @override
+  Future<Result<int>> deleteReports(
+    List<String> ids, {
+    String? accountId,
+    bool enforceAccountScope = false,
+    bool tombstoneForCloud = false,
+  }) async {
+    deleteCallCount++;
+    if (shouldFailDelete) {
+      return Result.failure(AnalysisFailure.storage(failureMessage));
+    }
+
+    int removed = 0;
+    for (final id in ids.toSet()) {
+      final report = storage[id];
+      if (report == null) continue;
+      if (enforceAccountScope && report.accountId != accountId) continue;
+      storage.remove(id);
+      syncedReportIds.remove(id);
+      if (tombstoneForCloud && accountId != null) {
+        pendingTombstoneIds.add(id);
+      }
+      removed++;
+    }
+    return Result.success(removed);
+  }
+
+  @override
   Future<Result<int>> getReportCount({
     String? accountId,
     String? query,

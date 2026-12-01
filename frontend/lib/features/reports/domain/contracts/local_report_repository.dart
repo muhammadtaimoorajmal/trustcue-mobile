@@ -83,6 +83,18 @@ abstract class LocalReportRepository {
     bool tombstoneForCloud = false,
   });
 
+  /// Atomically deletes multiple reports identified by [ids] and prunes orphan snapshots.
+  ///
+  /// Uses a single ACID transaction, enforces [accountId] scope when
+  /// [enforceAccountScope] is true, and records cloud tombstones when
+  /// [tombstoneForCloud] is true for an authenticated account.
+  Future<Result<int>> deleteReports(
+    List<String> ids, {
+    String? accountId,
+    bool enforceAccountScope = false,
+    bool tombstoneForCloud = false,
+  });
+
   /// Returns the total count of saved reports, optionally filtered by [accountId],
   /// [query], [inputSource], and [hasAiAnalysis].
   Future<Result<int>> getReportCount({

@@ -17,16 +17,76 @@ class HistoryScreen extends GetView<HistoryController> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Saved Reports'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            tooltip: 'Refresh reports',
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            onPressed: controller.loadInitial,
-          ),
-        ],
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: Obx(() {
+          final selecting = controller.isSelectionMode.value;
+          final selectedCount = controller.selectedIds.length;
+          final isDeleting = controller.isDeleting.value;
+          if (selecting) {
+            return AppBar(
+              leading: IconButton(
+                icon: const Icon(Icons.close),
+                tooltip: 'Exit selection mode',
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                onPressed: isDeleting ? null : controller.exitSelectionMode,
+              ),
+              title: Text('$selectedCount selected'),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.select_all),
+                  tooltip: 'Select or deselect all visible reports',
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  onPressed: isDeleting
+                      ? null
+                      : controller.toggleSelectAllVisible,
+                ),
+                IconButton(
+                  icon: Icon(
+                    Icons.delete_outline,
+                    color: selectedCount > 0 && !isDeleting
+                        ? theme.colorScheme.error
+                        : null,
+                  ),
+                  tooltip: 'Delete selected reports',
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  onPressed: selectedCount == 0 || isDeleting
+                      ? null
+                      : () =>
+                            controller.deleteSelectedWithConfirmation(context),
+                ),
+              ],
+            );
+          }
+
+          return AppBar(
+            title: const Text('Saved Reports'),
+            actions: [
+              if (controller.summaries.isNotEmpty)
+                IconButton(
+                  icon: const Icon(Icons.checklist),
+                  tooltip: 'Select multiple reports',
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  onPressed: () => controller.enterSelectionMode(),
+                ),
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: 'Refresh reports',
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                onPressed: controller.loadInitial,
+              ),
+            ],
+          );
+        }),
       ),
       body: SafeArea(
         child: Center(
@@ -287,11 +347,17 @@ class HistoryScreen extends GetView<HistoryController> {
         }
 
         final summary = controller.summaries[index];
-        return HistoryReportCard(
-          summary: summary,
-          onTap: () => controller.openReportDetail(summary),
-          onDelete: () =>
-              controller.deleteReportWithConfirmation(summary, context),
+        return Obx(
+          () => HistoryReportCard(
+            summary: summary,
+            isSelectionMode: controller.isSelectionMode.value,
+            isSelected: controller.selectedIds.contains(summary.id),
+            onToggleSelect: () => controller.toggleReportSelection(summary.id),
+            onLongPress: () => controller.enterSelectionMode(summary.id),
+            onTap: () => controller.openReportDetail(summary),
+            onDelete: () =>
+                controller.deleteReportWithConfirmation(summary, context),
+          ),
         );
       },
     );

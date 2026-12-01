@@ -86,6 +86,24 @@ class FakeLocalReportRepository implements LocalReportRepository {
   }
 
   @override
+  Future<Result<int>> deleteReports(
+    List<String> ids, {
+    String? accountId,
+    bool enforceAccountScope = false,
+    bool tombstoneForCloud = false,
+  }) async {
+    int count = 0;
+    for (final id in ids.toSet()) {
+      final report = storage[id];
+      if (report == null) continue;
+      if (enforceAccountScope && report.accountId != accountId) continue;
+      storage.remove(id);
+      count++;
+    }
+    return Result.success(count);
+  }
+
+  @override
   Future<Result<int>> getReportCount({
     String? accountId,
     String? query,

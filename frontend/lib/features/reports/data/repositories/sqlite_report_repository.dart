@@ -584,6 +584,130 @@ class SqliteReportRepository implements LocalReportRepository {
   }
 
   @override
+  Future<Result<int>> deleteReports(
+    List<String> ids, {
+    String? accountId,
+    bool enforceAccountScope = false,
+    bool tombstoneForCloud = false,
+  }) async {
+    final cleanIds = ids
+        .map((id) => id.trim())
+        .where((id) => id.isNotEmpty)
+        .toSet()
+        .toList();
+    if (cleanIds.isEmpty) {
+      return const Result.success(0);
+    }
+
+    final dbResult = await _getOpenDatabase();
+    if (dbResult.isFailure) {
+      return Result.failure(dbResult.failureOrNull!);
+    }
+    final db = dbResult.valueOrNull!;
+
+    try {
+      return await db.transaction<Result<int>>((txn) async {
+        int totalDeleted = 0;
+        final deletedRecords = <Map<String, Object?>>[];
+        const chunkSize = 400;
+
+        for (var i = 0; i < cleanIds.length; i += chunkSize) {
+          final chunk = cleanIds.sublist(
+            i,
+            i + chunkSize > cleanIds.length ? cleanIds.length : i + chunkSize,
+          );
+          final placeholders = List.filled(chunk.length, '?').join(', ');
+          final String whereClause;
+          final List<dynamic> whereArgs;
+
+          if (enforceAccountScope) {
+            if (accountId == null) {
+              whereClause =
+                  '${DatabaseConstants.colReportId} IN ($placeholders) AND ${DatabaseConstants.colReportAccountId} IS NULL';
+              whereArgs = [...chunk];
+            } else {
+              whereClause =
+                  '${DatabaseConstants.colReportId} IN ($placeholders) AND ${DatabaseConstants.colReportAccountId} = ?';
+              whereArgs = [...chunk, accountId];
+            }
+          } else {
+            whereClause = '${DatabaseConstants.colReportId} IN ($placeholders)';
+            whereArgs = [...chunk];
+          }
+
+          final matched = await txn.query(
+            DatabaseConstants.tableReports,
+            columns: [
+              DatabaseConstants.colReportId,
+              DatabaseConstants.colReportAccountId,
+            ],
+            where: whereClause,
+            whereArgs: whereArgs,
+          );
+          if (matched.isEmpty) continue;
+
+          deletedRecords.addAll(matched);
+          final deletedCount = await txn.delete(
+            DatabaseConstants.tableReports,
+            where: whereClause,
+            whereArgs: whereArgs,
+          );
+          totalDeleted += deletedCount;
+        }
+
+        if (totalDeleted == 0) {
+          return const Result.success(0);
+        }
+
+        // Prune all unreferenced orphan snapshots cleanly
+        await txn.rawDelete('''
+          DELETE FROM ${DatabaseConstants.tableSnapshots}
+          WHERE ${DatabaseConstants.colSnapshotId} NOT IN (
+            SELECT DISTINCT ${DatabaseConstants.colReportSnapshotId}
+            FROM ${DatabaseConstants.tableReports}
+          )
+        ''');
+
+        final nowIso = DateTime.now().toUtc().toIso8601String();
+        for (final row in deletedRecords) {
+          final repId = row[DatabaseConstants.colReportId] as String;
+          final effectiveAccountId =
+              accountId ??
+              (row[DatabaseConstants.colReportAccountId] as String?);
+          if (tombstoneForCloud && effectiveAccountId != null) {
+            await txn.insert(DatabaseConstants.tableSyncMetadata, {
+              DatabaseConstants.colSyncReportId: repId,
+              DatabaseConstants.colSyncAccountId: effectiveAccountId,
+              DatabaseConstants.colSyncStatus: 'pending_delete',
+              DatabaseConstants.colSyncClientUpdatedAt: nowIso,
+            }, conflictAlgorithm: ConflictAlgorithm.replace);
+          } else {
+            await txn.delete(
+              DatabaseConstants.tableSyncMetadata,
+              where: '${DatabaseConstants.colSyncReportId} = ?',
+              whereArgs: [repId],
+            );
+          }
+        }
+
+        return Result.success(totalDeleted);
+      });
+    } on DatabaseException catch (e) {
+      return Result.failure(
+        AnalysisFailure.storage(
+          'Database error while deleting reports: ${e.toString()}',
+        ),
+      );
+    } catch (e) {
+      return Result.failure(
+        AnalysisFailure.storage(
+          'Unexpected error while deleting reports: ${e.toString()}',
+        ),
+      );
+    }
+  }
+
+  @override
   Future<Result<int>> deleteReportsForAccount(String accountId) async {
     final cleanId = accountId.trim();
     if (cleanId.isEmpty) {

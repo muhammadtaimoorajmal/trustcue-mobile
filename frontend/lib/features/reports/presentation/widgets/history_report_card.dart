@@ -16,6 +16,10 @@ class HistoryReportCard extends StatefulWidget {
   final SavedReportSummary summary;
   final VoidCallback onTap;
   final VoidCallback onDelete;
+  final VoidCallback? onLongPress;
+  final bool isSelectionMode;
+  final bool isSelected;
+  final VoidCallback? onToggleSelect;
   final bool initialShowPreview;
 
   const HistoryReportCard({
@@ -23,6 +27,10 @@ class HistoryReportCard extends StatefulWidget {
     required this.summary,
     required this.onTap,
     required this.onDelete,
+    this.onLongPress,
+    this.isSelectionMode = false,
+    this.isSelected = false,
+    this.onToggleSelect,
     this.initialShowPreview = false,
   });
 
@@ -48,14 +56,15 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
 
     return AppCard(
       child: InkWell(
-        onTap: widget.onTap,
+        onTap: widget.isSelectionMode ? widget.onToggleSelect : widget.onTap,
+        onLongPress: widget.onLongPress,
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.pagePaddingSmall),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Top row: Source, Provenance, and Delete action
+              // Top row: Source, Provenance, and Delete / Selection action
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -63,19 +72,29 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
                   const SizedBox(width: 8),
                   provenanceBadge,
                   const Spacer(),
-                  IconButton(
-                    icon: Icon(
-                      Icons.delete_outline,
-                      size: 20,
-                      color: theme.colorScheme.error,
+                  if (widget.isSelectionMode)
+                    SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: Checkbox(
+                        value: widget.isSelected,
+                        onChanged: (_) => widget.onToggleSelect?.call(),
+                      ),
+                    )
+                  else
+                    IconButton(
+                      icon: Icon(
+                        Icons.delete_outline,
+                        size: 20,
+                        color: theme.colorScheme.error,
+                      ),
+                      tooltip: 'Delete report from device',
+                      constraints: const BoxConstraints(
+                        minWidth: 48,
+                        minHeight: 48,
+                      ),
+                      onPressed: widget.onDelete,
                     ),
-                    tooltip: 'Delete report from device',
-                    constraints: const BoxConstraints(
-                      minWidth: 48,
-                      minHeight: 48,
-                    ),
-                    onPressed: widget.onDelete,
-                  ),
                 ],
               ),
               const SizedBox(height: 8),

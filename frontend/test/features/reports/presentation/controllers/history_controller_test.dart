@@ -412,5 +412,42 @@ void main() {
         expect(check.valueOrNull, isNotNull);
       },
     );
+
+    test(
+      'multi-select helpers toggle, select-all, exit, and clear on reload',
+      () async {
+        await fakeRepo.saveReport(createReport(id: 'sel-1', text: 'First msg'));
+        await fakeRepo.saveReport(
+          createReport(id: 'sel-2', text: 'Second msg'),
+        );
+
+        controller = HistoryController(
+          repository: fakeRepo,
+          authRepository: fakeAuth,
+        );
+        await controller.loadInitial();
+        expect(controller.isSelectionMode.value, isFalse);
+
+        controller.enterSelectionMode('sel-1');
+        expect(controller.isSelectionMode.value, isTrue);
+        expect(controller.selectedIds, equals({'sel-1'}));
+
+        controller.toggleSelectAllVisible();
+        expect(controller.selectedIds, equals({'sel-1', 'sel-2'}));
+
+        controller.toggleSelectAllVisible();
+        expect(controller.selectedIds, isEmpty);
+
+        controller.toggleReportSelection('sel-2');
+        expect(controller.selectedIds, equals({'sel-2'}));
+        controller.toggleReportSelection('sel-2');
+        expect(controller.isSelectionMode.value, isFalse);
+
+        controller.enterSelectionMode('sel-1');
+        await controller.loadInitial();
+        expect(controller.isSelectionMode.value, isFalse);
+        expect(controller.selectedIds, isEmpty);
+      },
+    );
   });
 }

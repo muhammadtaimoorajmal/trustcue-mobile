@@ -48,6 +48,10 @@ class HistoryController extends GetxController {
   final Rxn<InputSource> selectedInputSource = Rxn<InputSource>();
   final Rxn<bool> selectedProvenance = Rxn<bool>();
 
+  // Multi-select states (Module 70)
+  final RxBool isSelectionMode = false.obs;
+  final RxSet<String> selectedIds = <String>{}.obs;
+
   Timer? _debounceTimer;
   int _operationId = 0;
 
@@ -112,6 +116,7 @@ class HistoryController extends GetxController {
 
   /// Initial load or filter change reset.
   Future<void> loadInitial() async {
+    exitSelectionMode();
     final operationId = ++_operationId;
     isLoading.value = true;
     errorMessage.value = null;
@@ -249,46 +254,132 @@ class HistoryController extends GetxController {
     loadInitial();
   }
 
+  /// Enters multi-select mode, optionally selecting [initialId].
+  void enterSelectionMode([String? initialId]) {
+    if (isDeleting.value) return;
+    isSelectionMode.value = true;
+    if (initialId != null) {
+      selectedIds.add(initialId);
+    }
+  }
+
+  /// Exits multi-select mode and clears selected IDs.
+  void exitSelectionMode() {
+    isSelectionMode.value = false;
+    selectedIds.clear();
+  }
+
+  /// Toggles selection of a report ID; exits selection mode if none remain.
+  void toggleReportSelection(String id) {
+    if (isDeleting.value) return;
+    if (selectedIds.contains(id)) {
+      selectedIds.remove(id);
+      if (selectedIds.isEmpty) {
+        isSelectionMode.value = false;
+      }
+    } else {
+      isSelectionMode.value = true;
+      selectedIds.add(id);
+    }
+  }
+
+  /// Selects all currently loaded summaries, or clears if all are selected.
+  void toggleSelectAllVisible() {
+    if (isDeleting.value || summaries.isEmpty) return;
+    final visibleIds = summaries.map((s) => s.id).toSet();
+    if (selectedIds.containsAll(visibleIds)) {
+      selectedIds.clear();
+    } else {
+      isSelectionMode.value = true;
+      selectedIds.addAll(visibleIds);
+    }
+  }
+
   /// Prompts for confirmation and deletes the specified report.
   Future<void> deleteReportWithConfirmation(
     SavedReportSummary summary,
     BuildContext context,
   ) async {
-    if (isDeleting.value) return;
+    await _deleteTargetsWithConfirmation([summary], context);
+  }
+
+  /// Prompts for confirmation and batch-deletes all currently selected reports.
+  Future<void> deleteSelectedWithConfirmation(BuildContext context) async {
+    if (selectedIds.isEmpty) return;
+    final selectedSet = selectedIds.toSet();
+    final targets = summaries.where((s) => selectedSet.contains(s.id)).toList();
+    if (targets.isEmpty) return;
+    await _deleteTargetsWithConfirmation(targets, context);
+  }
+
+  Future<void> _deleteTargetsWithConfirmation(
+    List<SavedReportSummary> targets,
+    BuildContext context,
+  ) async {
+    if (isDeleting.value || targets.isEmpty) return;
     isDeleting.value = true;
     try {
-      final syncActive = isSyncEnabled && summary.accountId != null;
+      final syncActive =
+          isSyncEnabled && targets.any((item) => item.accountId != null);
       final choice = await DeleteConfirmationDialog.show(
         context,
         isSyncEnabled: syncActive,
+        count: targets.length,
       );
       if (choice == DeleteReportChoice.cancel) return;
 
       final shouldTombstone = choice == DeleteReportChoice.deviceAndCloud;
       final accountId = currentAccountId;
-      final result = await _repo.deleteReport(
-        summary.id,
-        accountId: accountId,
-        enforceAccountScope: true,
-        tombstoneForCloud: shouldTombstone,
-      );
+      final targetIds = targets.map((t) => t.id).toList();
 
-      if (result.isSuccess && (result.valueOrNull ?? false)) {
-        summaries.removeWhere((item) => item.id == summary.id);
-        totalCount.value = (totalCount.value - 1).clamp(0, 999999);
+      final int deletedCount;
+      final String? failureMessage;
+
+      if (targetIds.length == 1) {
+        final singleRes = await _repo.deleteReport(
+          targetIds.first,
+          accountId: accountId,
+          enforceAccountScope: true,
+          tombstoneForCloud: shouldTombstone,
+        );
+        deletedCount = singleRes.isSuccess && (singleRes.valueOrNull ?? false)
+            ? 1
+            : 0;
+        failureMessage = singleRes.failureOrNull?.message;
+      } else {
+        final batchRes = await _repo.deleteReports(
+          targetIds,
+          accountId: accountId,
+          enforceAccountScope: true,
+          tombstoneForCloud: shouldTombstone,
+        );
+        deletedCount = batchRes.isSuccess ? (batchRes.valueOrNull ?? 0) : 0;
+        failureMessage = batchRes.failureOrNull?.message;
+      }
+
+      if (deletedCount > 0 && failureMessage == null) {
+        final targetSet = targetIds.toSet();
+        summaries.removeWhere((item) => targetSet.contains(item.id));
+        totalCount.value = (totalCount.value - deletedCount).clamp(0, 999999);
         hasMore.value = summaries.length < totalCount.value;
+        exitSelectionMode();
 
         if (shouldTombstone && Get.isRegistered<AuthController>()) {
           unawaited(Get.find<AuthController>().syncNow());
         }
 
         if (context.mounted) {
+          final isPlural = deletedCount > 1;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
                 shouldTombstone
-                    ? 'Report deleted from device and cloud backup.'
-                    : 'Report deleted from this device.',
+                    ? (isPlural
+                          ? '$deletedCount reports deleted from device and cloud backup.'
+                          : 'Report deleted from device and cloud backup.')
+                    : (isPlural
+                          ? '$deletedCount reports deleted from this device.'
+                          : 'Report deleted from this device.'),
               ),
               duration: const Duration(seconds: 3),
             ),
@@ -299,8 +390,7 @@ class HistoryController extends GetxController {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                result.failureOrNull?.message ??
-                    'Failed to delete report from device.',
+                failureMessage ?? 'Failed to delete report from device.',
               ),
               backgroundColor: Theme.of(context).colorScheme.error,
             ),

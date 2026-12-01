@@ -820,6 +820,14 @@ class _FakeLocalReportRepository implements LocalReportRepository {
   }) async => Result.success(true);
 
   @override
+  Future<Result<int>> deleteReports(
+    List<String> ids, {
+    String? accountId,
+    bool enforceAccountScope = false,
+    bool tombstoneForCloud = false,
+  }) async => Result.success(ids.length);
+
+  @override
   Future<Result<int>> getReportCount({
     String? accountId,
     String? query,

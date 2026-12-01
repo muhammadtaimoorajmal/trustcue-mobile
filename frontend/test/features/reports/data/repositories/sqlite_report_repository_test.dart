@@ -46,11 +46,12 @@ void main() {
     String id = 'snap-001',
     String text =
         'Urgent: Verify your banking credentials at http://fake.com now!',
+    InputSource source = InputSource.messageText,
   }) {
     return TextSnapshot(
       id: id,
       text: text,
-      source: InputSource.messageText,
+      source: source,
       createdAt: DateTime.utc(2026, 10, 15, 12, 0, 0),
     );
   }
@@ -60,6 +61,7 @@ void main() {
     TextSnapshot? snapshot,
     String? accountId,
     bool includeAi = false,
+    DateTime? savedAt,
   }) {
     final snap = snapshot ?? createSnapshot();
     final excerpt = snap.text.contains('Urgent:')
@@ -155,7 +157,7 @@ void main() {
       snapshot: snap,
       accountId: accountId,
       analyzedAt: localReport.analyzedAt,
-      savedAt: DateTime.utc(2026, 10, 15, 12, 1, 0),
+      savedAt: savedAt ?? DateTime.utc(2026, 10, 15, 12, 1, 0),
       localReport: localReport,
       aiReport: aiReport,
     );
@@ -1137,6 +1139,154 @@ void main() {
         )).valueOrNull!;
         expect(summaries.length, equals(1));
         expect(summaries.first.id, equals('rep-idempotent'));
+      });
+    });
+
+    group('Module 70 SQLite Stress, Search & Batch Deletion Tests', () {
+      test('handles 1,000 report insertions, indexed pagination, and filtered LIKE search cleanly', () async {
+        const total = 1000;
+        final baseTime = DateTime.utc(2026, 11, 1, 0, 0, 0);
+
+        for (var i = 0; i < total; i++) {
+          final isSpecial = i % 100 == 0;
+          final source = i.isEven ? InputSource.messageText : InputSource.link;
+          final text = isSpecial
+              ? '100% Urgent account_verify alert #$i'
+              : 'Routine check message number $i';
+          final rep = createSavedReport(
+            id: 'stress-$i',
+            accountId: null,
+            savedAt: baseTime.add(Duration(seconds: i)),
+            snapshot: createSnapshot(
+              id: 'snap-stress-$i',
+              text: text,
+              source: source,
+            ),
+          );
+          final res = await repository.saveReport(rep);
+          expect(res.isSuccess, isTrue);
+        }
+
+        final pageSw = Stopwatch()..start();
+        final pageRes = await repository.getReportSummaries(
+          accountId: null,
+          limit: 20,
+          offset: 0,
+        );
+        pageSw.stop();
+        expect(pageRes.isSuccess, isTrue);
+        expect(pageRes.valueOrNull!.length, equals(20));
+        expect(pageRes.valueOrNull!.first.id, equals('stress-999'));
+        // Ensure indexed summary query stays fast even with 1,000 rows
+        expect(pageSw.elapsedMilliseconds, lessThan(250));
+
+        // Filtered escaped wildcard search
+        final searchSw = Stopwatch()..start();
+        final searchRes = await repository.searchReportSummaries(
+          query: '100% Urgent account_verify',
+          accountId: null,
+          inputSource: InputSource.messageText,
+          limit: 50,
+          offset: 0,
+        );
+        searchSw.stop();
+        expect(searchRes.isSuccess, isTrue);
+        expect(searchRes.valueOrNull!.length, equals(10));
+        expect(searchSw.elapsedMilliseconds, lessThan(250));
+
+        final countRes = await repository.getReportCount(
+          accountId: null,
+          query: '100% Urgent account_verify',
+          inputSource: InputSource.messageText,
+        );
+        expect(countRes.valueOrNull, equals(10));
+      });
+
+      test('deleteReports atomically deletes selected batch, prunes orphan snapshots, respects scope, and stages tombstones', () async {
+        const accA = 'acc-batch-a';
+        const accB = 'acc-batch-b';
+        final sharedSnap = createSnapshot(
+          id: 'snap-shared-batch',
+          text: 'Shared text across A2 and keep',
+        );
+
+        await repository.saveReport(
+          createSavedReport(
+            id: 'b-a1',
+            accountId: accA,
+            snapshot: createSnapshot(id: 'snap-orphan-a1', text: 'Orphan 1'),
+          ),
+        );
+        await repository.saveReport(
+          createSavedReport(id: 'b-a2', accountId: accA, snapshot: sharedSnap),
+        );
+        await repository.saveReport(
+          createSavedReport(
+            id: 'b-keep-a3',
+            accountId: accA,
+            snapshot: sharedSnap,
+          ),
+        );
+        await repository.saveReport(
+          createSavedReport(
+            id: 'b-other-user',
+            accountId: accB,
+            snapshot: createSnapshot(id: 'snap-other-b', text: 'Other user'),
+          ),
+        );
+
+        // Attempt to batch-delete a1, a2, and other user's report while scoped to accA
+        final batchRes = await repository.deleteReports(
+          ['b-a1', 'b-a2', 'b-other-user', 'b-a1'],
+          accountId: accA,
+          enforceAccountScope: true,
+          tombstoneForCloud: true,
+        );
+        expect(batchRes.isSuccess, isTrue);
+        expect(batchRes.valueOrNull, equals(2));
+
+        expect(
+          (await repository.getReportById('b-a1', accountId: accA)).valueOrNull,
+          isNull,
+        );
+        expect(
+          (await repository.getReportById('b-a2', accountId: accA)).valueOrNull,
+          isNull,
+        );
+        expect(
+          (await repository.getReportById(
+            'b-keep-a3',
+            accountId: accA,
+          )).valueOrNull,
+          isNotNull,
+        );
+        expect(
+          (await repository.getReportById(
+            'b-other-user',
+            accountId: accB,
+          )).valueOrNull,
+          isNotNull,
+        );
+
+        // Verify orphan snapshot deleted while shared snapshot preserved
+        final db = repository.testDatabase!;
+        final orphanCheck = await db.query(
+          'text_snapshots',
+          where: 'id = ?',
+          whereArgs: ['snap-orphan-a1'],
+        );
+        expect(orphanCheck, isEmpty);
+
+        final sharedCheck = await db.query(
+          'text_snapshots',
+          where: 'id = ?',
+          whereArgs: ['snap-shared-batch'],
+        );
+        expect(sharedCheck, hasLength(1));
+
+        final tombstones = (await repository.getPendingTombstones(accA))
+            .valueOrNull!;
+        expect(tombstones, containsAll(['b-a1', 'b-a2']));
       });
     });
   });
