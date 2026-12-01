@@ -15,7 +15,7 @@
 
 ---
 
-## Project Progress (Modules 01–72 Verified; Phase 8 Active)
+## Project Progress (Modules 01–73 Verified; Phase 8 Active)
 
 TrustCue follows a bounded 100-module engineering roadmap across three active development branches (`frontend`, `backend`, `database`):
 
@@ -34,6 +34,7 @@ TrustCue follows a bounded 100-module engineering roadmap across three active de
   - **Module 70:** 1,000+ report SQLite indexing stress tests, History multi-select batch deletion (`isDeleting` mutex), and local XAMPP MariaDB/phpMyAdmin mirror (`trustcue_local`).
   - **Module 71:** Hardened lexical/structural rule precision (`RewardClaimRule`, `InvestmentReturnRule`, `UrgencyRule` closing `IMG-03`, `IMG-07`, `IMG-10`, and `IMG-15` gaps) and verified privacy-preserving `.txt` / `.pdf` export leasing & sharing.
   - **Module 72:** Hardened PDF layout wrapping, monospace excerpt typography, and BiDi/extended-Latin normalization across multi-page A4 exports (`PdfExportBuilder`).
+  - **Module 73:** Verified Privacy Center retention automation (`days30`/`days60`/`days90`), guest-scoped startup pruning (`account_id IS NULL`), cache cleanup, and isolated guest wipes.
 
 ---
 
