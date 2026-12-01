@@ -69,7 +69,11 @@
 
 ---
 
-## 4. Open Blocker & Manual Owner Actions
+## 4. Hosted Supabase DDL & DBeaver SSL Verification (Completed by Owner)
 
-- **Hosted Supabase DDL (`BLOCKED ON HOSTED DDL`):** Migrations `00009` (`profiles.avatar_path` + private `avatars` bucket storage policies) and `00010` (`ai_quota_reservations` + `reserve_ai_quota_v2`) require elevated DDL execution once inside **Supabase Studio -> SQL Editor** (`HOSTED_MIGRATIONS_00009_00010.sql`).
-- **DBeaver Cloud Connection / Certificate Verification (Manual Owner Step):** Download the Supabase PostgreSQL CA certificate (`.crt`/`.pem`) from Supabase Project Settings -> Database -> SSL Configuration, and create the PostgreSQL JDBC connection in DBeaver if external GUI inspection is needed for instructor demo alongside local phpMyAdmin (`http://localhost/phpmyadmin/`, schema `trustcue_local`).
+- **Hosted Supabase DDL Resolved:** Owner executed `HOSTED_MIGRATIONS_00009_00010.sql` in Supabase Studio SQL Editor (`yzqkmoqqvnhfmmrayfko`). Supabase SQL Editor, Table Editor, and Storage confirmed:
+  - All 6 v2 quota RPC functions live (`reserve_ai_quota_v2`, `dispatch_ai_quota_v2`, `commit_ai_quota_v2`, `release_ai_quota_v2`, `get_remaining_ai_quota`, `reap_abandoned_reservations`).
+  - All 4 `public` tables live (`profiles`, `ai_usage_quotas`, `ai_quota_reservations`, `synced_reports`).
+  - Private `avatars` Storage bucket configured (`2 MB`, `image/jpeg, image/png, image/webp`, `4` RLS policies).
+- **DBeaver Cloud Connection Verified:** Owner configured DBeaver `25.2.1` PostgreSQL JDBC (`42.7.13`) against Session Pooler (`aws-0-ap-northeast-1.pooler.supabase.com:5432`) with SSL mode `verify-ca` and Supabase Root CA `.crt`, returning **`Connected (5755 ms)`** on **`PostgreSQL 17.11`**.
+- **Follow-on Runtime Verification:** End-to-end authenticated mobile UI avatar upload and v2 quota round-trip await live device verification in upcoming runtime checks / Phase 8–10 verification.
