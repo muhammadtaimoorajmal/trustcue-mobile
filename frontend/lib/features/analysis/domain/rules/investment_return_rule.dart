@@ -52,9 +52,14 @@ class InvestmentReturnRule implements LocalRule {
       r'\b(?:invest|turn)\s+(?:\$|usd|eur|gbp)?\s*\d+\s+(?:into|and get)\s+(?:\$|usd|eur|gbp)?\s*\d+\b[^\r\n!?]{0,35}\b(?:in|within)\s+(?:\d+[- ](?:hours?|days?)|24 hours|48 hours|daily)\b',
       caseSensitive: false,
     ),
-    // High fixed daily / weekly return claims
+    // High fixed daily / weekly return claims with investment/bot/deposit context
     RegExp(
-      r'\b(?:earn|guarantee)\s+(?:\d+%\s*(?:daily|every day|per day|weekly)|fixed daily return)\b[^\r\n!?]{0,35}\b(?:on your investment|from your deposit|with our trading bot|crypto trading)\b',
+      r'\b(?:earn|guarantee|make|generate)\s+(?:\d+%\s*(?:daily|every day|per day|weekly|monthly)(?:\s+(?:returns?|profits?|yield|payouts?|income))?|fixed (?:daily|weekly) (?:return|profit|payout)s?)\b[^\r\n!?]{0,45}\b(?:on your investment|from your deposit|with (?:our |an? )?(?:automated\s+)?trading bot|crypto trading|automated signals?)\b',
+      caseSensitive: false,
+    ),
+    // Unrealistic extreme fixed daily or weekly percentage return claims (e.g. "Earn 500% weekly returns")
+    RegExp(
+      r'\b(?:earn|guarantee|make|generate|receive)\s+(?:[1-9]\d+%|\d{3,}%)\s*(?:daily|every day|per day|weekly)\s+(?:returns?|profits?|payouts?|yield)\b',
       caseSensitive: false,
     ),
   ];

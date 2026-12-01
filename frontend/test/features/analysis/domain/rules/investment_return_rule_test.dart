@@ -40,6 +40,8 @@ void main() {
       'Turn \$100 into \$1000 in 48 hours guaranteed.',
       'Earn 5% daily on your investment with our trading bot.',
       'Invest with guaranteed profit and zero risk.',
+      'Earn 500% weekly returns with automated trading bot.',
+      'Earn 250% weekly returns.',
     ];
 
     for (final text in positiveCases) {

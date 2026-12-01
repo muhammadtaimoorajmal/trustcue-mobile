@@ -117,7 +117,10 @@ const List<ScreenshotFixture> kScreenshotFixtures = [
         'Amazon: Congratulations! You\'ve been selected to receive a \$500 Amazon Gift Card. '
         'Claim yours within 24 hours at: shorturl.at/3uleX',
     expectedOutcome: AssessmentOutcomeState.indicatorsDetected,
-    expectedRuleIds: ['rule.reward.prize_claim'],
+    expectedRuleIds: [
+      'rule.reward.prize_claim',
+      'rule.urgency.immediate_action',
+    ],
   ),
   ScreenshotFixture(
     id: 'IMG-04',
@@ -164,8 +167,8 @@ const List<ScreenshotFixture> kScreenshotFixtures = [
     rawOcrText:
         'You have been added to VIP Investment Signals. Earn 500% weekly returns with automated trading bot. '
         'Join channel now: https://t.me/crypto_signals_vip',
-    expectedOutcome: AssessmentOutcomeState.noIndicatorsMatched,
-    expectedRuleIds: [],
+    expectedOutcome: AssessmentOutcomeState.indicatorsDetected,
+    expectedRuleIds: ['rule.investment.guaranteed_return'],
   ),
   ScreenshotFixture(
     id: 'IMG-08',
@@ -270,8 +273,8 @@ const List<ScreenshotFixture> kScreenshotFixtures = [
         'From: +63 950 944 6874\n'
         'NY State DMV: Final warning regarding unpaid toll violation. Settle immediately or your vehicle registration will be suspended. '
         'Pay at: https://nys-dmv-records.top',
-    expectedOutcome: AssessmentOutcomeState.noIndicatorsMatched,
-    expectedRuleIds: [],
+    expectedOutcome: AssessmentOutcomeState.indicatorsDetected,
+    expectedRuleIds: ['rule.urgency.immediate_action'],
   ),
   ScreenshotFixture(
     id: 'IMG-16',
@@ -487,5 +490,72 @@ void main() {
       final corruptResult = ImageValidator.validateBytes(corruptHeader);
       expect(corruptResult.isValid, isFalse);
     });
+  });
+
+  group('Module 71: Real OCR Heuristic Precision (IMG-03, IMG-07, IMG-10)', () {
+    test('detects IMG-03 hardware OCR gift card lure across wrapped clauses', () async {
+      final snapshot = TextSnapshot(
+        id: 'snap-m71-img03',
+        source: InputSource.screenshot,
+        text:
+            "Texting with (970) 815- Congratulations! You've been selected to "
+            'receive a \$500 Amazon gift card.\n'
+            'This is an exclusive offer, but you must claim it within the next '
+            '24 hours... https://shorturl.at/3uleX',
+        createdAt: DateTime.utc(2026, 12, 1, 10, 0),
+      );
+      final result = await pipeline.process(snapshot);
+      expect(result.isSuccess, isTrue);
+      final ids = result.valueOrNull!.groupedIndicators
+          .expand((g) => g.findings)
+          .map((f) => f.producerId)
+          .toSet();
+      expect(ids, contains('rule.reward.prize_claim'));
+      expect(ids, contains('rule.urgency.immediate_action'));
+    });
+
+    test(
+      'detects IMG-07 hardware OCR automated trading bot return claim',
+      () async {
+        final snapshot = TextSnapshot(
+          id: 'snap-m71-img07',
+          source: InputSource.screenshot,
+          text:
+              'You have been added to VIP Investment Signals. '
+              'Earn 500% weekly returns with automated trading bot. '
+              'Join channel now: https://t.me/crypto_signals_vip',
+          createdAt: DateTime.utc(2026, 12, 1, 10, 0),
+        );
+        final result = await pipeline.process(snapshot);
+        expect(result.isSuccess, isTrue);
+        final ids = result.valueOrNull!.groupedIndicators
+            .expand((g) => g.findings)
+            .map((f) => f.producerId)
+            .toSet();
+        expect(ids, contains('rule.investment.guaranteed_return'));
+      },
+    );
+
+    test(
+      'detects IMG-10 hardware OCR toll settlement urgency demand',
+      () async {
+        final snapshot = TextSnapshot(
+          id: 'snap-m71-img10',
+          source: InputSource.screenshot,
+          text:
+              'SCAM\nToll Enforcement Notice: You have an outstanding toll '
+              'balance of \$12.50. Settle immediately to avoid \$50 late fee: '
+              'https://toll-service-pay.info',
+          createdAt: DateTime.utc(2026, 12, 1, 10, 0),
+        );
+        final result = await pipeline.process(snapshot);
+        expect(result.isSuccess, isTrue);
+        final ids = result.valueOrNull!.groupedIndicators
+            .expand((g) => g.findings)
+            .map((f) => f.producerId)
+            .toSet();
+        expect(ids, contains('rule.urgency.immediate_action'));
+      },
+    );
   });
 }

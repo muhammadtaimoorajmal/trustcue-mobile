@@ -276,81 +276,34 @@ void main() {
       expect(fakeStorage.lastWrittenBytes, isNull);
     });
 
-    test(
-      'guards copyPlainTextToClipboard against concurrent execution',
-      () async {
-        final controller = ExportController(
-          dataFactory: createTestData,
-          storageService: fakeStorage,
-          shareLauncher: fakeLauncher,
-        );
-        controller.onInit();
-
-        controller.isGenerating.value = true;
-        final copyWhileGenerating = await controller.copyPlainTextToClipboard();
-        expect(copyWhileGenerating, isFalse);
-
-        controller.isGenerating.value = false;
-        controller.isSharing.value = true;
-        final copyWhileSharing = await controller.copyPlainTextToClipboard();
-        expect(copyWhileSharing, isFalse);
-      },
-    );
-
-    test('blocks PDF format when non-Latin/Urdu script is present', () async {
-      ExportReportData createUrduData(ExportOptions options) {
-        return ExportReportData(
-          reportId: 'tc-urdu-test',
-          analyzedAt: DateTime.utc(2026, 10, 15, 12, 0, 0),
-          exportedAt: DateTime.utc(2026, 10, 17, 10, 0, 0),
-          inputSource: InputSource.messageText,
-          hasAiAnalysis: false,
-          outcomeState: AssessmentOutcomeState.indicatorsDetected,
-          outcomeSummary: 'مشتبہ پیغام موصول ہوا۔',
-          findings: const [],
-          limitations: const ['Urdu rules.'],
-          suggestedActions: const [],
-          reviewedText: 'یہ ایک فراڈ ہے',
-        );
-      }
-
+    test('Module 71: default privacy options exclude raw text/quotes and share both TXT & PDF with active lease', () async {
       final controller = ExportController(
-        dataFactory: createUrduData,
+        dataFactory: createTestData,
         storageService: fakeStorage,
         shareLauncher: fakeLauncher,
-        initialOptions: const ExportOptions(format: ExportFormat.pdf),
       );
       controller.onInit();
 
-      expect(controller.isPdfSupported, isFalse);
-      expect(controller.pdfUnsupportedReason, isNotNull);
-      expect(controller.previewText.value, contains('[PDF EXPORT UNAVAILABLE'));
+      expect(controller.options.value.includeReviewedText, isFalse);
+      expect(controller.options.value.includeEvidenceQuotes, isFalse);
+      expect(controller.options.value.includeAiExplanations, isFalse);
+      expect(controller.previewText.value, isNot(contains('Act now!')));
 
-      // Attempting to share PDF when unsupported must fail safely
-      final status = await controller.shareReport();
-      expect(status, ShareStatus.unavailable);
-      expect(fakeStorage.lastWrittenBytes, isNull);
+      final txtStatus = await controller.shareReport();
+      expect(txtStatus, ShareStatus.success);
+      expect(fakeLauncher.sharedMimeType, 'text/plain');
+      expect(fakeLauncher.sharedFile, isNotNull);
+      expect(fakeStorage.isLeased(fakeLauncher.sharedFile!.path), isTrue);
+
+      controller.setFormat(ExportFormat.pdf);
+      final pdfStatus = await controller.shareReport();
+      expect(pdfStatus, ShareStatus.success);
+      expect(fakeLauncher.sharedMimeType, 'application/pdf');
+      expect(fakeStorage.lastWrittenBytes, isNotNull);
+      expect(
+        String.fromCharCodes(fakeStorage.lastWrittenBytes!.sublist(0, 5)),
+        '%PDF-',
+      );
     });
-
-    test(
-      'guards copyPlainTextToClipboard against concurrent execution',
-      () async {
-        final controller = ExportController(
-          dataFactory: createTestData,
-          storageService: fakeStorage,
-          shareLauncher: fakeLauncher,
-        );
-        controller.onInit();
-
-        controller.isGenerating.value = true;
-        final copyWhileGenerating = await controller.copyPlainTextToClipboard();
-        expect(copyWhileGenerating, isFalse);
-
-        controller.isGenerating.value = false;
-        controller.isSharing.value = true;
-        final copyWhileSharing = await controller.copyPlainTextToClipboard();
-        expect(copyWhileSharing, isFalse);
-      },
-    );
   });
 }

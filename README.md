@@ -1,53 +1,84 @@
 # TrustCue
 
-TrustCue is an offline-first, privacy-conscious Android application engineered to help people understand and identify potential scam indicators in suspicious digital communication—without surrendering private conversations or screenshots to automatic cloud uploads.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Backend Health](https://img.shields.io/badge/Cloud%20API-Live%20on%20Render-brightgreen)](https://trustcue-backend.onrender.com/health)
+
+**TrustCue** is an open-source, offline-first, privacy-conscious Android application engineered to help anyone inspect suspicious messages, screenshots, links, and QR codes for scam indicators—without surrendering private conversations or images to automatic cloud uploads.
 
 ---
 
-## Project Status (Modules 01–69 Verified; Phase 7 Signed Off)
+## Core Architecture & Live Cloud Services
 
-TrustCue follows a bounded 100-module engineering roadmap across three modular development branches (`frontend`, `backend`, `database`):
+- **100% Offline-First Core Engine (Flutter / Dart / SQLite):** Runs deterministic local scam heuristics, on-device ML Kit Latin OCR, offline QR/URL inspection, interactive evidence-span highlighting, PII redaction (`LocalSensitiveDataDetector`), bilingual English/Urdu RTL/BiDi UI, and privacy-reviewed `.txt` / `.pdf` report exports with zero required account or network access.
+- **Live Cloud Backend (FastAPI on Render):** [`https://trustcue-backend.onrender.com`](https://trustcue-backend.onrender.com) — serves optional Groq Cloud AI analysis with strict XML untrusted-input framing, UTF-16 exact evidence grounding, `/health` and `/ready` readiness probes, and structured privacy-safe telemetry.
+- **Live Cloud Database & Auth (Supabase PostgreSQL 17.11):** Handles verified GoTrue accounts, password recovery, private `avatars` storage RLS, durable daily AI quota reservations (`ai_quota_reservations`), and opt-in metadata-only cross-device sync (strictly bounded to a 6-key summary allowlist—never raw SMS text or screenshots).
 
-- **Core Mobile Client & Local Analysis (Modules 01–46, 51–58 — Phase 6 Complete):**
-  - First-run onboarding with versioned safe-use acknowledgment (`SharedPreferencesAsync`).
-  - Message text validation (10,000 Unicode code points / 40,000 UTF-8 bytes), modern Android Photo Picker screenshot preview (20MP / 10MB limits), and offline Google ML Kit Latin OCR.
-  - On-device URL/IP inspection and offline QR decoding, plus Android `ACTION_SEND` single-item Sharesheet intake.
-  - Privacy review and redaction pipeline (`LocalSensitiveDataDetector` for Luhn cards, OTPs, phone numbers, and emails) executed strictly before any optional upload.
-  - Deterministic 10-rule pure-Dart heuristics engine with uncertainty-preserving synthesis and interactive evidence-span trail.
-  - Pure-local SQLite persistence (`trustcue_local.db`), search/filtering, Privacy Center retention policies, bilingual English/Urdu localization, sanitized TXT/PDF export, and WCAG 2.1 AA accessibility polish.
-- **Release Engineering & Play Store Readiness (Modules 47–50):**
-  - R8 code/resource shrinking, 4096-bit RSA APK/AAB release signing, Play Store listing copy, 512x512 icon, 1024x500 feature graphic, device screenshots, and standalone HTML Privacy Policy & Account Deletion resources.
-- **Live Cloud Auth, Protected AI & Metadata Sync (Modules 59–69 — Phase 7 Complete):**
-  - Production FastAPI service deployed on Render (`https://trustcue-backend.onrender.com`) with hardened `/health` and `/ready` probes, structured privacy-safe observability, and persistent Supabase PostgreSQL quota enforcement.
-  - Live Supabase GoTrue registration, deep-link auth callback repair, password recovery, profile editing, and avatar lifecycle (hosted migrations `00009_00010` ready for Supabase Studio SQL execution).
+---
+
+## Project Progress (Modules 01–71 Verified; Phase 8 Active)
+
+TrustCue follows a bounded 100-module engineering roadmap across three active development branches (`frontend`, `backend`, `database`):
+
+- **Phase 1–6 — Core Client, Local Analysis & PII Redaction (Modules 01–58):**
+  - First-run onboarding (`SharedPreferencesAsync`), 10,000-rune / 40,000-byte text validation, Android Photo Picker preview (20MP / 10MB bounds), offline ML Kit OCR, URL/IP & QR inspection, and `ACTION_SEND` single-item Sharesheet intake.
+  - Strict client-side PII redaction (`LocalSensitiveDataDetector` for Luhn card numbers, OTPs, phone numbers, and emails) enforced prior to any optional upload.
+  - Deterministic 10-rule pure-Dart heuristics engine with uncertainty-preserving synthesis and interactive evidence-span highlighting.
+  - Local SQLite persistence (`trustcue_local.db`), full-text search/filtering, batch ACID deletion, Privacy Center retention automation, bilingual English/Urdu localization, `.txt` / `.pdf` exports, and WCAG 2.1 AA contrast & touch targets.
+- **Release Engineering & Distribution Setup (Modules 47–50):**
+  - R8 code/resource shrinking, 4096-bit RSA APK/AAB release signing (`frontend/scripts/build_release.ps1`), icons, feature graphics, and standalone Privacy Policy & Account Deletion assets.
+- **Phase 7 — Live Cloud Auth, Protected AI & Metadata Sync (Modules 59–69):**
+  - Deployed FastAPI backend on Render (`/health`, `/ready`), privacy-safe telemetry, and durable Supabase quota lifecycle (`00009` & `00010` schema/policies/RPCs live).
+  - Live Supabase Auth signup, deep-link callback verification, password recovery, profile editing, and avatar storage.
   - Opt-in metadata-only cloud sync (`sync_push_reports`, 6-key JSONB allowlist, deterministic conflict resolution, tombstone precedence, post-purge resurrection fencing, cross-account cursor isolation, and fail-closed DB error handling).
+- **Phase 8 — History Stress, Rule Precision & Data Controls (Modules 70–75, Active):**
+  - **Module 70:** 1,000+ report SQLite indexing stress tests, History multi-select batch deletion (`isDeleting` mutex), and local XAMPP MariaDB/phpMyAdmin mirror (`trustcue_local`).
+  - **Module 71:** Hardened lexical/structural rule precision (`RewardClaimRule`, `InvestmentReturnRule`, `UrgencyRule` closing `IMG-03`, `IMG-07`, `IMG-10`, and `IMG-15` gaps) and verified privacy-preserving `.txt` / `.pdf` export leasing & sharing.
 
 ---
 
-## Repository & Four-Branch Architecture
+## Repository & Four-Branch Structure
 
-Development strictly follows a four-branch model on `muhammadtaimoorajmal/trustcue-mobile`:
+Development cleanly isolates concerns across four branches on [`muhammadtaimoorajmal/trustcue-mobile`](https://github.com/muhammadtaimoorajmal/trustcue-mobile):
 
 | Branch | Directory / Scope | Automated CI |
 | :--- | :--- | :--- |
-| **`frontend`** *(this branch)* | `frontend/`: Flutter client, native Android bridge, local SQLite, widget/unit suites, shared `docs/` | `.github/workflows/frontend-ci.yml` (`dart format`, `flutter analyze`, 1,130+ tests, debug APK build) |
-| **`backend`** | `backend/`: FastAPI service, Groq AI grounding, persistent quota store, sync APIs, Render deploy | `.github/workflows/backend-ci.yml` (`ruff check`, OpenAPI 3.1 validation, 190+ pytest tests) |
-| **`database`** | `database/`: PostgreSQL 16 migrations (`00001`–`00010`), RLS policies, SQL regression tests `01`–`10` | `.github/workflows/database-ci.yml` (15 static schema checks + live `postgres:16-alpine` RLS suite) |
-| **`main`** | Reserved clean baseline (`a785db8`) | Held until final multi-branch integration gate (Module 100) |
+| **`frontend`** *(active)* | `frontend/`: Flutter client, native Android bridge, local SQLite, widget/unit suites, shared `docs/` | `.github/workflows/frontend-ci.yml` (`dart format`, `flutter analyze`, 1,140+ tests, debug APK) |
+| **`backend`** | `backend/`: FastAPI service, Groq AI grounding, persistent quota store, sync APIs, Render deploy | `.github/workflows/backend-ci.yml` (`ruff check`, OpenAPI 3.1 validation, 192 pytest tests) |
+| **`database`** | `database/`: PostgreSQL migrations (`00001`–`00010`), RLS policies, SQL tests `01`–`10`, MariaDB mirror | `.github/workflows/database-ci.yml` (16 static schema checks + live `postgres:16-alpine` RLS suite) |
+| **`main`** | Reserved pre-integration baseline (`a785db8`) | Unified merge target upon Module 100 completion |
+
+---
+
+## Quick Start: Build, Run & Contribute
+
+Anyone can clone, run offline checks, or connect to the cloud backend:
+- **Cloud API Health:** [`https://trustcue-backend.onrender.com/health`](https://trustcue-backend.onrender.com/health) &middot; [`/ready`](https://trustcue-backend.onrender.com/ready)
+- **Android Build (Offline Mode or Cloud Mode):**
+  ```bash
+  git clone -b frontend https://github.com/muhammadtaimoorajmal/trustcue-mobile.git
+  cd trustcue-mobile/frontend
+  flutter pub get
+  flutter run          # Runs 100% locally offline (or pass --dart-define-from-file for Cloud AI/Sync)
+  ```
+- **Build Signed Release APK (Windows PowerShell):**
+  ```powershell
+  cd frontend
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_release.ps1 -Install
+  ```
 
 ---
 
 ## Project Documentation
 - [Completion Register (Modules 01–100)](docs/COMPLETION_REGISTER.md)
 - [Whole-Project Status Review](docs/reports/PROJECT_STATUS_AFTER_MODULE_65.md)
-- [Final Audit & Acceptance Register (Module 50)](docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md)
-- [Fixture Acceptance Matrix (Module 50)](docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md)
-- [Project State](docs/PROJECT_STATE.md)
-- [Module Log](docs/MODULE_LOG.md)
+- [Module 70 Evidence & Review Gate](docs/evidence/module_70/MODULE_70_EVIDENCE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Data Contracts](docs/DATA_CONTRACTS.md)
 - [Design Specification](docs/DESIGN_SPEC.md)
 - [Design Brand Board](docs/design/brand_board.svg)
+- [Project State](docs/PROJECT_STATE.md) &middot; [Module Log](docs/MODULE_LOG.md)
+
+---
 
 ## Development & Phone Verification
 To verify the development baseline, navigate to the `frontend/` directory and run the following checks:
@@ -119,3 +150,9 @@ To restore the normal application after checking the preview:
 ```bash
 flutter run -d "ACTUAL_DEVICE_ID" -t lib/main.dart
 ```
+
+---
+
+## License
+
+TrustCue is open-source software licensed under the [MIT License](LICENSE).

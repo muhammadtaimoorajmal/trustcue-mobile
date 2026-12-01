@@ -36,9 +36,9 @@ class RewardClaimRule implements LocalRule {
       r'\b(?:congratulations|you (?:have )?won|you are (?:the|our) (?:lucky )?winner)\b[^\r\n]{0,60}\b(?:claim (?:here|now|today|below|your (?:prize|reward|winnings?|gift|payout))|reply (?:to|with)|click (?:here|below) to claim|fill (?:in|out) (?:the|your) details)\b',
       caseSensitive: false,
     ),
-    // Selected / chosen for reward + claim instruction (e.g. "Selected to receive a free $500 gift card, claim immediately.")
+    // Selected / chosen for reward + claim instruction (tolerates OCR line breaks and extra clause filler)
     RegExp(
-      r'\b(?:selected|chosen)\b[^\r\n!?]{0,45}\b(?:prize|gift card|reward|\$?\d+[\d,]*|lottery|sweepstakes)\b[^\r\n!?]{0,45}\b(?:claim|collect|redeem|verify|reply)\b',
+      r'\b(?:selected|chosen)\b[^!?]{0,55}\b(?:prize|gift card|reward|\$?\d+[\d,]*|lottery|sweepstakes)\b[^!?]{0,75}\b(?:claim|collect|redeem|verify|reply)\b',
       caseSensitive: false,
     ),
     // Unclaimed refund or money notification (e.g. "You have an unclaimed refund of $1,240")

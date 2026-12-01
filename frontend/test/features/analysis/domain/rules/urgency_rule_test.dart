@@ -46,6 +46,10 @@ void main() {
           'Please verify your account within 24 hours to avoid suspension.',
       'Final notice before': 'Final notice before your membership expires.',
       'Time is running out': 'Time is running out to confirm your ticket.',
+      'Settle immediately':
+          'Settle immediately to avoid \$50 late fee on your toll balance.',
+      'claim it within the next 24 hours':
+          'Exclusive offer, but you must claim it within the next 24 hours.',
     };
 
     positiveCases.forEach((expectedSnippet, input) {

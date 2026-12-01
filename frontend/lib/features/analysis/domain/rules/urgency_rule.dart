@@ -31,9 +31,9 @@ class UrgencyRule implements LocalRule {
       'Message contains phrasing that demands immediate action, imposes an urgent deadline, or conveys a time-sensitive ultimatum.';
 
   static final List<RegExp> _patterns = [
-    // Action verb + immediate qualifier (e.g. "respond immediately", "act right now")
+    // Action verb + immediate qualifier (e.g. "respond immediately", "settle immediately", "act right now")
     RegExp(
-      r'\b(?:act|respond|reply|verify|confirm|call|click|update|pay|resolve|contact us)\b[^\r\n.!?]{0,35}\b(?:immediately|urgently|right now|at once|without delay)\b',
+      r'\b(?:act|respond|reply|verify|confirm|call|click|update|pay|resolve|settle|claim|redeem|contact us)\b[^\r\n.!?]{0,35}\b(?:immediately|urgently|right now|at once|without delay)\b',
       caseSensitive: false,
     ),
     // Immediate qualifier + action/attention noun + required/needed (e.g. "immediate attention required")
@@ -46,14 +46,14 @@ class UrgencyRule implements LocalRule {
       r'\b(?:action|response|verification|attention)\b[^\r\n.!?]{0,25}\b(?:required|needed)\b[^\r\n.!?]{0,30}\b(?:immediately|urgently|right now|at once|without delay)\b',
       caseSensitive: false,
     ),
-    // Explicit action + short deadline (e.g. "verify your account within 24 hours", "pay within 48h")
+    // Explicit action + short deadline (e.g. "verify your account within 24 hours", "claim it within the next 24 hours")
     RegExp(
-      r'\b(?:respond|reply|verify|confirm|update|pay|act|resolve)\b[^\r\n.!?]{0,35}\b(?:within|in the next)\s+(?:\d+|one|two|three|twenty[- ]four|forty[- ]eight)\s*(?:minutes?|mins?|hours?|hrs?|h)\b',
+      r'\b(?:respond|reply|verify|confirm|update|pay|act|resolve|settle|claim|redeem)\b[^\r\n.!?]{0,35}\b(?:within(?:\s+the\s+next)?|in\s+the\s+next)\s+(?:\d+|one|two|three|twenty[- ]four|forty[- ]eight)\s*(?:minutes?|mins?|hours?|hrs?|h)\b',
       caseSensitive: false,
     ),
-    // Short deadline + consequence/ultimatum (e.g. "within 24 hours to avoid suspension", "within 24h to avoid")
+    // Short deadline + consequence/ultimatum (e.g. "within 24 hours to avoid suspension", "within the next 24h to avoid")
     RegExp(
-      r'\b(?:within|in the next)\s+(?:\d+|one|two|three|twenty[- ]four|forty[- ]eight)\s*(?:minutes?|mins?|hours?|hrs?|h)\b[^\r\n.!?]{0,45}\b(?:or|to avoid|before|otherwise|failure to)\b',
+      r'\b(?:within(?:\s+the\s+next)?|in\s+the\s+next)\s+(?:\d+|one|two|three|twenty[- ]four|forty[- ]eight)\s*(?:minutes?|mins?|hours?|hrs?|h)\b[^\r\n.!?]{0,45}\b(?:or|to avoid|before|otherwise|failure to)\b',
       caseSensitive: false,
     ),
     // Ultimatum / expiring notice (e.g. "final notice before closure", "time is running out")

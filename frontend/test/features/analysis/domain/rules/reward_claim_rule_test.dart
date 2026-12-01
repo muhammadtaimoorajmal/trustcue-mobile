@@ -40,6 +40,7 @@ void main() {
       'Chosen as the winner of the holiday sweepstakes, reply to collect.',
       'Please pay \$15 shipping fee to claim your prize package.',
       'Wire clearance fee to release your lottery winnings.',
+      "You've been selected to receive a \$500 Amazon gift card. This is an exclusive offer, but you must claim it.",
     ];
 
     for (final text in positiveCases) {
