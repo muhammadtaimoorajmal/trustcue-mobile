@@ -136,15 +136,33 @@ class PrivacyController extends GetxController {
         currentAccountId: currentAccountId,
         includeGuest: true,
       );
+      if (pruneRes.isFailure) {
+        final msg =
+            pruneRes.failureOrNull?.message ??
+            'Failed to prune expired reports.';
+        statusMessage.value = msg;
+        if (Get.context != null) {
+          Get.snackbar(
+            'Retention Pruning Failed',
+            msg,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        }
+        return;
+      }
       final count = pruneRes.valueOrNull ?? 0;
       await loadStatus();
-      Get.snackbar(
-        'Retention Pruning Complete',
-        count == 0
-            ? 'No reports were older than ${currentPolicy.value.label}.'
-            : 'Pruned $count expired report(s) from this device.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      final msg = count == 0
+          ? 'No reports were older than ${currentPolicy.value.label}.'
+          : 'Pruned $count expired report(s) from this device.';
+      statusMessage.value = msg;
+      if (Get.context != null) {
+        Get.snackbar(
+          'Retention Pruning Complete',
+          msg,
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
     } finally {
       isLoading.value = false;
     }
@@ -158,15 +176,19 @@ class PrivacyController extends GetxController {
           .cleanupOrphanFiles();
       final clearedExports = await _exportStorageService.cleanupAllExports();
       final total = clearedScreenshots + clearedExports;
+      final msg = total == 0
+          ? 'No temporary files were found in cache.'
+          : 'Cleared $total cached temporary file(s).';
+      statusMessage.value = msg;
       if (Get.context != null) {
         Get.snackbar(
           'Temporary Cache Cleared',
-          total == 0
-              ? 'No temporary files were found in cache.'
-              : 'Cleared $total cached temporary file(s).',
+          msg,
           snackPosition: SnackPosition.BOTTOM,
         );
       }
+    } catch (e) {
+      statusMessage.value = 'Failed to clear temporary cache: $e';
     } finally {
       isLoading.value = false;
     }
@@ -200,13 +222,31 @@ class PrivacyController extends GetxController {
     isLoading.value = true;
     try {
       final res = await repository.deleteReportsForAccount(accountId);
+      if (res.isFailure) {
+        final msg =
+            res.failureOrNull?.message ?? 'Failed to delete account reports.';
+        statusMessage.value = msg;
+        if (Get.context != null) {
+          Get.snackbar(
+            'Deletion Failed',
+            msg,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        }
+        return;
+      }
       final count = res.valueOrNull ?? 0;
       await loadStatus();
-      Get.snackbar(
-        'Account Reports Deleted',
-        'Deleted $count report(s) for this account from device storage.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      final msg =
+          'Deleted $count report(s) for this account from device storage.';
+      statusMessage.value = msg;
+      if (Get.context != null) {
+        Get.snackbar(
+          'Account Reports Deleted',
+          msg,
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
     } finally {
       isLoading.value = false;
     }
@@ -234,13 +274,30 @@ class PrivacyController extends GetxController {
     isLoading.value = true;
     try {
       final res = await repository.deleteGuestReports();
+      if (res.isFailure) {
+        final msg =
+            res.failureOrNull?.message ?? 'Failed to delete guest reports.';
+        statusMessage.value = msg;
+        if (Get.context != null) {
+          Get.snackbar(
+            'Deletion Failed',
+            msg,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        }
+        return;
+      }
       final count = res.valueOrNull ?? 0;
       await loadStatus();
-      Get.snackbar(
-        'Guest Reports Deleted',
-        'Deleted $count guest report(s) from device storage.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      final msg = 'Deleted $count guest report(s) from device storage.';
+      statusMessage.value = msg;
+      if (Get.context != null) {
+        Get.snackbar(
+          'Guest Reports Deleted',
+          msg,
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
     } finally {
       isLoading.value = false;
     }

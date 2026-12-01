@@ -173,5 +173,52 @@ void main() {
       // Stop sync & delete cloud summaries visible
       expect(find.text('Stop Sync & Delete Cloud Summaries'), findsOneWidget);
     });
+
+    testWidgets(
+      'Module 73: PrivacyScreen changes retention dropdown (30/60/90d) and wipes guest reports cleanly',
+      (tester) async {
+        tester.view.physicalSize = const Size(1080, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await fakeRepo.saveReport(
+          createSampleReport(id: 'rep-g-wipe', accountId: null),
+        );
+        await fakeRepo.saveReport(
+          createSampleReport(id: 'rep-a-keep', accountId: 'acc-keep-1'),
+        );
+        await controller.loadStatus();
+
+        await tester.pumpWidget(const GetMaterialApp(home: PrivacyScreen()));
+        await tester.pumpAndSettle();
+
+        // Change retention policy via dropdown to 60 days
+        await tester.tap(find.text('Keep indefinitely (Default)'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('60 days').last);
+        await tester.pumpAndSettle();
+        expect(
+          await fakePrefs.getRetentionPolicy(),
+          equals(RetentionPolicy.days60),
+        );
+
+        // Tap Clear Guest Reports (1) and confirm
+        await tester.ensureVisible(find.text('Clear Guest Reports (1)'));
+        await tester.tap(find.text('Clear Guest Reports (1)'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Clear Guest Reports'), findsOneWidget);
+        await tester.tap(find.text('Delete guest reports'));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+        await tester.pumpAndSettle();
+
+        expect(fakeRepo.storage.containsKey('rep-g-wipe'), isFalse);
+        expect(fakeRepo.storage.containsKey('rep-a-keep'), isTrue);
+      },
+    );
   });
 }

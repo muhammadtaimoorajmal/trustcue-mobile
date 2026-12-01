@@ -188,5 +188,42 @@ void main() {
       expect(result.isFailure, isTrue);
       expect(result.failureOrNull?.message, contains('Disk I/O error'));
     });
+
+    test('Module 73: enforces exact 60-day and 90-day cutoff boundaries and enum fallback', () async {
+      expect(RetentionPolicy.fromString('invalid'), RetentionPolicy.never);
+      expect(RetentionPolicy.fromString(null), RetentionPolicy.never);
+      expect(RetentionPolicy.fromString('days60'), RetentionPolicy.days60);
+      expect(RetentionPolicy.fromString('days90'), RetentionPolicy.days90);
+
+      await fakeRepository.saveReport(
+        createSampleReport(
+          id: 'rep-95d',
+          savedAt: baseTime.subtract(const Duration(days: 95)),
+        ),
+      );
+      await fakeRepository.saveReport(
+        createSampleReport(
+          id: 'rep-70d',
+          savedAt: baseTime.subtract(const Duration(days: 70)),
+        ),
+      );
+      await fakeRepository.saveReport(
+        createSampleReport(
+          id: 'rep-40d',
+          savedAt: baseTime.subtract(const Duration(days: 40)),
+        ),
+      );
+
+      await retentionService.setPolicy(RetentionPolicy.days90);
+      final prune90 = await retentionService.pruneExpiredReports(now: baseTime);
+      expect(prune90.valueOrNull, equals(1)); // only 95d pruned
+
+      await retentionService.setPolicy(RetentionPolicy.days60);
+      final prune60 = await retentionService.pruneExpiredReports(now: baseTime);
+      expect(prune60.valueOrNull, equals(1)); // 70d pruned; 40d retained
+
+      final remaining = await fakeRepository.searchReportSummaries(query: '');
+      expect(remaining.valueOrNull!.map((e) => e.id), equals(['rep-40d']));
+    });
   });
 }

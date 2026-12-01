@@ -1288,6 +1288,99 @@ void main() {
             .valueOrNull!;
         expect(tombstones, containsAll(['b-a1', 'b-a2']));
       });
+
+      test('Module 73: pruneReportsOlderThan enforces 30/60/90 cutoffs, guest isolation, and snapshot/sync cleanup', () async {
+        final now = DateTime.utc(2026, 12, 1, 12, 0, 0);
+        const accA = 'acc-m73-a';
+
+        await repository.saveReport(
+          createSavedReport(
+            id: 'r-guest-100d',
+            snapshot: createSnapshot(
+              id: 'snap-g100',
+              text: 'Old guest message',
+            ),
+            accountId: null,
+            savedAt: now.subtract(const Duration(days: 100)),
+          ),
+        );
+        await repository.saveReport(
+          createSavedReport(
+            id: 'r-accA-45d',
+            snapshot: createSnapshot(
+              id: 'snap-a45',
+              text: 'Account A 45d message',
+            ),
+            accountId: accA,
+            savedAt: now.subtract(const Duration(days: 45)),
+          ),
+        );
+        await repository.saveReport(
+          createSavedReport(
+            id: 'r-accA-10d',
+            snapshot: createSnapshot(
+              id: 'snap-a10',
+              text: 'Account A recent message',
+            ),
+            accountId: accA,
+            savedAt: now.subtract(const Duration(days: 10)),
+          ),
+        );
+        await repository.markReportsSynced(accA, ['r-accA-45d'], now);
+
+        // 1. Guest-only prune when signed out (accountId: null, includeGuest: true)
+        // must remove r-guest-100d WITHOUT touching signed-out Account A's 45d report.
+        final guestOnlyPrune = await repository.pruneReportsOlderThan(
+          now.subtract(const Duration(days: 90)),
+          accountId: null,
+          includeGuest: true,
+        );
+        expect(guestOnlyPrune.valueOrNull, equals(1));
+        expect(
+          (await repository.getReportById(
+            'r-guest-100d',
+            accountId: null,
+          )).valueOrNull,
+          isNull,
+        );
+        expect(
+          (await repository.getReportById(
+            'r-accA-45d',
+            accountId: accA,
+          )).valueOrNull,
+          isNotNull,
+        );
+
+        // 2. 30-day retention prune when Account A is active removes r-accA-45d,
+        // cleans orphan snapshot & sync_metadata without issuing cloud tombstones.
+        final accPrune = await repository.pruneReportsOlderThan(
+          now.subtract(const Duration(days: 30)),
+          accountId: accA,
+          includeGuest: true,
+        );
+        expect(accPrune.valueOrNull, equals(1));
+        expect(
+          (await repository.getReportById(
+            'r-accA-10d',
+            accountId: accA,
+          )).valueOrNull,
+          isNotNull,
+        );
+
+        final db = repository.testDatabase!;
+        expect(
+          await db.query(
+            'text_snapshots',
+            where: 'id IN (?, ?)',
+            whereArgs: ['snap-g100', 'snap-a45'],
+          ),
+          isEmpty,
+        );
+        expect(
+          (await repository.getPendingTombstones(accA)).valueOrNull,
+          isEmpty,
+        );
+      });
     });
   });
 }

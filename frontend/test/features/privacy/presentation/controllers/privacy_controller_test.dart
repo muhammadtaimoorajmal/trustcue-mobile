@@ -200,6 +200,7 @@ void main() {
         await testCtrl.clearTemporaryFiles();
 
         expect(testCtrl.isLoading.value, isFalse);
+        expect(testCtrl.statusMessage.value, contains('4'));
       },
     );
 

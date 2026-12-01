@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
 import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
+import 'package:trustcue_mobile/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:trustcue_mobile/features/onboarding/data/onboarding_preferences.dart';
 import 'package:trustcue_mobile/features/reports/data/database/app_database.dart';
 import 'package:trustcue_mobile/features/reports/data/services/retention_preferences.dart';
@@ -42,8 +43,16 @@ class _StartupScreenState extends State<StartupScreen> {
       final prefs = Get.isRegistered<RetentionPreferences>()
           ? Get.find<RetentionPreferences>()
           : LocalRetentionPreferences();
+      final currentAccountId = Get.isRegistered<AuthController>()
+          ? Get.find<AuthController>().user.value?.id
+          : null;
       final service = RetentionService(preferences: prefs, repository: repo);
-      unawaited(service.pruneExpiredReports());
+      unawaited(
+        service.pruneExpiredReports(
+          currentAccountId: currentAccountId,
+          includeGuest: true,
+        ),
+      );
     } catch (_) {}
   }
 

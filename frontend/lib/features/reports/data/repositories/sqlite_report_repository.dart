@@ -842,7 +842,8 @@ class SqliteReportRepository implements LocalReportRepository {
               '${DatabaseConstants.colReportSavedAt} < ? AND ${DatabaseConstants.colReportAccountId} = ?';
           whereArgs = [cutoffStr, accountId];
         } else if (includeGuest) {
-          whereClause = '${DatabaseConstants.colReportSavedAt} < ?';
+          whereClause =
+              '${DatabaseConstants.colReportSavedAt} < ? AND ${DatabaseConstants.colReportAccountId} IS NULL';
           whereArgs = [cutoffStr];
         } else {
           return const Result.success(0);
