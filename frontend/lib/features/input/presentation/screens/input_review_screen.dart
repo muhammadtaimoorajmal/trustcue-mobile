@@ -201,11 +201,7 @@ class InputReviewScreen extends GetView<InputReviewController> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.check_circle_outline,
-                  color: successColor,
-                  size: 22,
-                ),
+                Icon(Icons.check_circle_outline, color: successColor, size: 22),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Semantics(

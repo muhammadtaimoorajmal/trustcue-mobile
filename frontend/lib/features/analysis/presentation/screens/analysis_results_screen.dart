@@ -256,7 +256,8 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
       }
 
       return Semantics(
-        liveRegion: aiState == AiAnalysisState.submitting ||
+        liveRegion:
+            aiState == AiAnalysisState.submitting ||
             aiState == AiAnalysisState.completed ||
             aiState == AiAnalysisState.failed,
         child: Container(
