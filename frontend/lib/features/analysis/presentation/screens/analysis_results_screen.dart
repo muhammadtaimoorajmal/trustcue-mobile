@@ -93,29 +93,32 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
         padding: const EdgeInsets.symmetric(
           vertical: AppSpacing.pagePaddingLarge,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Semantics(
-              label: 'Running local scam indicator checks on this device',
-              child: const CircularProgressIndicator(),
-            ),
-            const SizedBox(height: AppSpacing.pagePaddingSmall),
-            Text(
-              'Analyzing on this device...',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
+        child: Semantics(
+          liveRegion: true,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Semantics(
+                label: 'Running local scam indicator checks on this device',
+                child: const CircularProgressIndicator(),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Evaluating text using on-device rules.\nNothing is being uploaded to any server or network.',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.hintColor,
+              const SizedBox(height: AppSpacing.pagePaddingSmall),
+              Text(
+                'Analyzing on this device...',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: 8),
+              Text(
+                'Evaluating text using on-device rules.\nNothing is being uploaded to any server or network.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.hintColor,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -252,35 +255,40 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
         icon = Icons.phonelink_lock_outlined;
       }
 
-      return Container(
-        padding: const EdgeInsets.all(AppSpacing.pagePaddingSmall),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: theme.dividerColor),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, size: 20, color: theme.colorScheme.primary),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: theme.colorScheme.primary,
+      return Semantics(
+        liveRegion: aiState == AiAnalysisState.submitting ||
+            aiState == AiAnalysisState.completed ||
+            aiState == AiAnalysisState.failed,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.pagePaddingSmall),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: theme.dividerColor),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 20, color: theme.colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(subtitle, style: theme.textTheme.bodySmall),
-                ],
+                    const SizedBox(height: 2),
+                    Text(subtitle, style: theme.textTheme.bodySmall),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     });
@@ -330,10 +338,13 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                 Icon(icon, color: iconColor, size: 24),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    heading,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      heading,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),

@@ -90,7 +90,10 @@ class AccountScreen extends GetView<AuthController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Guest Mode', style: theme.textTheme.headlineSmall),
+        Semantics(
+          header: true,
+          child: Text('Guest Mode', style: theme.textTheme.headlineSmall),
+        ),
         const SizedBox(height: 8),
         Text(
           'You are currently using TrustCue locally without an account. '
@@ -185,7 +188,10 @@ class AccountScreen extends GetView<AuthController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Your Account', style: theme.textTheme.headlineSmall),
+          Semantics(
+            header: true,
+            child: Text('Your Account', style: theme.textTheme.headlineSmall),
+          ),
           const SizedBox(height: AppSpacing.pagePaddingMedium),
 
           // Identity & Display Name Card
@@ -220,15 +226,17 @@ class AccountScreen extends GetView<AuthController> {
                                     : Colors.orange,
                               ),
                               const SizedBox(width: 4),
-                              Text(
-                                user.emailVerified
-                                    ? 'Email verified'
-                                    : 'Verification pending',
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: user.emailVerified
-                                      ? Colors.green
-                                      : Colors.orange,
-                                  fontWeight: FontWeight.bold,
+                              Flexible(
+                                child: Text(
+                                  user.emailVerified
+                                      ? 'Email verified'
+                                      : 'Verification pending',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: user.emailVerified
+                                        ? Colors.green
+                                        : Colors.orange,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             ],
@@ -236,12 +244,16 @@ class AccountScreen extends GetView<AuthController> {
                         ],
                       ),
                     ),
-                    OutlinedButton.icon(
-                      onPressed: () => _showEditProfileDialog(context),
-                      icon: const Icon(Icons.edit_outlined, size: 16),
-                      label: const Text('Edit Profile'),
-                    ),
                   ],
+                ),
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _showEditProfileDialog(context),
+                    icon: const Icon(Icons.edit_outlined, size: 16),
+                    label: const Text('Edit Profile'),
+                  ),
                 ),
                 const Divider(height: 24),
 
@@ -709,20 +721,25 @@ class AccountScreen extends GetView<AuthController> {
   ) {
     const double size = 52;
     final avatarUrl = profile?.avatarUrl;
-    if (avatarUrl != null && avatarUrl.isNotEmpty) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(size / 2),
-        child: Image.network(
-          avatarUrl,
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          errorBuilder: (_, _, _) =>
-              _buildFallbackAvatar(theme, profile, user, size),
-        ),
-      );
-    }
-    return _buildFallbackAvatar(theme, profile, user, size);
+    final Widget avatar = (avatarUrl != null && avatarUrl.isNotEmpty)
+        ? ClipRRect(
+            borderRadius: BorderRadius.circular(size / 2),
+            child: Image.network(
+              avatarUrl,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) =>
+                  _buildFallbackAvatar(theme, profile, user, size),
+            ),
+          )
+        : _buildFallbackAvatar(theme, profile, user, size);
+    return Semantics(
+      label: 'Profile avatar',
+      image: true,
+      excludeSemantics: true,
+      child: avatar,
+    );
   }
 
   Widget _buildFallbackAvatar(

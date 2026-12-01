@@ -76,9 +76,15 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
                     SizedBox(
                       width: 48,
                       height: 48,
-                      child: Checkbox(
-                        value: widget.isSelected,
-                        onChanged: (_) => widget.onToggleSelect?.call(),
+                      child: MergeSemantics(
+                        child: Semantics(
+                          label:
+                              'Select report saved ${_formatTimestamp(widget.summary.savedAt)}',
+                          child: Checkbox(
+                            value: widget.isSelected,
+                            onChanged: (_) => widget.onToggleSelect?.call(),
+                          ),
+                        ),
                       ),
                     )
                   else

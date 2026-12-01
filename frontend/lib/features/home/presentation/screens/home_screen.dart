@@ -139,18 +139,23 @@ class HomeScreen extends GetView<HomeController> {
           children: [
             Row(
               children: [
-                Image.asset(
-                  'assets/branding/logo.png',
-                  width: 32,
-                  height: 32,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const SizedBox.shrink(),
+                ExcludeSemantics(
+                  child: Image.asset(
+                    'assets/branding/logo.png',
+                    width: 32,
+                    height: 32,
+                    errorBuilder: (context, error, stackTrace) =>
+                        const SizedBox.shrink(),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    'Understand the signals.',
-                    style: theme.textTheme.headlineSmall,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      'Understand the signals.',
+                      style: theme.textTheme.headlineSmall,
+                    ),
                   ),
                 ),
               ],
@@ -238,10 +243,13 @@ class HomeScreen extends GetView<HomeController> {
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text(
-                          'home_education_title'.tr,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            'home_education_title'.tr,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),
@@ -278,9 +286,12 @@ class HomeScreen extends GetView<HomeController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Pause before you act.',
-                    style: theme.textTheme.titleLarge,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      'Pause before you act.',
+                      style: theme.textTheme.titleLarge,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(

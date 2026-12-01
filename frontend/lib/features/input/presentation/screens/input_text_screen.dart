@@ -115,11 +115,14 @@ class InputTextScreen extends GetView<InputTextController> {
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            'Text prepared on this device. It has not been analyzed or sent anywhere.',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.primary,
-                              fontWeight: FontWeight.w600,
+                          child: Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              'Text prepared on this device. It has not been analyzed or sent anywhere.',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: theme.colorScheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
@@ -144,10 +147,13 @@ class InputTextScreen extends GetView<InputTextController> {
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            'Reviewed text confirmed on device.',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
+                          child: Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              'Reviewed text confirmed on device.',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),

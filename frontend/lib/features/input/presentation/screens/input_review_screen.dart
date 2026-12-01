@@ -175,7 +175,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
 
         // Sensitive Data Suggestions Section
         if (controller.hasDetected.value) ...[
-          _buildSensitiveDataSection(theme, brightness),
+          Semantics(
+            liveRegion: true,
+            child: _buildSensitiveDataSection(theme, brightness),
+          ),
           const SizedBox(height: AppSpacing.pagePaddingSmall),
         ],
 
@@ -198,14 +201,21 @@ class InputReviewScreen extends GetView<InputReviewController> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.check_circle_outline, color: successColor, size: 22),
+                Icon(
+                  Icons.check_circle_outline,
+                  color: successColor,
+                  size: 22,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    'Reviewed text is ready on this device. It has not been analyzed or sent anywhere.',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: successColor,
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      'Reviewed text is ready on this device. It has not been analyzed or sent anywhere.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: successColor,
+                      ),
                     ),
                   ),
                 ),

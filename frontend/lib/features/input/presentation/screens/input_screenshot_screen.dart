@@ -113,10 +113,13 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(
-                              controller.validationError.value!.message,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.colorScheme.error,
+                            child: Semantics(
+                              liveRegion: true,
+                              child: Text(
+                                controller.validationError.value!.message,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: theme.colorScheme.error,
+                                ),
                               ),
                             ),
                           ),
@@ -229,10 +232,13 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(
-                              controller.validationError.value!.message,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.colorScheme.error,
+                            child: Semantics(
+                              liveRegion: true,
+                              child: Text(
+                                controller.validationError.value!.message,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: theme.colorScheme.error,
+                                ),
                               ),
                             ),
                           ),

@@ -31,7 +31,10 @@ class HistoryScreen extends GetView<HistoryController> {
                 constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 onPressed: isDeleting ? null : controller.exitSelectionMode,
               ),
-              title: Text('$selectedCount selected'),
+              title: Semantics(
+                liveRegion: true,
+                child: Text('$selectedCount selected'),
+              ),
               actions: [
                 IconButton(
                   icon: const Icon(Icons.select_all),
@@ -133,11 +136,14 @@ class HistoryScreen extends GetView<HistoryController> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            '${controller.totalCount.value} saved report(s)',
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.hintColor,
-                              fontWeight: FontWeight.w600,
+                          Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              '${controller.totalCount.value} saved report(s)',
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: theme.hintColor,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                           if (controller.searchQuery.isNotEmpty ||
