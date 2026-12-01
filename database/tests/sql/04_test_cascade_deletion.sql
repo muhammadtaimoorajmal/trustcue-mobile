@@ -25,6 +25,10 @@ ON CONFLICT (id) DO UPDATE SET display_name = 'Cascade Target', sync_enabled = E
 INSERT INTO public.ai_usage_quotas (user_id, quota_date, request_count, token_count)
 VALUES ('c0000000-0000-0000-0000-000000000003', CURRENT_DATE, 5, 1200);
 
+-- AI Quota Reservations (Migration 00010)
+INSERT INTO public.ai_quota_reservations (user_id, quota_date, status)
+VALUES ('c0000000-0000-0000-0000-000000000003', CURRENT_DATE, 'committed');
+
 -- Synced Reports
 INSERT INTO public.synced_reports (
     user_id, client_report_id, snapshot_id, schema_version, revision,
@@ -39,18 +43,20 @@ INSERT INTO public.synced_reports (
     now()
 );
 
--- 3. Assert all 3 child records exist prior to deletion
+-- 3. Assert all 4 child records exist prior to deletion
 DO $$
 DECLARE
     v_prof_count INT;
     v_quota_count INT;
+    v_res_count INT;
     v_rep_count INT;
 BEGIN
     SELECT count(*) INTO v_prof_count FROM public.profiles WHERE id = 'c0000000-0000-0000-0000-000000000003';
     SELECT count(*) INTO v_quota_count FROM public.ai_usage_quotas WHERE user_id = 'c0000000-0000-0000-0000-000000000003';
+    SELECT count(*) INTO v_res_count FROM public.ai_quota_reservations WHERE user_id = 'c0000000-0000-0000-0000-000000000003';
     SELECT count(*) INTO v_rep_count FROM public.synced_reports WHERE user_id = 'c0000000-0000-0000-0000-000000000003';
 
-    IF v_prof_count <> 1 OR v_quota_count <> 1 OR v_rep_count <> 1 THEN
+    IF v_prof_count <> 1 OR v_quota_count <> 1 OR v_res_count <> 1 OR v_rep_count <> 1 THEN
         RAISE EXCEPTION 'Setup Failure: Child records were not properly populated before cascade test.';
     END IF;
 END $$;
@@ -63,10 +69,12 @@ DO $$
 DECLARE
     v_prof_count INT;
     v_quota_count INT;
+    v_res_count INT;
     v_rep_count INT;
 BEGIN
     SELECT count(*) INTO v_prof_count FROM public.profiles WHERE id = 'c0000000-0000-0000-0000-000000000003';
     SELECT count(*) INTO v_quota_count FROM public.ai_usage_quotas WHERE user_id = 'c0000000-0000-0000-0000-000000000003';
+    SELECT count(*) INTO v_res_count FROM public.ai_quota_reservations WHERE user_id = 'c0000000-0000-0000-0000-000000000003';
     SELECT count(*) INTO v_rep_count FROM public.synced_reports WHERE user_id = 'c0000000-0000-0000-0000-000000000003';
 
     IF v_prof_count <> 0 THEN
@@ -75,6 +83,10 @@ BEGIN
 
     IF v_quota_count <> 0 THEN
         RAISE EXCEPTION 'Cascade Failure: public.ai_usage_quotas still has % orphan rows.', v_quota_count;
+    END IF;
+
+    IF v_res_count <> 0 THEN
+        RAISE EXCEPTION 'Cascade Failure: public.ai_quota_reservations still has % orphan rows.', v_res_count;
     END IF;
 
     IF v_rep_count <> 0 THEN
