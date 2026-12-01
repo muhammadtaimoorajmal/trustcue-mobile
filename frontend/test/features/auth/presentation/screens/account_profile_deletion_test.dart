@@ -37,6 +37,7 @@ void main() {
     int syncGenerationState = 1;
     bool deleteAccountCalled = false;
     bool syncPurgeCalled = false;
+    int deleteAccountStatusCode = 200;
 
     setUp(() {
       Get.testMode = true;
@@ -49,6 +50,7 @@ void main() {
       syncGenerationState = 1;
       deleteAccountCalled = false;
       syncPurgeCalled = false;
+      deleteAccountStatusCode = 200;
 
       testUser = AuthUser(
         id: 'user-uuid-1111',
@@ -129,6 +131,14 @@ void main() {
         if (request.url.path.contains('/api/v1/account') &&
             request.method == 'DELETE') {
           deleteAccountCalled = true;
+          if (deleteAccountStatusCode != 200) {
+            return http.Response(
+              jsonEncode({
+                'error': {'code': 'upstream_failure'},
+              }),
+              deleteAccountStatusCode,
+            );
+          }
           return http.Response(
             jsonEncode({
               'status': 'deleted',
@@ -310,6 +320,35 @@ void main() {
         await fakeRepo.saveReport(rep);
         expect(fakeRepo.storage.containsKey('rep-user-del'), isTrue);
 
+        // Add guest report that must survive user account deletion
+        await fakeRepo.saveReport(
+          SavedReport(
+            id: 'rep-guest-keep',
+            snapshot: TextSnapshot(
+              id: 'snap-guest-keep',
+              text: 'Guest local report preserved',
+              source: InputSource.messageText,
+              createdAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+            ),
+            accountId: null,
+            analyzedAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+            savedAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+            localReport: AnalysisReport(
+              id: 'rep-guest-keep',
+              snapshot: TextSnapshot(
+                id: 'snap-guest-keep',
+                text: 'Guest local report preserved',
+                source: InputSource.messageText,
+                createdAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+              ),
+              analyzedAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+              findings: const [],
+              limitations: const [],
+              suggestedActions: const [],
+            ),
+          ),
+        );
+
         await tester.pumpWidget(createTestApp());
         await tester.pumpAndSettle();
 
@@ -345,8 +384,9 @@ void main() {
         // Deletion executed on backend
         expect(deleteAccountCalled, isTrue);
 
-        // Local report scoped to this user purged from device SQLite
+        // Local report scoped to this user purged from device SQLite; guest preserved
         expect(fakeRepo.storage.containsKey('rep-user-del'), isFalse);
+        expect(fakeRepo.storage.containsKey('rep-guest-keep'), isTrue);
 
         // State reset to guest/unauthenticated
         expect(fakeAuth.currentStatus, equals(AuthStatus.unauthenticated));
@@ -475,5 +515,77 @@ void main() {
         expect(find.text('Disabled (Local only)'), findsOneWidget);
       },
     );
+
+    test('account deletion backend 500 failure aborts local purge and preserves authenticated state', () async {
+      fakeAuth.setStatus(AuthStatus.authenticated, user: testUser);
+      fakeAuth.nextSignInResult = AuthResult.success(testUser);
+      deleteAccountStatusCode = 500;
+
+      await fakeRepo.saveReport(
+        SavedReport(
+          id: 'rep-user-del',
+          snapshot: TextSnapshot(
+            id: 'snap-user-del',
+            text: 'User report preserved on failure',
+            source: InputSource.messageText,
+            createdAt: DateTime.utc(2026, 10, 15, 12, 0, 0),
+          ),
+          accountId: testUser.id,
+          analyzedAt: DateTime.utc(2026, 10, 15, 12, 0, 0),
+          savedAt: DateTime.utc(2026, 10, 15, 12, 0, 0),
+          localReport: AnalysisReport(
+            id: 'rep-user-del',
+            snapshot: TextSnapshot(
+              id: 'snap-user-del',
+              text: 'User report preserved on failure',
+              source: InputSource.messageText,
+              createdAt: DateTime.utc(2026, 10, 15, 12, 0, 0),
+            ),
+            analyzedAt: DateTime.utc(2026, 10, 15, 12, 0, 0),
+            findings: const [],
+            limitations: const [],
+            suggestedActions: const [],
+          ),
+        ),
+      );
+      await fakeRepo.saveReport(
+        SavedReport(
+          id: 'rep-guest-keep',
+          snapshot: TextSnapshot(
+            id: 'snap-guest-keep',
+            text: 'Guest local report preserved',
+            source: InputSource.messageText,
+            createdAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+          ),
+          accountId: null,
+          analyzedAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+          savedAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+          localReport: AnalysisReport(
+            id: 'rep-guest-keep',
+            snapshot: TextSnapshot(
+              id: 'snap-guest-keep',
+              text: 'Guest local report preserved',
+              source: InputSource.messageText,
+              createdAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+            ),
+            analyzedAt: DateTime.utc(2026, 10, 14, 12, 0, 0),
+            findings: const [],
+            limitations: const [],
+            suggestedActions: const [],
+          ),
+        ),
+      );
+
+      final deleted = await authController.deleteAccount(
+        password: 'correct-password-123',
+      );
+
+      expect(deleted, isFalse);
+      expect(deleteAccountCalled, isTrue);
+      expect(authController.deletionError.value, isNotNull);
+      expect(fakeAuth.currentStatus, equals(AuthStatus.authenticated));
+      expect(fakeRepo.storage.containsKey('rep-user-del'), isTrue);
+      expect(fakeRepo.storage.containsKey('rep-guest-keep'), isTrue);
+    });
   });
 }

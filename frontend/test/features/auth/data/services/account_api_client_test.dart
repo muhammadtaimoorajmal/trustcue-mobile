@@ -178,6 +178,25 @@ void main() {
       },
     );
 
+    test('deleteAccount maps HTTP 401 to unauthorized failure', () async {
+      final mockHttpClient = MockClient((request) async {
+        return http.Response('{"error": {"code": "unauthorized"}}', 401);
+      });
+
+      final client = AccountApiClient(
+        baseUrl: testBaseUrl,
+        httpClient: mockHttpClient,
+        tokenProvider: () async => testToken,
+      );
+
+      final result = await client.deleteAccount();
+      expect(result.isFailure, isTrue);
+      expect(
+        result.failureOrNull?.code,
+        equals(AnalysisFailureCode.unauthorized),
+      );
+    });
+
     test('deleteAccount maps server error to unavailable failure', () async {
       final mockHttpClient = MockClient((request) async {
         return http.Response('{"error": "Internal server error"}', 500);
