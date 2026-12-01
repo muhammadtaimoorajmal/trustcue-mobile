@@ -15,7 +15,7 @@
 
 ---
 
-## Project Progress (Modules 01–74 Verified; Phase 8 Active)
+## Project Progress (Modules 01–75 Verified; Phase 8 Signed Off)
 
 TrustCue follows a bounded 100-module engineering roadmap across three active development branches (`frontend`, `backend`, `database`):
 
@@ -30,12 +30,13 @@ TrustCue follows a bounded 100-module engineering roadmap across three active de
   - Deployed FastAPI backend on Render (`/health`, `/ready`), privacy-safe telemetry, and durable Supabase quota lifecycle (`00009` & `00010` schema/policies/RPCs live).
   - Live Supabase Auth signup, deep-link callback verification, password recovery, profile editing, and avatar storage.
   - Opt-in metadata-only cloud sync (`sync_push_reports`, 6-key JSONB allowlist, deterministic conflict resolution, tombstone precedence, post-purge resurrection fencing, cross-account cursor isolation, and fail-closed DB error handling).
-- **Phase 8 — History Stress, Rule Precision & Data Controls (Modules 70–75, Active):**
+- **Phase 8 — History Stress, Rule Precision & Data Controls (Modules 70–75, Complete):**
   - **Module 70:** 1,000+ report SQLite indexing stress tests, History multi-select batch deletion (`isDeleting` mutex), and local XAMPP MariaDB/phpMyAdmin mirror (`trustcue_local`).
   - **Module 71:** Hardened lexical/structural rule precision (`RewardClaimRule`, `InvestmentReturnRule`, `UrgencyRule` closing `IMG-03`, `IMG-07`, `IMG-10`, and `IMG-15` gaps) and verified privacy-preserving `.txt` / `.pdf` export leasing & sharing.
   - **Module 72:** Hardened PDF layout wrapping, monospace excerpt typography, and BiDi/extended-Latin normalization across multi-page A4 exports (`PdfExportBuilder`).
   - **Module 73:** Verified Privacy Center retention automation (`days30`/`days60`/`days90`), guest-scoped startup pruning (`account_id IS NULL`), cache cleanup, and isolated guest wipes.
-- **Module 74:** Verified permanent account deletion end-to-end across PostgreSQL 16 cascade tests (`profiles`, `ai_usage_quotas`, `ai_quota_reservations`, `synced_reports`), strict post-Admin-delete backend `AppState` cleanup, local SQLite guest preservation & fail-closed abort on upstream `401`/`500`, live `Vivo V2207` modal flow, and `docs/privacy/account_deletion.html` fallback.
+  - **Module 74:** Verified permanent account deletion end-to-end across PostgreSQL 16 cascade tests (`profiles`, `ai_usage_quotas`, `ai_quota_reservations`, `synced_reports`), strict post-Admin-delete backend `AppState` cleanup, local SQLite guest preservation & fail-closed abort on upstream `401`/`500`, live `Vivo V2207` modal flow, and `docs/privacy/account_deletion.html` fallback.
+  - **Module 75 (Phase 8 Sign-Off):** Locked down `AndroidManifest.xml` (`allowBackup="false"`, `usesCleartextTraffic="false"`, `backup_rules.xml`, `data_extraction_rules.xml`), wired startup stale-export pruning, and verified non-debuggable `/data/data/` & backup exclusion on `Vivo V2207`.
 
 ---
 
