@@ -14,8 +14,11 @@ trustcue-database/
 ├── database/
 │   ├── docs/
 │   │   ├── ARCHITECTURE.md                       # ER diagram, permission matrix, and privacy invariants
+│   │   ├── PHPMYADMIN_AND_DBEAVER_GUIDE.md       # Local XAMPP phpMyAdmin, DBeaver SSL (.crt/.pem) & Supabase guide
 │   │   ├── SETUP_AND_MIGRATION_GUIDE.md          # Step-by-step migration application guide
 │   │   └── SUPABASE_PRODUCTION_SCHEMA_AND_SECURITY_EVIDENCE.md
+│   ├── mysql_phpmyadmin/
+│   │   └── trustcue_phpmyadmin.sql               # Local XAMPP MariaDB / phpMyAdmin mirror schema & synthetic seeds
 │   ├── migrations/
 │   │   ├── 00001_create_profiles.sql             # public.profiles table & boundaries
 │   │   ├── 00002_create_ai_usage_quotas.sql      # public.ai_usage_quotas rate limiting datastore

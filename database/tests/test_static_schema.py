@@ -289,6 +289,15 @@ class TestSQLRegressionSuites(unittest.TestCase):
         self.assertIn("CREATE OR REPLACE FUNCTION auth.set_test_user", content)
         self.assertIn("CREATE OR REPLACE FUNCTION auth.reset_test_user", content)
 
+    def test_phpmyadmin_mirror_schema_integrity(self):
+        """Verifies local MariaDB/phpMyAdmin mirror covers all 4 tables without forbidden raw text."""
+        mirror_file = ROOT_DIR / "mysql_phpmyadmin" / "trustcue_phpmyadmin.sql"
+        self.assertTrue(mirror_file.exists(), "trustcue_phpmyadmin.sql mirror missing")
+        content = mirror_file.read_text(encoding="utf-8")
+        for table in ["profiles", "ai_usage_quotas", "ai_quota_reservations", "synced_reports"]:
+            self.assertIn(f"CREATE TABLE `{table}`", content)
+        self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", content)
+
 
 if __name__ == "__main__":
     unittest.main()
