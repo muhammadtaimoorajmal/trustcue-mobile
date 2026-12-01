@@ -1,6 +1,6 @@
 # TrustCue Database Schema & Migration Repository
 
-This repository worktree contains the versioned PostgreSQL migrations, Row Level Security (RLS) policies, test fixtures, and regression test suites for the **TrustCue** platform (Module 29).
+This repository worktree contains the versioned PostgreSQL migrations, Row Level Security (RLS) policies, test fixtures, and regression test suites for the **TrustCue** platform.
 
 ---
 
@@ -10,34 +10,41 @@ This repository worktree contains the versioned PostgreSQL migrations, Row Level
 trustcue-database/
 ├── .github/
 │   └── workflows/
-│       └── database-ci.yml          # PostgreSQL 16 CI workflow for automated migration & RLS testing
+│       └── database-ci.yml                       # PostgreSQL 16 CI workflow for automated migration & RLS testing
 ├── database/
 │   ├── docs/
-│   │   ├── ARCHITECTURE.md              # ER diagram, permission matrix, and privacy invariants
-│   │   └── SETUP_AND_MIGRATION_GUIDE.md # Step-by-step migration application guide
+│   │   ├── ARCHITECTURE.md                       # ER diagram, permission matrix, and privacy invariants
+│   │   ├── SETUP_AND_MIGRATION_GUIDE.md          # Step-by-step migration application guide
+│   │   └── SUPABASE_PRODUCTION_SCHEMA_AND_SECURITY_EVIDENCE.md
 │   ├── migrations/
-│   │   ├── 00001_create_profiles.sql         # public.profiles table & boundaries
-│   │   ├── 00002_create_ai_usage_quotas.sql  # public.ai_usage_quotas rate limiting datastore
-│   │   ├── 00003_create_synced_reports.sql   # public.synced_reports opt-in cloud backups
-│   │   ├── 00004_create_rls_and_policies.sql # RLS enablement, role grants & policies
-│   │   ├── 00005_create_auth_trigger.sql    # Trigger provisioning profiles on auth.users signup
-│   │   ├── 00006_create_quota_reservation.sql# Server-side atomic quota reservation & profile recovery
-│   │   ├── 00007_enforce_sync_opt_in.sql    # Sync opt-in write checks & purge RPC
-│   │   └── 00008_harden_sync_purge_and_allowlist.sql # Monotonic sync generation, dual auth purge & allowlist
+│   │   ├── 00001_create_profiles.sql             # public.profiles table & boundaries
+│   │   ├── 00002_create_ai_usage_quotas.sql      # public.ai_usage_quotas rate limiting datastore
+│   │   ├── 00003_create_synced_reports.sql       # public.synced_reports opt-in cloud backups
+│   │   ├── 00004_create_rls_and_policies.sql     # RLS enablement, role grants & policies
+│   │   ├── 00005_create_auth_trigger.sql         # Trigger provisioning profiles on auth.users signup
+│   │   ├── 00006_create_quota_reservation.sql    # Server-side atomic quota reservation & profile recovery
+│   │   ├── 00007_enforce_sync_opt_in.sql         # Sync opt-in write checks & purge RPC
+│   │   ├── 00008_harden_sync_purge_and_allowlist.sql # Monotonic sync generation, dual auth purge & allowlist
+│   │   ├── 00009_create_avatar_storage_and_profile_field.sql # profiles.avatar_path & private avatars bucket RLS
+│   │   ├── 00010_create_durable_quota_reservations.sql # ai_quota_reservations table, v2 RPCs & safe reaper
+│   │   └── HOSTED_MIGRATIONS_00009_00010.sql     # Consolidated idempotent script for Supabase Studio SQL Editor
 │   ├── seeds/
-│   │   └── 001_synthetic_test_seeds.sql      # Synthetic test seed data for test environments
+│   │   └── 001_synthetic_test_seeds.sql          # Synthetic test seed data for test environments
 │   ├── tests/
 │   │   ├── fixtures/
-│   │   │   └── test_auth_compat.sql     # PostgreSQL auth schema compatibility simulator
+│   │   │   └── test_auth_compat.sql              # PostgreSQL auth schema compatibility simulator
 │   │   ├── sql/
-│   │   │   ├── 01_test_profiles_rls.sql       # Profiles RLS and boundary regression tests
-│   │   │   ├── 02_test_quotas_isolation.sql   # Quota read-only isolation regression tests
-│   │   │   ├── 03_test_reports_sync_rls.sql   # Synced reports RLS & tombstone regression tests
-│   │   │   ├── 04_test_cascade_deletion.sql   # ON DELETE CASCADE integrity regression tests
-│   │   │   ├── 05_test_quota_reservation.sql  # Atomic reservation & release regression tests
-│   │   │   ├── 06_test_sync_opt_in_rls.sql    # Sync opt-in RLS and purge tests
-│   │   │   └── 07_test_sync_purge_and_allowlist.sql # Sync purge hardening, generation increment & allowlist
-│   │   └── test_static_schema.py        # Offline Python static schema and policy test suite
+│   │   │   ├── 01_test_profiles_rls.sql          # Profiles RLS and boundary regression tests
+│   │   │   ├── 02_test_quotas_isolation.sql      # Quota read-only isolation regression tests
+│   │   │   ├── 03_test_reports_sync_rls.sql      # Synced reports RLS & tombstone regression tests
+│   │   │   ├── 04_test_cascade_deletion.sql      # ON DELETE CASCADE integrity regression tests
+│   │   │   ├── 05_test_quota_reservation.sql     # Atomic reservation & release regression tests
+│   │   │   ├── 06_test_sync_opt_in_rls.sql       # Sync opt-in RLS and purge tests
+│   │   │   ├── 07_test_sync_purge_and_allowlist.sql # Sync purge hardening, generation increment & allowlist
+│   │   │   ├── 08_test_concurrent_upload_purge.sql  # Concurrent upload/purge serialization regression test
+│   │   │   ├── 09_test_avatar_storage_rls.sql    # Private avatars storage bucket RLS regression test
+│   │   │   └── 10_test_durable_quota_reservations.sql # v2 reservation lifecycle & safe reaper regression test
+│   │   └── test_static_schema.py                 # Offline Python static schema and policy test suite (15 tests)
 │   └── pyproject.toml
 ├── .gitignore
 └── README.md
