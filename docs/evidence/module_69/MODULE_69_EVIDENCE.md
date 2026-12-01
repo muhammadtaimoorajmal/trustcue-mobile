@@ -14,7 +14,7 @@ A full audit of all 3 development branches (`frontend`, `backend`, `database`) a
 | :--- | :--- | :--- | :--- | :--- |
 | **`trustcue-backend`** (`backend`) | `9c33899` | `304bdf1` | Clean | [Run 46570190555](https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/runs/46570190555) **SUCCESS** |
 | **`trustcue-database`** (`database`) | `3a92244` | `147b5a4` | Clean | [Run 46570198493](https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/runs/46570198493) **SUCCESS** |
-| **`trustcue-mobile`** (`frontend`) | `5104584` | *(Recorded in commit following test pass)* | Clean after commit | Local full suite `1,138/1,138` PASS; CI triggered on push |
+| **`trustcue-mobile`** (`frontend`) | `5104584` | Code `cf0f4bb` | Clean | [Run 46572183694](https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/runs/46572183694) **SUCCESS** |
 | **`main`** | `a785db8` | `a785db8` | Untouched, pristine | Reserved for final multi-branch integration at Module 100 |
 
 ---
@@ -80,6 +80,7 @@ Executed live read-only probes on **December 1, 2026**:
   - `dart format --output=none --set-exit-if-changed lib test integration_test`: Formatted 346 files (0 changed).
   - `flutter analyze --no-pub`: **No issues found**.
   - `flutter test --no-pub`: **1,138 passed, 0 failed** (including new tests for abort-on-purge-failure, bumped `syncGeneration` propagation, cross-account cursor isolation, `signOut` sync reset, missing-service purge guard, and UI `Delete Cloud Copies` flow).
+  - GitHub Actions CI (`cf0f4bb`): [Run 46572183694](https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/runs/46572183694) **SUCCESS** (all 15 job steps passed).
 - **Physical Hardware (`Vivo V2207`, `10AC9R1ABF0013A`, Android 14 API 34):**
   - Signed Release APK built via `frontend/scripts/build_release.ps1 -Install`:
     - Size: `112,485,629` bytes (`107.27 MB`)
