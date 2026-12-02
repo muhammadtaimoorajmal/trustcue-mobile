@@ -34,4 +34,26 @@ abstract class AppColors {
 
   static const Color successLight = Color(0xFF388E3C);
   static const Color successDark = Color(0xFF66BB6A);
+
+  // High-Contrast Light Palette (WCAG AAA >= 7:1 targets)
+  static const Color highContrastLightSurface = Color(0xFFFFFFFF);
+  static const Color highContrastCardSurfaceLight = Color(0xFFFFFFFF);
+  static const Color highContrastPrimaryLight = Color(0xFF003D35);
+  static const Color highContrastPrimaryForegroundLight = Color(0xFFFFFFFF);
+  static const Color highContrastTextPrimaryLight = Color(0xFF000000);
+  static const Color highContrastTextSecondaryLight = Color(0xFF1F1F1F);
+  static const Color highContrastBorderLight = Color(0xFF212121);
+  static const Color highContrastErrorLight = Color(0xFF93000A);
+  static const Color highContrastSuccessLight = Color(0xFF1B5E20);
+
+  // High-Contrast Dark Palette (WCAG AAA >= 7:1 targets)
+  static const Color highContrastDarkSurface = Color(0xFF000000);
+  static const Color highContrastCardSurfaceDark = Color(0xFF121212);
+  static const Color highContrastPrimaryDark = Color(0xFF80CBC4);
+  static const Color highContrastPrimaryForegroundDark = Color(0xFF000000);
+  static const Color highContrastTextPrimaryDark = Color(0xFFFFFFFF);
+  static const Color highContrastTextSecondaryDark = Color(0xFFE0E0E0);
+  static const Color highContrastBorderDark = Color(0xFFBDBDBD);
+  static const Color highContrastErrorDark = Color(0xFFFFB4AB);
+  static const Color highContrastSuccessDark = Color(0xFFA5D6A7);
 }

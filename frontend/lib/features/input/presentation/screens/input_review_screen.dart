@@ -166,10 +166,26 @@ class InputReviewScreen extends GetView<InputReviewController> {
         ),
         const SizedBox(height: AppSpacing.pagePaddingSmall),
 
-        // Check for Sensitive Details Button
-        AppButton.secondary(
-          label: 'Check for sensitive details',
-          onPressed: controller.checkSensitiveDetails,
+        // Review Action Toolbar (Wrap ensures clean 200% font scaling & >=48dp targets)
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            AppButton.secondary(
+              label: 'Check for sensitive details',
+              onPressed: controller.checkSensitiveDetails,
+            ),
+            Tooltip(
+              message: 'Replace highlighted text in editor with [REDACTED]',
+              child: AppButton.secondary(
+                label: 'Redact selection',
+                icon: Icons.visibility_off_outlined,
+                onPressed: controller.hasTextSelection.value
+                    ? controller.redactSelectedText
+                    : null,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.pagePaddingSmall),
 
@@ -290,8 +306,11 @@ class InputReviewScreen extends GetView<InputReviewController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
             children: [
               Text(
                 'Screenshot comparison',
@@ -370,8 +389,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
               ],
             ),
           ] else ...[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 4,
+              runSpacing: 4,
               children: [
                 TextButton(
                   onPressed: controller.selectAllCandidates,
@@ -434,7 +455,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        runSpacing: 4,
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(
@@ -453,14 +477,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              candidate.maskedLabel,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                              overflow: TextOverflow.ellipsis,
+                          Text(
+                            candidate.maskedLabel,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ],
@@ -485,25 +505,94 @@ class InputReviewScreen extends GetView<InputReviewController> {
     );
   }
 
+  static final RegExp _redactionTokenPattern = RegExp(
+    r'\[(?:CARD NUMBER|VERIFICATION CODE|PHONE|EMAIL|REDACTED)\]',
+  );
+
+  /// Highlights redaction tokens inside preview text with strong high-contrast styling.
+  TextSpan _buildHighlightedPreviewSpan(String text, ThemeData theme) {
+    final baseStyle = theme.textTheme.bodyMedium;
+    if (text.isEmpty) {
+      return TextSpan(text: '(No text entered)', style: baseStyle);
+    }
+
+    final spans = <InlineSpan>[];
+    var cursor = 0;
+    for (final match in _redactionTokenPattern.allMatches(text)) {
+      if (match.start > cursor) {
+        spans.add(TextSpan(text: text.substring(cursor, match.start)));
+      }
+      spans.add(
+        TextSpan(
+          text: match.group(0),
+          style: baseStyle?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: theme.colorScheme.onPrimaryContainer,
+            backgroundColor: theme.colorScheme.primaryContainer,
+          ),
+        ),
+      );
+      cursor = match.end;
+    }
+
+    if (cursor < text.length) {
+      spans.add(TextSpan(text: text.substring(cursor)));
+    }
+
+    return TextSpan(style: baseStyle, children: spans);
+  }
+
   Widget _buildPreviewSection(ThemeData theme, Brightness brightness) {
+    final currentPreview = controller.previewText.value;
+    final redactedSpanCount = _redactionTokenPattern
+        .allMatches(currentPreview)
+        .length;
+
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
             children: [
-              Icon(
-                Icons.visibility_outlined,
-                size: 18,
-                color: theme.colorScheme.primary,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.visibility_outlined,
+                    size: 18,
+                    color: theme.colorScheme.primary,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Final text preview',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 8),
-              Text(
-                'Final text preview',
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
+              if (redactedSpanCount > 0)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '$redactedSpanCount redacted ${redactedSpanCount == 1 ? 'span' : 'spans'}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: theme.colorScheme.onPrimaryContainer,
+                    ),
+                  ),
                 ),
-              ),
             ],
           ),
           const SizedBox(height: 8),
@@ -514,11 +603,8 @@ class InputReviewScreen extends GetView<InputReviewController> {
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: theme.dividerColor),
             ),
-            child: SelectableText(
-              controller.previewText.value.isEmpty
-                  ? '(No text entered)'
-                  : controller.previewText.value,
-              style: theme.textTheme.bodyMedium,
+            child: SelectableText.rich(
+              _buildHighlightedPreviewSpan(currentPreview, theme),
             ),
           ),
         ],

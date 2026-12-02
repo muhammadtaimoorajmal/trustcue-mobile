@@ -71,6 +71,8 @@ class _TrustCueAppState extends State<TrustCueApp> {
       title: 'TrustCue',
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
+      highContrastTheme: AppTheme.highContrastLightTheme,
+      highContrastDarkTheme: AppTheme.highContrastDarkTheme,
       themeMode: ThemeMode.system,
       defaultTransition: reduceMotion
           ? Transition.noTransition

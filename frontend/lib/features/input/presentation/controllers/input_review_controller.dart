@@ -56,9 +56,15 @@ class InputReviewController extends GetxController {
   final RxBool isConfirmed = false.obs;
   final Rxn<ReviewedTextResult> confirmedResult = Rxn<ReviewedTextResult>();
 
+  static const String manualRedactionToken = '[REDACTED]';
+
   final RxBool showComparisonImage = false.obs;
+  final RxBool hasTextSelection = false.obs;
+  final RxInt manualRedactionCount = 0.obs;
   final RxBool isNavigatingAway = false.obs;
   final RxBool isNavigatingToAnalysis = false.obs;
+
+  String _lastObservedText = '';
 
   bool get isScreenshotSource =>
       reviewInput?.snapshot.source == InputSource.screenshot;
@@ -88,6 +94,7 @@ class InputReviewController extends GetxController {
       input.snapshot.text,
     );
     initialText = normalized;
+    _lastObservedText = normalized;
     textEditingController.text = normalized;
     previewText.value = normalized;
     codePointCount.value = MessageTextValidator.countCodePoints(normalized);
@@ -105,8 +112,25 @@ class InputReviewController extends GetxController {
     super.onClose();
   }
 
+  void _updateSelectionState() {
+    final selection = textEditingController.selection;
+    final textLength = textEditingController.text.length;
+    hasTextSelection.value =
+        selection.isValid &&
+        !selection.isCollapsed &&
+        selection.start >= 0 &&
+        selection.end <= textLength &&
+        selection.end > selection.start;
+  }
+
   void _handleTextChanged() {
+    _updateSelectionState();
+
     final currentText = textEditingController.text;
+    if (currentText == _lastObservedText) {
+      return;
+    }
+    _lastObservedText = currentText;
     codePointCount.value = MessageTextValidator.countCodePoints(currentText);
 
     // Any text edit invalidates previously detected suggestions, selections,
@@ -125,6 +149,35 @@ class InputReviewController extends GetxController {
     } else {
       validationError.value = null;
     }
+  }
+
+  /// Replaces the user's currently highlighted editor selection with
+  /// [manualRedactionToken] (`[REDACTED]`), keeping the change purely local.
+  void redactSelectedText() {
+    if (!hasValidInput) return;
+    final selection = textEditingController.selection;
+    final currentText = textEditingController.text;
+    if (!selection.isValid ||
+        selection.isCollapsed ||
+        selection.start < 0 ||
+        selection.end > currentText.length ||
+        selection.end <= selection.start) {
+      return;
+    }
+
+    final updatedText = currentText.replaceRange(
+      selection.start,
+      selection.end,
+      manualRedactionToken,
+    );
+    final cursorOffset = selection.start + manualRedactionToken.length;
+
+    manualRedactionCount.value++;
+    textEditingController.value = TextEditingValue(
+      text: updatedText,
+      selection: TextSelection.collapsed(offset: cursorOffset),
+    );
+    checkSensitiveDetails();
   }
 
   /// Runs the local heuristic detector against current review text.
