@@ -102,95 +102,121 @@ class HistoryScreen extends GetView<HistoryController> {
                 horizontal: AppSpacing.pagePaddingSmall,
                 vertical: AppSpacing.pagePaddingSmall,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // 1. Privacy Banner
-                  _buildPrivacyBanner(theme),
-                  const SizedBox(height: AppSpacing.pagePaddingSmall),
-
-                  // 2. Search & Filter Bar
-                  Obx(
-                    () => HistoryFilterBar(
-                      searchController: controller.searchController,
-                      onSearchChanged: controller.onSearchQueryChanged,
-                      onClearSearch: controller.clearSearch,
-                      selectedSource: controller.selectedInputSource.value,
-                      onSourceChanged: controller.setInputSourceFilter,
-                      selectedProvenance: controller.selectedProvenance.value,
-                      onProvenanceChanged: controller.setProvenanceFilter,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.pagePaddingSmall),
-
-                  // 3. Results Header with Count
-                  Obx(() {
-                    if (controller.isLoading.value) {
-                      return const SizedBox.shrink();
-                    }
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 4,
-                        vertical: 4,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: RefreshIndicator(
+                onRefresh: controller.loadInitial,
+                child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Semantics(
-                            liveRegion: true,
-                            child: Text(
-                              '${controller.totalCount.value} saved report(s)',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                color: theme.hintColor,
-                                fontWeight: FontWeight.w600,
-                              ),
+                          // 1. Privacy Banner
+                          _buildPrivacyBanner(theme),
+                          const SizedBox(height: AppSpacing.pagePaddingSmall),
+
+                          // 2. Search & Filter Bar
+                          Obx(
+                            () => HistoryFilterBar(
+                              searchController: controller.searchController,
+                              onSearchChanged: controller.onSearchQueryChanged,
+                              onClearSearch: controller.clearSearch,
+                              selectedSource:
+                                  controller.selectedInputSource.value,
+                              onSourceChanged: controller.setInputSourceFilter,
+                              selectedProvenance:
+                                  controller.selectedProvenance.value,
+                              onProvenanceChanged:
+                                  controller.setProvenanceFilter,
                             ),
                           ),
-                          if (controller.searchQuery.isNotEmpty ||
-                              controller.selectedInputSource.value != null ||
-                              controller.selectedProvenance.value != null)
-                            TextButton.icon(
-                              onPressed: () {
-                                controller.selectedInputSource.value = null;
-                                controller.selectedProvenance.value = null;
-                                controller.clearSearch();
-                              },
-                              icon: const Icon(Icons.filter_alt_off, size: 16),
-                              label: const Text('Clear filters'),
-                              style: TextButton.styleFrom(
-                                visualDensity: VisualDensity.compact,
+                          const SizedBox(height: AppSpacing.pagePaddingSmall),
+
+                          // 3. Results Header with Count
+                          Obx(() {
+                            if (controller.isLoading.value) {
+                              return const SizedBox.shrink();
+                            }
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 4,
                               ),
-                            ),
+                              child: Wrap(
+                                alignment: WrapAlignment.spaceBetween,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 8,
+                                runSpacing: 4,
+                                children: [
+                                  Semantics(
+                                    liveRegion: true,
+                                    child: Text(
+                                      '${controller.totalCount.value} saved report(s)',
+                                      style: theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                            color: theme.hintColor,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                  ),
+                                  if (controller.searchQuery.isNotEmpty ||
+                                      controller.selectedInputSource.value !=
+                                          null ||
+                                      controller.selectedProvenance.value !=
+                                          null)
+                                    TextButton.icon(
+                                      onPressed: () {
+                                        controller.selectedInputSource.value =
+                                            null;
+                                        controller.selectedProvenance.value =
+                                            null;
+                                        controller.clearSearch();
+                                      },
+                                      icon: const Icon(
+                                        Icons.filter_alt_off,
+                                        size: 16,
+                                      ),
+                                      label: const Text('Clear filters'),
+                                      style: TextButton.styleFrom(
+                                        visualDensity: VisualDensity.compact,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            );
+                          }),
+                          const SizedBox(height: 4),
                         ],
                       ),
-                    );
-                  }),
-                  const SizedBox(height: 4),
-
-                  // 4. Content Area
-                  Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: controller.loadInitial,
-                      child: Obx(() {
-                        if (controller.isLoading.value) {
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
-                        }
-
-                        if (controller.errorMessage.value != null) {
-                          return _buildErrorState(theme);
-                        }
-
-                        if (controller.summaries.isEmpty) {
-                          return _buildEmptyState(theme);
-                        }
-
-                        return _buildReportList(theme, context);
-                      }),
                     ),
-                  ),
-                ],
+
+                    // 4. Content Area
+                    Obx(() {
+                      if (controller.isLoading.value) {
+                        return const SliverToBoxAdapter(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 48),
+                            child: Center(child: CircularProgressIndicator()),
+                          ),
+                        );
+                      }
+
+                      if (controller.errorMessage.value != null) {
+                        return SliverToBoxAdapter(
+                          child: _buildErrorState(theme),
+                        );
+                      }
+
+                      if (controller.summaries.isEmpty) {
+                        return SliverToBoxAdapter(
+                          child: _buildEmptyState(theme),
+                        );
+                      }
+
+                      return _buildReportSliverList(theme, context);
+                    }),
+                  ],
+                ),
               ),
             ),
           ),
@@ -278,7 +304,7 @@ class HistoryScreen extends GetView<HistoryController> {
         controller.selectedProvenance.value != null;
 
     return Center(
-      child: SingleChildScrollView(
+      child: Padding(
         padding: const EdgeInsets.all(AppSpacing.pagePaddingLarge),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -331,11 +357,11 @@ class HistoryScreen extends GetView<HistoryController> {
     );
   }
 
-  Widget _buildReportList(ThemeData theme, BuildContext context) {
-    return ListView.separated(
-      physics: const AlwaysScrollableScrollPhysics(),
-      itemCount:
-          controller.summaries.length + (controller.hasMore.value ? 1 : 0),
+  Widget _buildReportSliverList(ThemeData theme, BuildContext context) {
+    final itemCount =
+        controller.summaries.length + (controller.hasMore.value ? 1 : 0);
+    return SliverList.separated(
+      itemCount: itemCount,
       separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (context, index) {
         if (index == controller.summaries.length) {

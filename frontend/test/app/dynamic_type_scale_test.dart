@@ -94,16 +94,11 @@ void main() {
               child: appChild!,
             );
           },
-          getPages: routes != null
-              ? routes.entries
-                    .map(
-                      (e) => GetPage(
-                        name: e.key,
-                        page: () => e.value(Get.context!),
-                      ),
-                    )
-                    .toList()
-              : null,
+          getPages: routes?.entries
+              .map(
+                (e) => GetPage(name: e.key, page: () => e.value(Get.context!)),
+              )
+              .toList(),
           home: child,
         );
       }
