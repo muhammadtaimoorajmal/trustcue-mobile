@@ -15,7 +15,7 @@
 
 ---
 
-## Project Progress (Modules 01–76 Verified; Phase 9 Active)
+## Project Progress (Modules 01–77 Verified; Phase 9 Active)
 
 TrustCue follows a bounded 100-module engineering roadmap across three active development branches (`frontend`, `backend`, `database`):
 
@@ -39,6 +39,7 @@ TrustCue follows a bounded 100-module engineering roadmap across three active de
   - **Module 75 (Phase 8 Sign-Off):** Locked down `AndroidManifest.xml` (`allowBackup="false"`, `usesCleartextTraffic="false"`, `backup_rules.xml`, `data_extraction_rules.xml`), wired startup stale-export pruning, and verified non-debuggable `/data/data/` & backup exclusion on `Vivo V2207`.
 - **Phase 9 — Accessibility, Usability, Localization & Design Polish (Modules 76–82, Active):**
   - **Module 76:** Completed Google TalkBack & widget semantics audit across Home, Input, Analysis, History, Account, and Privacy Center (`Semantics(header: true)`, `Semantics(liveRegion: true)`, labeled selection checkboxes, `Profile avatar` exclusion, non-wrapping Account email layout).
+- **Module 77:** Upgraded `StartupScreen` with a `520 ms` Fade+Scale reveal + reduce-motion-aware `Cupertino` route transitions (`220 ms`) and eliminated all `200%` (`2.0x`) font-scale layout overflows across Education, History, Account, and Privacy screens (`1,170/1,170` tests green; verified on `Vivo V2207`).
 
 ---
 
