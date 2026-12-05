@@ -1,6 +1,6 @@
 # TrustCue Local phpMyAdmin, DBeaver & Supabase Database Guide
 
-This guide explains how **local phpMyAdmin (XAMPP MariaDB)**, **DBeaver**, and **Cloud Supabase (PostgreSQL 16)** work together in TrustCue so both local instructor review and production cloud persistence stay synchronized cleanly.
+This guide explains how **local phpMyAdmin (XAMPP MariaDB)**, **DBeaver**, and **Cloud Supabase (PostgreSQL 16)** work together in TrustCue so both local reviewer inspection and production cloud persistence stay synchronized cleanly.
 
 ---
 
@@ -23,7 +23,7 @@ This guide explains how **local phpMyAdmin (XAMPP MariaDB)**, **DBeaver**, and *
 2. Open `http://localhost/phpmyadmin/` in your browser.
 3. Click **`trustcue_local`** in the left sidebar:
    - View the 4 tables: `profiles`, `ai_quota_reservations`, `ai_usage_quotas`, `synced_reports`.
-   - Open **More -> Designer** to show the foreign-key ER diagram to your instructor.
+   - Open **More -> Designer** to visualize the foreign-key ER diagram.
    - To re-import cleanly anytime, open **Import** in phpMyAdmin and choose `database/mysql_phpmyadmin/trustcue_phpmyadmin.sql`.
 
 ---
@@ -37,7 +37,7 @@ Because managed Supabase PostgREST forbids HTTP DDL execution and database passw
 2. Open `database/migrations/HOSTED_MIGRATIONS_00009_00010.sql`, copy the entire file, paste it into the SQL Editor, and click **Run**.
 3. Verify the preflight/result queries succeed (`profiles.avatar_path` added, private `avatars` bucket policies created, `ai_quota_reservations` and `reserve_ai_quota_v2` created).
 
-### B. Connect DBeaver to Both Local phpMyAdmin & Cloud Supabase (Optional Viva/Demo View)
+### B. Connect DBeaver to Both Local phpMyAdmin & Cloud Supabase (Optional Demo View)
 1. **Local MariaDB Connection in DBeaver:**
    - **New Connection -> MariaDB** -> Host: `localhost`, Port: `3306`, Database: `trustcue_local`, User: `root`, Password: *(blank on default XAMPP)*.
 2. **Cloud Supabase Connection in DBeaver:**
