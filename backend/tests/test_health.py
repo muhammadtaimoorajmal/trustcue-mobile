@@ -17,7 +17,7 @@ def test_health_check_endpoint(client: TestClient) -> None:
 
     data = response.json()
     assert data["status"] == "ok"
-    assert data["version"] == "0.1.0"
+    assert data["version"] == "1.0.1"
     assert isinstance(data["uptimeSeconds"], int)
     assert data["uptimeSeconds"] >= 0
 

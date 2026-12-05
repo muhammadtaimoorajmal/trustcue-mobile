@@ -1,6 +1,6 @@
 [project]
 name = "trustcue-backend"
-version = "0.1.0"
+version = "1.0.1"
 description = "TrustCue Backend Service - Protected AI analysis, auth, and sync API"
 readme = "README.md"
 requires-python = ">=3.11"
