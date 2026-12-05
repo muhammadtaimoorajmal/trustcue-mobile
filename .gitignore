@@ -1,34 +1,69 @@
-# Byte-compiled / optimized / DLL files
+# ---------------------------------------------------------------------------
+# TrustCue monorepo ignores (frontend/ also ships its own Flutter .gitignore)
+# ---------------------------------------------------------------------------
+
+# Secrets, environment files and signing keys
+.env
+.env.*
+*.env
+!.env.example
+key.properties
+*.keystore
+*.jks
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!/.vscode/launch.json
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Flutter / Dart / Android build output
+.dart_tool/
+.pub-cache/
+.flutter-plugins
+.flutter-plugins-dependencies
+frontend/build/
+**/android/.gradle/
+**/android/local.properties
+hs_err_pid*.log
+replay_pid*.log
+
+# Python bytecode, packaging and virtual environments
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Virtual environments
+*.so
+.Python
+/build/
+/dist/
+/backend/build/
+/backend/dist/
+*.egg-info/
+.eggs/
+.installed.cfg
+*.egg
 .venv/
 venv/
 ENV/
 env/
 
-# Environment files and credentials
-.env
-.env.*
-!.env.example
-*.env
-
-# Testing and quality tools
+# Python testing and quality tools
 .pytest_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
+coverage.xml
+*.cover
 
-# Database dumps and temporary logs
-*.log
+# SQL dumps, logs and temporary files
 *.dump
 *.sql.bak
+*.log
 tmp/
-
-# OS and IDE files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+node_modules/
