@@ -1,7 +1,7 @@
-# TrustCue Module 50: Final Academic Audit, Acceptance Register, and Handover Dossier
+# TrustCue Module 50: Final Audit, Acceptance Register, and Handover Dossier
 
 **Course:** TrustCue Mobile Application Development  
-**Academic Program:** Production Release 2026  
+**Release Track:** Production Release 2026  
 **Institution:** TrustCue Engineering  
 **Project:** TrustCue - Privacy-First Digital Scam Indicator Analysis Platform  
 **Document Classification:** Authoritative Verification Register & Examination Dossier  
@@ -33,7 +33,7 @@ This document serves as the **Authoritative Final Audit, Acceptance Register, an
 
 ### 1.2 Boundary Enforcement Statement
 In strict adherence to project constraints and release engineering ethics:
-1. **No Direct Merge to Main:** The `main` branch remains at commit `a785db8` pending formal evaluation and academic approval.
+1. **No Direct Merge to Main:** The `main` branch remains at commit `a785db8` pending formal evaluation and owner approval.
 2. **No Premature Play Store Submission:** Google Play Console submission tasks remain categorized as Owner-Only Actions (OWN-01 to OWN-09) to be executed by the account owner.
 3. **No Secret Leakage:** Zero API keys, database service-role secrets, or keystore passwords are committed to Git history or embedded within client binaries.
 4. **Exactly 50 Preserved Modules:** The authoritative 50-module roadmap structure is strictly maintained without omission or renumbering.
@@ -409,13 +409,13 @@ flowchart TD
 
 ---
 
-## 7. Viva & Academic Examination Defense (12 In-Depth Questions & Answers)
+## 7. Technical Review Q&A (12 In-Depth Questions & Answers)
 
 ### Q1: Why did you choose an on-device deterministic heuristics engine over an on-device Large Language Model (e.g., MobileBERT or Gemma-2B)?
 **Answer:**  
 An on-device LLM introduces three fatal drawbacks for a real-time scam indicator tool:
 1. **Resource Constraints:** A quantized 2B model requires ~1.5 GB of RAM and considerable thermal/battery budget, causing sluggish performance and thermal throttling on entry-level Android devices (e.g., Vivo V2207 with 4 GB RAM). Our pure-Dart heuristics engine executes in under 28 ms with negligible memory overhead.
-2. **Determinism and Verifiability:** Academic and security integrity requires that findings be deterministic and auditable. If a message contains `"urgent: transfer funds within 1 hour"`, the `UrgencyRule` fires reliably every time and highlights the exact byte span. LLMs suffer from non-deterministic outputs and hallucinations.
+2. **Determinism and Verifiability:** Engineering and security integrity requires that findings be deterministic and auditable. If a message contains `"urgent: transfer funds within 1 hour"`, the `UrgencyRule` fires reliably every time and highlights the exact byte span. LLMs suffer from non-deterministic outputs and hallucinations.
 3. **Download Size:** Packing an on-device LLM would expand the APK to over 1.5 GB, violating Google Play distribution recommendations and user bandwidth limits. Our total release APK is only 52.8 MB.
 
 ### Q2: How does TrustCue handle the ethical and legal risk of giving a false "safe" verdict on a real scam?
@@ -530,7 +530,7 @@ The following table centralizes all external, account-level, and financial tasks
 | **OWN-07** | AAB Upload to Internal Track | Upload `frontend/build/app/outputs/bundle/release/app-release.aab` to Internal Testing track. | Blocked by OWN-02 |
 | **OWN-08** | Internal Tester Invitation | Add internal tester email list and verify app download via Play Store internal testing link. | Blocked by OWN-07 |
 | **OWN-09** | Closed Testing Promotion | Promote release to Closed Testing track (20 testers for 14 days) per Google Play 2026 requirements. | Blocked by OWN-08 |
-| **OWN-10** | Academic Examination Defense | Present the completed project, live hardware demonstration, and viva defense to the academic evaluation committee. | Ready for Presentation |
+| **OWN-10** | Technical Review | Present the completed project, live hardware demonstration, and technical Q&A to reviewers. | Ready for Presentation |
 
 ---
 

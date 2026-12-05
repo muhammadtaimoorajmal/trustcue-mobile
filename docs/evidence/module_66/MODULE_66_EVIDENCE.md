@@ -3,7 +3,7 @@
 **Milestone:** MODULE 66: Privacy-Safe Cloud Analysis Observability, Latency Metrics & Telemetry, with Targeted Acceptance and Documentation Repairs  
 **Date:** November 2, 2026  
 **Lead Developer:** Muhammad Taimoor Ajmal  
-**Academic Program:** Production Release 2026  
+**Release Track:** Production Release 2026  
 **Course:** TrustCue Mobile Application Development  
 **Institution:** TrustCue Engineering  
 **Document ID:** `DOC-M66-EVIDENCE-DOSSIER`  
@@ -123,12 +123,12 @@ The roadmap for Modules 66 through 100 has been reconciled with the original Mod
   - Module 92: AAB and Multi-ABI APK Verification.
   - Module 93: In-Place Upgrade & Data Migration Verification.
   - Module 94: Production Release Candidate Signing & Cryptographic Manifest.
-- **Phase 12 (Modules 95–100): Documentation, Academic Integration & Defense**
+- **Phase 12 (Modules 95–100): Documentation, Release Handover & Presentation**
   - Module 95: Master Architectural Documentation & Setup Guide Audit (Review milestone).
   - Module 96: Google Play Store Listing & Data Safety Audit.
   - Module 97: Cross-Branch Quality Gate Reconciliation.
   - Module 98: Pre-Integration Dry-Run & Offline Backup Validation.
-  - Module 99: Academic Presentation, Demonstration Pack & Viva Rehearsal.
+  - Module 99: Project Presentation & Demonstration Pack.
   - Module 100: Final Production Milestone, Integration Approval & Project Archival (Final evaluation).
 
 ---

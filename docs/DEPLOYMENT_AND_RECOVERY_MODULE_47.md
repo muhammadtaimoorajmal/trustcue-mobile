@@ -15,7 +15,7 @@
 Module 47 establishes the operational deployment foundation, continuous integration pipelines, database migration runbook, and disaster recovery procedures for TrustCue.
 
 ### Core Operational Principles
-1. **Self-Contained Instructor Verification:** An academic evaluator or instructor installing the TrustCue APK on a physical Android device must be able to use both offline features and online capabilities (authenticated AI analysis, profile management, and metadata sync) without requiring the developer's laptop, emulator, or local network. All online features communicate with a deployed public HTTPS backend.
+1. **Self-Contained Reviewer Verification:** A reviewer installing the TrustCue APK on a physical Android device must be able to use both offline features and online capabilities (authenticated AI analysis, profile management, and metadata sync) without requiring the developer's laptop, emulator, or local network. All online features communicate with a deployed public HTTPS backend.
 2. **Local-First & Offline Resilience:** Even if the cloud backend is spinning up, experiencing cold starts, degraded, or unreachable, 100% of local features (text intake, OCR extraction, URL/QR inspection, text review/redaction, 10-rule analysis engine, local report saving, history search, and report export) continue to function offline without degradation or blocking modals.
 3. **Strict Privacy Invariants:** The public backend and database strictly enforce zero-storage of unredacted message text, OCR drafts, evidence quotes, or PII. Hosted database backups only contain bounded metadata summaries (`formatVersion`, `outcomeState`, `hasAiAnalysis`, `indicatorCount`, `categories`, `source`).
 4. **Honest Limitations:** No synthetic percentages, guarantees of safety, or definitive fraud claims are ever produced by the backend, database, or client.
@@ -93,7 +93,7 @@ All three repository worktrees feature dedicated, hardened GitHub Actions CI wor
 
 ## 4. Backend Deployment Runbook (Render & Docker)
 
-### Option A: Render Web Service (Recommended for Instructor Testing)
+### Option A: Render Web Service (Recommended for Reviewer Testing)
 
 #### 1. Repository Configuration
 The backend worktree includes `render.yaml` at the repository root and `backend/render.yaml`:
@@ -289,11 +289,11 @@ WHERE proname = 'purge_synced_reports';
   - When the timeout expires, it catches `TimeoutException` and yields `Result.failure(AnalysisFailure.timeout('Cloud AI analysis timed out. Local results preserved.'))`.
   - The mobile UI (in `AnalysisResultsController`) presents a non-fatal, retryable notification banner.
   - **Zero Loss of Local Findings:** The on-device 10-rule heuristic analysis findings and reviewed text snapshot remain completely visible, interactive, and preserved in memory without degradation.
-- **User & Evaluator Operational Procedure:**
+- **User & Reviewer Operational Procedure:**
   1. On the mobile phone, wait ~30 seconds to allow the Render container to complete booting, then tap **"Retry"**.
   2. The client resubmits the exact reviewed snapshot and validated consent. The newly awakened container responds within ~1–2 seconds.
   3. No re-entry of text or re-selection of images is required.
-  4. For live academic viva demonstrations, send an HTTP GET request to `https://<service-name>.onrender.com/health` ~2 minutes before starting to ensure the container is warm and primed.
+  4. For live demonstrations, send an HTTP GET request to `https://<service-name>.onrender.com/health` ~2 minutes before starting to ensure the container is warm and primed.
 
 ### Runbook 2: Database Migration Failure, Rollback & Forward Repair
 - **Symptom:** Migration execution error in Supabase SQL Editor or unexpected schema conflict.

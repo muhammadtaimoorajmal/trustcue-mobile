@@ -120,12 +120,12 @@ The canonical roadmap for Modules 66 through 100 strictly preserves the architec
 - **Module 93:** In-Place Upgrade & Data Migration Verification (Test in-place APK upgrade on independent hardware; confirm user settings, cached reports, and KeyStore tokens survive upgrades).
 - **Module 94:** Production Release Candidate Signing & Cryptographic Manifest (Generate final SHA-256 checksums, `apksigner` validation logs, and release candidate manifest).
 
-### Phase 12: Documentation, Academic Integration & Defense (Modules 95–100)
+### Phase 12: Documentation, Release Handover & Presentation (Modules 95–100)
 - **Module 95:** Master Architectural Documentation & Setup Guide Audit (Synchronize `README.md`, `docs/ARCHITECTURE.md`, backend OpenAPI contracts, and database documentation; review every 5 modules).
 - **Module 96:** Google Play Store Listing & Data Safety Audit (Verify store graphics, programmatic character counts, and Data Safety declarations against final production binaries).
 - **Module 97:** Cross-Branch Quality Gate Reconciliation (Verify all three development branches: `frontend`, `backend`, `database` achieve 100% test pass rate and clean status).
 - **Module 98:** Pre-Integration Dry-Run & Offline Backup Validation (Execute final dry-run merge verification into temporary memory; validate standalone Git bundle backup).
-- **Module 99:** Academic Presentation, Demonstration Pack & Viva Rehearsal (Finalize viva examination questions, classroom demonstration script, and live hardware demo protocol).
+- **Module 99:** Project Presentation & Demonstration Pack (Finalize technical Q&A notes, demonstration script, and live hardware demo protocol).
 - **Module 100:** Final Production Milestone, Integration Approval & Project Archival (Execute approved integration into `main`, generate release tag `v0.1.0`, archive deliverables, and complete project; final review).
 
 ---

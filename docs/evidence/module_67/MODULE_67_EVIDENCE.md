@@ -3,7 +3,7 @@
 **Milestone:** MODULE 67: Opt-in Metadata Cloud Sync Push & Pull Verification, including Two Targeted Module 66 Acceptance Repairs  
 **Date:** November 3, 2026  
 **Lead Developer:** Muhammad Taimoor Ajmal  
-**Academic Program:** Production Release 2026  
+**Release Track:** Production Release 2026  
 **Course:** TrustCue Mobile Application Development  
 **Institution:** TrustCue Engineering  
 **Document ID:** `DOC-M67-EVIDENCE-DOSSIER`  

@@ -1613,7 +1613,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - Configure reproducible, cloud-ready backend deployment for Render Web Service (Free Tier) and Docker containerization.
   - Structure database migration manifest and verification procedures for hosted PostgreSQL (Migrations 00001–00008).
   - Author comprehensive disaster recovery runbooks covering free-tier spin-down/cold-start latency, migration failure/rollback, AI provider degradation, emergency secret key rotation, and feature killswitches.
-  - Ensure self-contained instructor APK usability requirement (public HTTPS backend connectivity for online features).
+  - Ensure self-contained reviewer APK usability requirement (public HTTPS backend connectivity for online features).
 - **Deliverables & Remediations:**
   1. Frontend CI Pipeline (`.github/workflows/frontend-ci.yml`): Java 21 Temurin LTS, Flutter 3.47.4, `flutter pub get --enforce-lockfile`, Dart format check, `flutter analyze --no-pub`, `flutter test --no-pub` (860 tests), and `flutter build apk --debug --no-pub`. Repaired failure in Run `39127317245` on `6c4394c` by adding explicit lockfile dependency installation and Java 21 LTS runtime. Least-privilege `contents: read`, bounded 15-minute timeout, cancel-in-progress concurrency.
   2. Backend CI Pipeline (`.github/workflows/backend-ci.yml`): Verified green in Run `39127284354` for commit `3ff39fd`. Hardened with bounded 10-minute timeout, deployment path triggers (`render.yaml`, `Dockerfile`, `Procfile`, `.python-version`), Ruff linting, OpenAPI 3.1 schema validation, and 142 Pytest tests.
@@ -1749,9 +1749,9 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - Compliance URL Verification: HTML files validate locally and render cleanly across desktop and mobile browsers.
 - **Status:** Complete on `frontend`. Prepared for submission; pending owner manual actions (OWN-01 to OWN-09) outside IDE. Stopped before Module 50. Exactly 50 numbered roadmap modules preserved.
 
-### Module 50: Final Academic Audit, Quality Gate Reconciliation, and Handover Dossier
+### Module 50: Final Audit, Quality Gate Reconciliation, and Handover Dossier
 - **Scope & Objectives:**
-  - Execute a comprehensive, exhaustive academic audit of all 50 roadmap modules for TrustCue (Mobile Application Development) at TrustCue Project.
+  - Execute a comprehensive, exhaustive audit of all 50 roadmap modules for TrustCue (Mobile Application Development) at TrustCue Project.
   - Construct an authoritative Granular Acceptance Register documenting the scope, criteria, implementation locations, test evidence, status, and corrective actions for every module from 01 to 50.
   - Reconcile empirical inconsistencies: programmatic Play Store character counts, live TLS 1.3 socket verification, KeyStore vs. SQLite storage security distinction, functional external account deletion form, reviewer test account auto-confirmation instructions, apksigner v2 scheme proof, in-place update persistence on Android 14, and verified OpenSSL PBKDF2 AES-256 keystore backup.
   - Enforce the Owner's Branch Rule: strictly retain exactly four branches (`main`, `frontend`, `backend`, `database`); reconcile and safely remove temporary integration candidate branch with verified offline Git bundle backup (`integration_candidate_backup.bundle`).
@@ -1759,8 +1759,8 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - Resolve "Cloud Service Not Configured" release defect by creating fail-safe build script `frontend/scripts/build_release.ps1` enforcing compile-time `--dart-define` of public Supabase credentials without exposing privileged secrets.
   - Compile and verify production release artifacts (`app-release.apk` SHA-256 `7E141E1C...` and `app-release.aab` SHA-256 `92E3A38F...`) signed with official 4096-bit RSA certificate.
   - Verify live physical hardware execution on Vivo V2207 (Android 14 API 34): install cloud-configured release APK, verify elimination of configuration error on Account screen, and prepare for live auth/sync and missing checks completion upon hardware reattachment.
-  - Author a defense dossier featuring 12 in-depth academic examination questions and answers with code citations.
-  - Maintain release engineering boundaries: DO NOT merge into `main`, publish a public release tag, or submit to Google Play Console prior to owner review and academic evaluation.
+  - Author a defense dossier featuring 12 in-depth technical review questions and answers with code citations.
+  - Maintain release engineering boundaries: DO NOT merge into `main`, publish a public release tag, or submit to Google Play Console prior to owner review and final evaluation.
 - **Deliverables & Remediations:**
   1. Authoritative Audit & Handover Dossier (`docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`):
      - Complete 50-Module Granular Acceptance Register.
@@ -1768,7 +1768,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
      - End-to-end Mermaid architectural and data flow diagrams.
      - Heuristics vs. Cloud AI comparative matrix.
      - Local SQLite vs. Hosted PostgreSQL storage schema matrix.
-     - 12 in-depth Viva and Academic Examination defense questions and answers.
+     - 12 in-depth technical review questions and answers.
      - Production Release Artifact Manifest (`app-release.aab` and `app-release.apk` with verified SHA-256 checksums and signing fingerprints).
      - Owner-Only Action Register (OWN-00 through OWN-10).
   2. Four-Branch Repository Architecture & Git Bundle Backup:
