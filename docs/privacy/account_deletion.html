@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustCue - Account and Data Deletion</title>
+  <style>
+    :root {
+      --primary: #0A2540;
+      --accent: #00695C;
+      --accent-light: #4DB6AC;
+      --danger: #D32F2F;
+      --bg: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text: #1A1A1A;
+      --text-muted: #555555;
+      --border: #E0E0E0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      margin: 0.5rem 0 0;
+      color: var(--accent-light);
+      font-size: 1.1rem;
+    }
+    .container {
+      max-width: 840px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    h2 {
+      color: var(--primary);
+      margin-top: 0;
+      font-size: 1.4rem;
+      border-bottom: 2px solid var(--accent-light);
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+    ol, ul {
+      padding-left: 1.4rem;
+    }
+    li {
+      margin-bottom: 0.6rem;
+    }
+    .alert-box {
+      background-color: #FFEBEE;
+      border-left: 4px solid var(--danger);
+      padding: 1rem 1.2rem;
+      margin: 1.2rem 0;
+      border-radius: 0 4px 4px 0;
+      color: #B71C1C;
+    }
+    .email-button {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .email-button:hover {
+      background-color: #004D40;
+    }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>TrustCue Account Deletion</h1>
+    <p>Permanent Account and Cloud Data Removal</p>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <p><strong>Application:</strong> TrustCue (<code>io.github.muhammadtaimoorajmal.trustcue</code>)</p>
+      <p><strong>Policy Compliance:</strong> Google Play User Data Policy &ndash; Account Deletion Requirement</p>
+      <p>TrustCue provides two direct, discoverable pathways for users to delete their account and associated data.</p>
+    </div>
+
+    <div class="card">
+      <h2>Pathway 1: In-App Deletion (Instant & Automated)</h2>
+      <p>If you have the TrustCue app installed on your Android device:</p>
+      <ol>
+        <li>Open the <strong>TrustCue</strong> app.</li>
+        <li>Tap the <strong>Account</strong> icon in the top navigation bar.</li>
+        <li>Sign in if prompted.</li>
+        <li>Scroll to the bottom of the Account screen and tap <span style="color:var(--danger); font-weight:bold;">Delete Account</span>.</li>
+        <li>Review the permanent deletion disclosures.</li>
+        <li>Re-enter your account password to verify ownership.</li>
+        <li>Tap <strong>Permanently Delete Account</strong>.</li>
+      </ol>
+      <p><strong>Result:</strong> Your account is immediately erased on the server via an atomic database cascade (<code>ON DELETE CASCADE</code>). All auth records, user profile details, quota history, and synced cloud reports are permanently destroyed.</p>
+    </div>
+
+        <div class="card">
+      <h2>Pathway 2: Web / Email Deletion Request</h2>
+      <p>If you have uninstalled the application or cannot access your mobile device, you can submit an account deletion request using this form:</p>
+      
+      <div class="alert-box">
+        <strong>Important:</strong> Deletion is permanent and irreversible. All cloud data associated with your email address will be completely purged via database cascade.
+      </div>
+
+      <div style="margin: 1.5rem 0; padding: 1.25rem; background: #F1F5F9; border-radius: 6px; border: 1px solid #CBD5E1;">
+        <label for="emailInput" style="display:block; font-weight:600; margin-bottom: 0.5rem;">Your Registered TrustCue Email:</label>
+        <input type="email" id="emailInput" placeholder="name@example.com" style="width: 100%; box-sizing: border-box; padding: 0.65rem 0.8rem; font-size: 1rem; border: 1px solid #94A3B8; border-radius: 4px; margin-bottom: 0.8rem;">
+        
+        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+          <button id="sendEmailBtn" onclick="handleSendEmail()" style="background-color: var(--accent); color: white; border: none; padding: 0.75rem 1.4rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem;">
+            Compose Deletion Email
+          </button>
+          <button id="copyBtn" onclick="handleCopyRequest()" style="background-color: #475569; color: white; border: none; padding: 0.75rem 1.4rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem;">
+            Copy Request to Clipboard
+          </button>
+        </div>
+        <p id="actionNotice" style="margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--accent); display: none; font-weight: 600;"></p>
+      </div>
+
+      <script>
+        function handleSendEmail() {
+          var email = document.getElementById('emailInput').value.trim();
+          if (!email) {
+            alert('Please enter your registered TrustCue account email address.');
+            document.getElementById('emailInput').focus();
+            return;
+          }
+          var subject = encodeURIComponent('TrustCue Account Deletion Request');
+          var body = encodeURIComponent('Please permanently delete my TrustCue account and all associated cloud data.\n\nRegistered Account Email: ' + email + '\n\nDate Requested: ' + new Date().toISOString());
+          window.location.href = 'mailto:muhammadtaimoorajmal@gmail.com?subject=' + subject + '&body=' + body;
+          var notice = document.getElementById('actionNotice');
+          notice.textContent = 'Opened mail client. Please send the pre-filled email to complete your request.';
+          notice.style.display = 'block';
+        }
+
+        function handleCopyRequest() {
+          var email = document.getElementById('emailInput').value.trim();
+          if (!email) {
+            alert('Please enter your registered TrustCue account email address.');
+            document.getElementById('emailInput').focus();
+            return;
+          }
+          var text = 'To: muhammadtaimoorajmal@gmail.com\nSubject: TrustCue Account Deletion Request\n\nPlease permanently delete my TrustCue account and all associated cloud data.\nRegistered Account Email: ' + email + '\nDate Requested: ' + new Date().toISOString();
+          navigator.clipboard.writeText(text).then(function() {
+            var notice = document.getElementById('actionNotice');
+            notice.textContent = 'Copied pre-filled deletion request to clipboard! Please paste into your webmail and send to muhammadtaimoorajmal@gmail.com.';
+            notice.style.display = 'block';
+          }).catch(function() {
+            alert('Unable to copy automatically. Please email muhammadtaimoorajmal@gmail.com with subject "TrustCue Account Deletion Request" and your email.');
+          });
+        }
+      </script>
+
+      <h3>Direct Email Details (No-Script Fallback)</h3>
+      <p>If you prefer to send an email manually:</p>
+      <ul>
+        <li><strong>Send To:</strong> <a href="mailto:muhammadtaimoorajmal@gmail.com?subject=TrustCue%20Account%20Deletion%20Request">muhammadtaimoorajmal@gmail.com</a></li>
+        <li><strong>Subject Line:</strong> <code>TrustCue Account Deletion Request</code></li>
+        <li><strong>Body:</strong> <em>"Please permanently delete my TrustCue account and all associated cloud data. Registered Email: [your email]."</em></li>
+      </ul>
+
+      <h3>Processing & Verification Timeline</h3>
+      <ol>
+        <li>We will send a brief confirmation challenge to your registered email to verify ownership.</li>
+        <li>Upon confirmation, your Supabase auth account, profile, quotas, and synced reports will be permanently deleted via <code>ON DELETE CASCADE</code>.</li>
+        <li>Requests are fulfilled within <strong>7 business days</strong>.</li>
+        <li>You will receive a final confirmation email once data is permanently purged.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Local Device Data Notice</h2>
+      <p>Reports and message drafts created in Guest Mode reside entirely inside your device's sandboxed local SQLite database. They are never uploaded to any server. To delete local device data, either tap <strong>Clear Local Data</strong> in the app's Privacy Center or uninstall the application from Android System Settings.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2026 TrustCue Project &bull; <a href="privacy_policy.html">Privacy Policy</a>
+  </div>
+
+</body>
+</html>
+

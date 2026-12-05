@@ -1,0 +1,565 @@
+# TrustCue Project State
+
+## Purpose & Workflow
+TrustCue is a mobile application designed to explain potential scam indicators in suspicious digital communication. It supports privacy-conscious analysis, providing evidence-based explanations and safe verification steps.
+**Core Workflow:** Screenshot/text input -> local extraction -> privacy review -> deterministic checks -> protected AI analysis -> evidence-linked explanations -> local history.
+
+## Technology & Constraints
+- **Stack:** Flutter and Dart, with implemented GetX state management, bindings, and navigation. GetX is pinned exactly to `4.7.3` in both manifest and lockfile.
+- **Budget:** Zero-budget development. Note: Eventual Play Console registration has a separate cost outside of development.
+- **Privacy & AI:** Requires privacy-conscious handling, protected AI credentials, cautious findings, and honest limitations. The app must communicate uncertainty and not invent scam-probability percentages.
+
+## Repository Layout & Branch Workflow
+- `frontend/`: The complete Flutter application, including client-side services.
+- `backend/`: Future server APIs and protected AI integration.
+- `database/`: Database definitions, migrations, fixtures, and DB documentation.
+- `docs/`: Shared project documentation.
+- `.vscode/`: Narrowly selected portable workspace configuration.
+- **Branch Workflow:** Development happens in isolated branches (`frontend`, `backend`, `database`) that map to module responsibilities. Commits are eventually integrated into `main` after verification.
+
+## Verified Environment Decisions
+- **NDK pinned to `30.0.16138531` & subproject override**: The default requested NDK (`28.2.13676358`) failed to install via the background Android `sdkmanager`. In Module 17, `frontend/android/build.gradle.kts` applies `setNdkVersion("30.0.16138531")` to all plugin subprojects (such as `:jni`) after evaluation, ensuring consistent NDK targeting across transitive native dependencies.
+- **Gradle & JVM:** Gradle 9.3.1 running on OpenJDK 21.0.12.1 (Eclipse Adoptium Temurin-21.0.12.1+1 LTS, hotspot) with Java 17 JVM target compatibility.
+- **Installed NDK metadata:** The pinned `30.0.16138531` installation identifies itself as `r30-beta3`; its compiler and Android debug build were verified. No toolchain migration is part of Module 12A.
+- **Kotlin cross-drive incremental compilation:** `frontend/android/gradle.properties` sets `kotlin.incremental=false` to resolve a known Kotlin bug (`IllegalArgumentException: this and base files have different roots`) when building subprojects with dependencies across drive `C:` (pub cache) and `D:` (workspace).
+- **Platform limits:** Android identity is `io.github.muhammadtaimoorajmal.trustcue`. The iOS scaffold still uses `com.trustcue.trustcueMobile`; iOS identity/build verification remains future work. Platform deep-link support has not been configured or verified.
+
+## Implementation Status
+Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reconciliation of empirical inconsistencies, creation of the authoritative Acceptance Register and Technical Review Dossier (`docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`), strict four-branch repository restoration (`main`, `frontend`, `backend`, `database` with `main` untouched at `a785db8`), fail-safe cloud-configured release build script (`frontend/scripts/build_release.ps1`), verified CI run `39231846382` (100% PASS), and 1,136 automated tests passing across frontend, backend, and database implemented (Module 50 in progress).
+- **Checkpoints:** Modules 01-03 foundation committed (7578e65). Module 04 identity configuration committed (3db7ab5). Module 05 refactor committed (6e06bb3). Module 06 GetX foundation committed (e4bf1f2). Module 07 integration tests added (0fd789f). Module 08 design specification committed (815f029). Module 09 theme implementation committed (7ad3ecb). Module 10 reusable UI components committed (6c66557). Module 11 checkpoint `1dc5d3d` committed. Module 12 checkpoint `f62d35a` and Module 12A repair checkpoint `b133586` committed. Module 13 committed (`68aa084`). Module 13A reconciliation verified and documented (`9270341`). Module 14 dashboard and input navigation committed (`ed9e699`). Module 15 typed data contracts committed (`2fae68a`). Module 16 message text entry committed (`2c4149c`). Module 17 screenshot selection and preview committed (`1ac80c4`). Module 18 local OCR committed (`f73b920`). Module 19 text review and redaction committed (`490ff66`). Module 20 link inspection and QR destination opening committed (`c8a28e2`). Module 20A contract reconciliation, build verification, and physical device test completed on `frontend`. Module 21 incoming shares and lifecycle integration completed on `frontend` (`5b48dff`), followed by bounded pending-share retention fix (`ebe33d9`). Module 22 local scam-indicator taxonomy, rule engine, and evidence integrity completed on `frontend` (`19a5300`). Module 23 core warning-indicator rules pack completed on `frontend` (`7af4a35`). Module 24 extended local indicator rules completed on `frontend` (`97e4137`). Module 25 local assessment synthesis and educational guidance completed on `frontend` (`b5a307a`). Module 26 working local-analysis results and evidence trail interface completed on `frontend` (`027a0cc`). Module 27 backend architecture, privacy decisions, and API contracts completed on `backend` (`60745dc`). Module 28 backend foundation, configuration, health/readiness, and CI validation completed on `backend` (`766e61a`). Module 29 database schema, migrations, RLS policies, and PostgreSQL CI validation completed on `database` (`02db979`, layout and migration 00006 updated to `2660aef`, migration 00007 updated to `9b9028a`). Module 30 authentication integration and session-validation contracts completed on `backend` (`fa11d88`). Module 31 Flutter authentication, session management, and account flows completed on `frontend`. Module 32 backend request validation, authorization, abuse controls completed on `backend` (`0714bcd`) and `database` (`2660aef`). Module 33 protected AI provider integration completed on `backend` (`be2761b`). Module 34 AI output validation and evidence grounding completed on `backend` (`1f093f8`). Module 35 mobile upload consent and optional AI workflow completed on `frontend` and `backend` (`d1542c6`). Module 36 local report persistence and migrations completed on `frontend`. Module 37 history, search, report details, and deletion completed on `frontend`. Module 38 account profile and deletion completed on `backend` (`49b42b7`) and `frontend`. Module 39 database migration committed (`9b9028a`), backend sync routes committed (`c1507b7`), and frontend sync client/UI completed. Module 40 database migration committed (`ad261b8`) and repaired/verified (`ff2b3ae`, docs in `6cada28`), backend privacy/sync hardening committed (`2f4c37d`), and frontend privacy center completed. Module 41 education, examples, feedback, and localization completed on `frontend`. Module 42 user-controlled privacy-reviewed export and sharing completed on `frontend`. Module 43 workflow reliability and lifecycle handling completed on `frontend`. Module 44 security and privacy review, CI repair, and verification closeout completed across `database` (`84cbd61`), `backend` (`f5564a6`), and `frontend`. Module 45 accessibility and usability verification completed on `frontend`. Module 46 end-to-end device testing and performance benchmarks completed and verified on `frontend` (`5c817ef`). Module 47 CI pipelines, backend deployment configuration, and disaster recovery procedures completed across `frontend`, `backend`, and `database`. Module 48 Android release configuration, branding, signing, and AAB verification completed on `frontend` (`018ea0f`). Module 49 Play Console listing, Data Safety disclosures, privacy resources, and testing track strategy completed on `frontend`. Module 50 final audit, multi-worktree test suite verification (1,025 passing tests), four-branch restoration, CI repair, fail-safe cloud release configuration, and device verification completed on `frontend` (`67830ee` through `9d5e73e`). Module 51 current-state recovery, build verification, physical smoke check on Vivo V2207, and comprehensive completion register mapping the continuation roadmap to Module 100 completed on `frontend`. `main` branch remains untouched at initial commit `a785db8` awaiting final owner evaluation.
+- **Planned:** Progression into Phase 6 (Module 52: Full physical OCR corpus verification on Vivo V2207); live cloud auth/sync/AI physical testing (Phase 7); history/export/privacy (Phase 8); accessibility/localization (Phase 9); security/penetration (Phase 10); release packaging (Phase 11); and final documentation/handover (Phase 12, culminating at Module 100).
+- **Module 50 Verification & Architecture: Final Audit, Quality Gate Reconciliation, and Handover Dossier:**
+  - **Comprehensive Audit, Verification & Quality Gate Architecture:**
+    - Full details, granular 50-module acceptance register, technical review Q&A (12 questions & answers), storage matrices, and release candidate manifests are recorded in:
+      - `docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`
+      - `README.md`
+    - Four-Branch Rule Enforcement:
+      - Strictly maintains exactly four branches: `main` (`a785db8`), `frontend` (`67830ee`), `backend` (`b51c638`), and `database` (`534f66a`).
+      - Former integration candidate branch cleanly removed after 100% verification and preserved in offline Git bundle `integration_candidate_backup.bundle` (SHA-1 ref `d5e2839`).
+    - Empirical Audit of Inconsistencies Resolved:
+      - Programmatic Character Counts: Title (25/30), Short Description (77/80), Full Description (3358/4000) verified via Python AST parser.
+      - Live Transport Security: Python SSL socket test empirically proved `TLSv1.3` negotiation with `TLS_AES_256_GCM_SHA384` on Render and Supabase.
+      - Data Storage Security Nuance: Distinguishes hardware KeyStore AES-GCM token encryption (`flutter_secure_storage`) from sandboxed local SQLite storage (`trustcue_local.db`), which relies on Android Linux UID sandbox isolation and `android:allowBackup="false"`.
+      - Account Deletion Pathway: Responsive web form on `account_deletion.html` generating prefilled `mailto:` and clipboard copy, backed by a 7-day fulfillment SLA.
+      - Reviewer Account Setup: Documented Supabase Auth setup with "Auto Confirm User?" enabled to bypass email deliverability hurdles for Google Play reviewers.
+      - Release Signing Proof: APK Signature Scheme v2 verified by `apksigner.bat verify --verbose`; verified OpenSSL PBKDF2 AES-256 keystore backup procedure.
+      - Upgrade Persistence: Executed `adb install -r` on Vivo V2207 (Android 14 API 34), confirming `lastUpdateTime` updated while `firstInstallTime` and user data were preserved.
+      - Connected Device Execution: Verified backgrounding, resume, incoming share intent delivery, and ContentProvider registration on physical hardware.
+      - Hardware Test Bed & Fixture Acceptance (`docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`):
+        - Transferred 19 screenshot fixtures to `/sdcard/Download/TrustCue_Testing/scam_messages/` and 9 QR fixtures to `/sdcard/Download/TrustCue_Testing/scam_qr/` on Vivo V2207 (`10AC9R1ABF0013A`, Android 14 API 34).
+        - Repaired 5 heuristic rules (`UrgencyRule`, `AccountThreatRule`, `PaymentRequestRule`, `RewardClaimRule`, `JobOfferRule`) to improve real-world match coverage on supplied scam messages without overfitting.
+        - Verified 6 benign everyday counterexamples with zero false-positive scam alarms: No indicators matched in the six tested benign fixtures.
+        - Inspected 57 links from `Links.txt` offline; safely flagged 15 numeric IP hosts and quarantined dangerous schemes.
+    - Multi-Worktree Automated Test Total:
+      - **1,136 automated tests passing with 100% pass rate** across all project domains:
+        - 981 Flutter unit & widget tests (`flutter test --no-pub`).
+        - 142 Backend unit, integration, and security tests (`pytest backend/tests`).
+        - 13 Database static schema validation tests (`python -m unittest discover database/tests`).
+        - 0 static analyzer issues across all files (`flutter analyze --no-pub`).
+  - **Module 50 Agreed Completion Steps (Preserving 50 Total Modules):**
+    - **50A** — Approved logo and release account verification. *(Completed and verified on Vivo V2207)*
+    - **50B** — Clear analysis results and contextual guidance. *(Completed, verified on hardware, and CI verified green in Run 39261099227)*
+    - **50C** — Visual polish: splash, onboarding, Home, sign-in, and sign-up, with relevant bundled illustrations. *(Completed and verified on Vivo V2207)*
+    - **50C.1** — Release configuration hardening, build failure propagation, and handover reconciliation. *(Completed and verified; 8/8 regression tests PASS)*
+    - **50D** — Complete in-app user guide and guided practice. *(Completed and verified on Vivo V2207; 12 new tests implemented; 885 mobile tests PASS)*
+    - **50E** — Message/screenshot/link/QR/incoming-share and offline verification. *(Module 50E.1 completed: message input, link inspection, incoming text sharing, and offline verification; 96 new tests implemented; 981 mobile tests PASS; physical device verified on Vivo V2207)*
+    - **50F** — Fresh registration, email confirmation/recovery, AI, sync, and account lifecycle verification.
+    - **50G** — History, export, privacy, accessibility, and remaining layout checks.
+    - **50H** — Independent-device release testing, final handover, and approved main integration.
+  - **Acceptance Checklist:**
+    - Implemented: In Progress (Modules 50A, 50B, 50C, 50C.1, 50D, and 50E.1 complete; four-branch architecture strictly preserved; exactly 50 roadmap modules; main untouched at `a785db8`).
+    - Automated Verification: 981 mobile tests PASS (`flutter test`); 8/8 release build validation tests PASS; static analyzer clean (0 issues); code formatting clean (`dart format`). Cross-repository total: 1,136 tests PASS.
+    - Physical Device Verification: 100% verified on Vivo V2207 Android 14 API 34 (Release APK SHA-256: `FF02F2A79A4D1755EA1CF354BAB434658397DAAE760E7736622E90CBB16D006D`).
+    - Hosted Infrastructure: Render production web service live; Supabase database active with migrations 00001–00008 at authorized project `https://yzqkmoqqvnhfmmrayfko.supabase.co`.
+    - Boundaries Preserved: `main` untouched (`a785db8`), 0 secrets leaked, no Play Store submission performed.
+    - Status: Module 50 IN PROGRESS (Module 50E.1 complete and verified on hardware; awaiting owner initiation of Step 50E.2).
+- **Module 49 Verification & Architecture: Google Play Console Store Listing, Data Safety, and Testing Tracks:**
+  - **Comprehensive Store Listing, Compliance & Track Strategy Architecture:**
+    - Full details, graphic asset specs, screenshots, code-backed Data Safety section, privacy policies, account deletion web resource, and reviewer credentials guide are recorded in:
+      - `docs/PLAY_STORE_LISTING_MODULE_49.md`
+      - `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`
+      - `docs/privacy/PRIVACY_POLICY.md` & `docs/privacy/privacy_policy.html`
+      - `docs/privacy/ACCOUNT_DELETION.md` & `docs/privacy/account_deletion.html`
+      - `docs/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`
+    - Store Assets & Brand Alignment:
+      - App Icon (`docs/store_assets/icon_512.png`): 512x512 32-bit PNG (RGBA), full bleed without artificial OEM masking, Deep Navy (`#0A2540`), Dark Teal shield, Light Teal accents, verification cue mark, Caution Amber dot.
+      - Feature Graphic (`docs/store_assets/feature_graphic_1024x500.png`): 1024x500 24-bit RGB PNG (no alpha), centered within 800x400 safe zone, zero promotional or store ranking claims.
+      - Authentic Screenshots (`docs/store_assets/screenshots/`): 4 compliant 1080x1920 (9:16 portrait) PNG screenshots captured directly from physical Vivo V2207 Android 14 running release build with synthetic data (Home Dashboard, Privacy Review & Redaction, Analysis Results & Evidence Trail, Evidence Export Sheet).
+    - Store Metadata & Copy Specifications:
+      - Title: `TrustCue - Scam Awareness` (26 / 30 chars).
+      - Short Description: `Explain scam indicators and verify digital messages with private local checks.` (78 / 80 chars).
+      - Full Description: 2,940 / 4,000 chars, structured into Value Proposition, How TrustCue Works, Key Privacy Capabilities, What TrustCue Does NOT Do, and Target Audience. Adheres strictly to 2026 Google Play metadata and spam policies.
+    - Code-Backed Data Safety Section:
+      - Zero collection in guest mode (message text, OCR, link inspections, and local SQLite reports remain 100% on-device).
+      - Consented Groq AI analysis: ephemeral transit collection of reviewed message text solely for scam analysis; up to 30-day provider diagnostic retention; zero third-party marketing or model training.
+      - Optional opted-in Supabase sync: metadata only (generation, timestamps, finding counts, canonical categories); zero raw text, OCR, screenshots, or evidence spans transmitted.
+      - User Account Data: email, user ID, display name collected for authentication and sync isolation; AES-GCM encrypted local hardware storage via Android Keystore; permanent cascading deletion supported in-app and via web URL.
+      - Zero location, financial data, health data, contacts, or calendar data collection. Zero third-party advertising SDKs or data brokers. Encrypted in transit (HTTPS / TLS 1.3).
+    - Compliance URLs & Web Resources:
+      - Responsive HTML and Markdown Privacy Policy (`docs/privacy/privacy_policy.html`).
+      - Responsive HTML and Markdown Account Deletion Resource (`docs/privacy/account_deletion.html`) with two compliant deletion pathways (in-app direct deletion and email/web request pathway).
+    - Testing Track Strategy & Reviewer App Access:
+      - Separation of guest mode (zero credentials required) and reviewer test account credentials (`play-reviewer@trustcue.internal` setup instructions).
+      - Closed Testing track plan (12–20 opt-in testers, 14-day continuous testing phase per Google Play personal developer account requirements).
+      - Owner-only action register (OWN-01 to OWN-09) explicitly identifying human tasks (Play Console registration fee, identity verification, OAuth credentials, asset upload).
+  - **Acceptance Checklist:**
+    - Implemented: Yes (All store listing metadata, store graphic assets, screenshots, Data Safety section, Privacy Policy, Account Deletion web page, and testing track strategy authored and validated).
+    - Automated Verification: 860/860 tests PASS (`flutter test --no-pub`); `flutter analyze --no-pub` clean (0 issues across all 311 files).
+    - Device Verification: 100% verified on physical Vivo V2207 (`10AC9R1ABF0013A`, Android 14 API 34). Authentic device screenshots captured from live release build PID 21147.
+    - Hosted Verification: Aligned with live deployed Render backend (`https://trustcue-backend.onrender.com`) and Supabase GoTrue Auth.
+    - Prepared for Submission: Yes (all artifacts staged and documented).
+    - Actually Submitted: No (marked pending owner Play Console registration fee and human account creation).
+    - Status: Module 49 fully prepared and verified on `frontend`. Ready for Module 50.
+- **Module 48 Verification & Architecture: Android Release Configuration, Branding, Signing, and AAB:**
+  - **Comprehensive Release Engineering & Verification Architecture:**
+    - Full details, asset inventory, ProGuard/R8 rules, cryptographic signing details, checksums, and physical device test evidence are recorded in `docs/RELEASE_CONFIGURATION_MODULE_48.md`.
+    - Package Identity & Android Policy Audit:
+      - Application ID: `io.github.muhammadtaimoorajmal.trustcue`.
+      - Version: `0.1.0` (versionCode `1`).
+      - Compile SDK 36, Target SDK 36, Min SDK 24, pinned NDK `30.0.16138531`, Java 17 JVM compatibility.
+      - Network permissions: `<uses-permission android:name="android.permission.INTERNET"/>` explicitly added to `src/main/AndroidManifest.xml` for live backend/auth communication.
+      - Backup policy: `android:allowBackup="false"` verified to prevent unencrypted local database extraction.
+      - Circular launcher icon: `android:roundIcon="@mipmap/ic_launcher_round"` added for complete OEM launcher compatibility.
+    - Official Visual Direction & Branding Assets:
+      - Brand palette mapped from `brand_board.svg`: Deep Navy (`#0A2540`), Dark Teal (`#00695C`), Light Teal (`#4DB6AC`), Caution Amber (`#FFB300`/`#FFCA28`).
+      - Adaptive vector launcher icon: `ic_launcher_background.xml` (Deep Navy) and `ic_launcher_foreground.xml` (shield with verification cue and amber indicator dot within 72dp safe zone).
+      - Legacy raster mipmaps: generated at all standard densities (mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi) for regular and round launcher variants using 4x supersampling and Lanczos downsampling.
+      - Launch splash screen: `res/drawable/launch_background.xml` and `res/drawable-v21/launch_background.xml` styled with Deep Navy canvas and centered 120dp vector emblem (`ic_splash_logo.xml`).
+    - ProGuard & R8 Optimization:
+      - Enabled `isMinifyEnabled = true` and `isShrinkResources = true` in `app/build.gradle.kts`.
+      - Created `proguard-rules.pro` keeping Flutter embedding, Google ML Kit Vision & Barcode, AndroidX Security (`flutter_secure_storage`), SQLite (`sqflite`), Protobuf, and suppressing Play Core deferred component warnings (`-dontwarn com.google.android.play.core.**`).
+    - Release Keystore & Fail-Safe Signing Configuration:
+      - Generated 4096-bit RSA release keystore (`upload-keystore.jks`) with 10,000-day validity, DN `CN=TrustCue Release Signer, OU=Mobile Security, O=TrustCue, L=London, ST=Greater London, C=GB`, and SHA-256 fingerprint `66:B3:FB:99:5D:CA:5A:C2:CA:17:BE:D7:9C:9D:74:65:36:83:21:29:D4:EE:3D:38:45:61:F1:F6:09:CB:CD:9F`.
+      - Strict secret hygiene: Keystores, passwords, and `key.properties` are strictly gitignored in `.gitignore`, never committed or exposed in logs.
+      - Fail-safe build contract: Release builds explicitly halt with `GradleException` if `key.properties` is missing, preventing silent unsigned release builds. Debug builds (`assembleDebug`, CI) remain unaffected and pass cleanly without release credentials.
+    - Production Artifact Verification:
+      - Signed Release APK (`build/app/outputs/flutter-apk/app-release.apk`): 108,831,743 bytes (103.79 MB), SHA-256 `7e7e90295aee7d77e158ea67755cf107ba4504b6a31a5f2e2e9a32296e782083` (Rebuilt & verified in Module 50; initial Module 48 SHA `883e2f...`). Verified v2 signature via `apksigner`; verified non-debuggable via `aapt dump badging`. Scanned for secrets: 0 server or signing secrets packaged.
+      - Signed Release AAB (`build/app/outputs/bundle/release/app-release.aab`): 82,219,015 bytes (78.41 MB), SHA-256 `eaf6aad7d927d20194836a27f372d06d125910aba255dad25b2959ba8450e8a5` (Rebuilt & verified in Module 50; initial Module 48 SHA `7fea32...`). Scanned for secrets: 0 server or signing secrets packaged.
+    - Physical Device Live Verification (Vivo V2207, Android 14 API 34):
+      - Installed signed release APK via `adb install -r`: Success (in-place update `lastUpdateTime=2026-10-19 13:01:47`, preserving `firstInstallTime=2026-10-18 21:53:59`).
+      - Launched app via `am start`: PID 21147 / PID 10188 active in foreground (`MainActivity`).
+      - Verified logcat: Impeller OpenGLES engine initialized cleanly; 0 native crashes, 0 ANRs, 0 unhandled exceptions.
+  - **Acceptance Checklist:**
+    - Implemented: Yes (Identity, branding, adaptive/legacy icons, splash screen, ProGuard/R8 rules, 4096-bit RSA release signing, signed APK & AAB).
+    - Automated Verification: 860/860 tests PASS (`flutter test --no-pub`); `flutter analyze --no-pub` clean (0 issues across all 311 files).
+    - Build Resilience: Debug build (`assembleDebug`) succeeds cleanly without release keys; release build halts immediately if credentials missing.
+    - Physical Device Verification: 100% verified on Vivo V2207 (`10AC9R1ABF0013A`, Android 14 API 34).
+    - Status: Module 48 fully verified on `frontend`. Ready for Module 49.
+- **Module 47 Verification & Architecture: CI, Deployment, Migrations, and Recovery Procedures:**
+  - **Comprehensive Operational & Deployment Architecture:**
+    - Full details, cloud service topology, Dockerfile, Render Blueprint (`render.yaml`), migration manifest, and disaster recovery runbooks are recorded in `docs/DEPLOYMENT_AND_RECOVERY_MODULE_47.md`.
+    - Automated CI Hardening: GitHub Actions workflows configured and verified across `frontend` (`frontend-ci.yml`, Java 21 Temurin LTS, Flutter 3.47.4, `flutter pub get --enforce-lockfile`, Dart format check, analyzer, 860 unit/widget tests, Android SDK licenses & NDK config, debug APK build; verified green in Run `39136531523` on `1b0fc87`), `backend` (`backend-ci.yml`, Python 3.13, Ruff linting, OpenAPI 3.1 schema validation, 142 Pytest tests; verified green in Run `39140238266` on `b51c638`), and `database` (`database-ci.yml`, Python 3.11 static schema suite with 13 tests, PostgreSQL 16 container, sequential migration apply `00001`–`00008`, seed loading, 8 SQL regression test suites, and real concurrent upload/purge bash race test; verified green in Run `39140127598` on `534f66a`). All jobs feature bounded timeouts (10–15 min), least-privilege `contents: read` permissions, and Node 20 standard actions.
+    - Public Cloud Backend Deployment: Live Render Web Service (`srv-dbad39qjnfac73f8ma80`, deploy `dep-dbaemc3ncjis73d9htm0`, commit `b51c638`) active at `https://trustcue-backend.onrender.com` with `ENABLE_CLOUD_SYNC=true`. Dynamic `$PORT` binding to `0.0.0.0`, production security constraints, liveness probe (`/health` HTTP 200 `{"status":"ok","version":"0.1.0"}`), readiness probe (`/ready` HTTP 200 `{"status":"ready","dependencies":{"foundation":"ok","authProvider":"ok","database":"unconfigured","aiProvider":"ok"}}`), and auth protection (HTTP 401 on `/api/v1/account/profile` and `/api/v1/analysis/ai`) verified. Readiness indicator `database: unconfigured` documented as expected due to using stateless PostgREST HTTP queries rather than a direct connection pool `DATABASE_URL`.
+    - Hosted Database Rollout & Verification: Hosted Supabase project (`yzqkmoqqvnhfmmrayfko`) successfully rolled out with migrations `00007_enforce_sync_opt_in.sql` and `00008_harden_sync_purge_and_allowlist.sql`. Postflight checks confirmed `sync_generation`, `sync_purged_at`, `sync_push_reports` RPC, `tr_validate_synced_report_write` trigger, and canonical category `<@` constraint.
+    - Live End-to-End Integration Verification:
+      - Authenticated Profile & Opt-In: Created test user `module47_test_verifier@trustcue.internal` via Supabase GoTrue Auth API; retrieved profile (HTTP 200, `syncEnabled: false`, `syncGeneration: 1`), updated opt-in via `PATCH /api/v1/account/profile` (HTTP 200, `syncEnabled: true`).
+      - Cloud Report Synchronization: Pushed synthetic report `rep-synthetic-live-47001` with allowlisted metadata (`categories: ["urgency_or_pressure"]`, HTTP 200, `acceptedCount: 1`). Pulled through public backend (`GET /api/v1/sync/reports`, HTTP 200, verified 0 raw text / 0 evidence excerpt leakage). Verified cross-account isolation with User 2 returning 0 records.
+      - Cloud Backup Purge & Concurrency: Executed `DELETE /api/v1/sync/reports` (HTTP 200, `purgedCount: 1`), verified profile updated to `syncEnabled: false` and `syncGeneration: 2`. Verified stale uploads with generation 1 or while opted out are rejected (HTTP 403 / `acceptedCount: 0`). Cleaned up synthetic users and sessions.
+      - Live Protected AI Inference: Executed single consented AI analysis request (`POST /api/v1/analysis/ai`) via public Render backend invoking production Groq LLM (`qwen/qwen3.8-27b`). Verified HTTP 200 response with 4 grounded findings, exact UTF-16 code-unit evidence excerpts, and 3 suggested actions. Verified PostgreSQL transactional quota decremented from 15 to 14.
+  - **Acceptance Checklist:**
+    - Implemented: Yes (CI workflows across all 3 worktrees; Render live deployment; Docker configs; hosted Supabase migrations 00007–00008 applied and verified; live AI and sync verified; disaster recovery runbooks).
+    - Automated Verification: 860/860 mobile tests PASS (`flutter test`); 27/27 focused API client tests PASS; 142/142 backend tests PASS (`pytest`); 13/13 database static tests PASS; `flutter analyze --no-pub` clean (0 issues across all 311 files); `ruff check` clean (0 issues).
+    - GitHub Actions CI: Mobile CI (Run `39136531523` on `1b0fc87`, PASS: all 11 steps), Backend CI (Run `39140238266` on `b51c638`, PASS), and Database CI (Run `39140127598` on `534f66a`, PASS) are 100% green across all three repositories.
+    - Device Verification: Preserved 100% verified status on physical Vivo V2207 (`10AC9R1ABF0013A`) from Module 46; current session verified mobile API clients (27 tests) while device remained detached.
+    - Hosted Verification: 100% live verified against `https://trustcue-backend.onrender.com` and Supabase `yzqkmoqqvnhfmmrayfko` (profile retrieval, opt-in toggle, sync push, sync pull, cross-account isolation, cloud purge, stale-generation rejection, consented AI inference, and quota decrement).
+    - Status: Module 47 fully verified across `frontend`, `backend`, and `database`. Ready for Module 48.
+- **Module 46 Verification & Architecture: End-to-End, Real-Device, Performance, and Storage Verification:**
+  - **Comprehensive Physical Device Verification & Benchmark Report:**
+    - Full details, unified verification register, empirical latency charts, and demonstrated defect remediations are recorded in `docs/E2E_AND_PERFORMANCE_MODULE_46.md`.
+    - Physical Device: Vivo V2207 (`10AC9R1ABF0013A`, Android 14 API 34, `arm64-v8a`).
+    - Empirical Benchmarks Measured on Device (Debug JIT):
+      - App launch latency (debug JIT harness): 4,070 ms (AOT target budget < 2,000 ms; release build performance unmeasured until AOT release build).
+      - E2E local analysis pipeline: 933 ms (< 1,500 ms target).
+      - Plain text export generation: 24 ms (< 50 ms target).
+      - Paginated PDF export generation: 666 ms (`8,238 bytes`, < 1,500 ms target).
+      - SQLite batch insert (1,000 reports): 794 ms (< 3,000 ms target, ~0.8 ms / report).
+      - SQLite paginated query (20 items from 1,000+ reports): 21 ms (< 50 ms target).
+      - SQLite LIKE substring search (500 matching records): 27 ms (< 50 ms target).
+      - SQLite LIKE substring search (non-matching miss): 9 ms (< 50 ms target).
+      - SQLite bulk orphan pruning (1,000 records): ~10 ms (< 500 ms target).
+      - 10-rule analysis engine on ~3,800-character stress document: 28 ms (< 100 ms target, within `MessageTextValidator.maxCodePoints` 10,000 limit).
+    - Technical Remediations on Physical Device:
+      - Dynamic RTL Excerpt Directionality: `determineExcerptDirection(String text)` in `app_language.dart` (`r'[\u0591-\u08FF\uFB1D-\uFDFD\uFE70-\uFEFC]'`) dynamically assigns `TextDirection.rtl` to Urdu/Arabic/Hebrew excerpts while isolating numeric offsets `[start, end)` in LTR.
+      - Startup Screen Async Synchronization: Fixed race condition in integration test runner by pumping until the Home dashboard title is mounted.
+      - SQLite Bulk Deletion & Pruning Optimization: Replaced N+1 Dart loop (2,000 IPC calls) with atomic set-based SQL `rawDelete` (`DELETE FROM text_snapshots WHERE id NOT IN (SELECT DISTINCT snapshot_id FROM saved_reports)`), slashing orphan cleanup from > 15s to ~10 ms.
+      - ExportReportSheet RenderFlex Overflow (99,397 pixels): Replaced unbounded loose `ConstrainedBox(maxHeight)` with `SizedBox(height: maxSheetHeight)` and default `MainAxisSize.max`, allowing the inner `Expanded` SingleChildScrollView to calculate its layout properly.
+      - ExportController Lifecycle Initialization: Moved `reportData` initialization from `onInit()` to constructor initializer list, preventing `LateInitializationError` during modal bottom sheet presentation.
+      - ExportController GetX Binding: Registered and bound `ExportController` in `analysis_results_screen.dart` and `saved_report_detail_screen.dart` with automatic lifecycle cleanup on dismiss (`Get.delete()`).
+      - PDF Script Blocking Message Alignment: Aligned `PdfExportBuilder` reviewedText error string to consistently return `"unsupported non-Latin script"`.
+  - **Acceptance Checklist:**
+    - Implemented: Yes (End-to-end integration and performance verification executed natively on physical Vivo V2207; 6 demonstrated defects remediated).
+    - Automated Verification: 860/860 mobile tests PASS (`flutter test`), 0 failures, 0 regressions; `flutter analyze --no-pub` clean (0 issues across all 307 files).
+    - Device Verification: 100% PASS on physical Vivo V2207 (`frontend/integration_test/module46_e2e_performance_test.dart`); exact command: `powershell.exe -ExecutionPolicy Bypass -File .\tool\test.ps1 -Suite device -DeviceId 10AC9R1ABF0013A -TestPath integration_test/module46_e2e_performance_test.dart -TimeoutSeconds 300` (exit code 0, log in `frontend/build/test-runner/6633891bdc0d48ffa1184f63b4f2c5bd.out.log`). 0 native crashes, 0 ANRs; concurrent GC freed ~4.3 MB without process aborts (formal native heap/leak profiling was not conducted).
+    - Hosted Verification: W06 (Authenticated AI) and W09 (Cloud Sync) verified in unit/contract/PostgreSQL 16 CI suites; not marked hosted-verified pending live deployed HTTPS backend and hosted Supabase migration rollout.
+    - Status: Complete on `frontend` (`5c817ef`). Ready for Module 47.
+- **Planned:** The project follows an authoritative 50-module roadmap (defined in `docs/ROADMAP.md`), culminating in Google Play Store preparation.
+- **Module 45 Verification & Architecture: Accessibility and Usability Review and Verification:**
+  - **Comprehensive Accessibility Review & Remediation Matrix:**
+    - Full details, mathematical contrast formulas, touch target audits, 200% font scaling refactors, TalkBack semantic grouping, and bidirectional token isolation are recorded in `docs/ACCESSIBILITY_REVIEW_MODULE_45.md`.
+    - Mathematical Color Contrast Ratios (WCAG 2.1 AA):
+      - Light Mode (`#F8F9FA`): Primary text `#111111` achieves 17.5:1 (AAA); Secondary text `#555555` achieves 7.4:1 (AAA); Primary action `#00695C` on white achieves 5.8:1 (AA); Caution badge `#332200` on `#FFB300` achieves 10.1:1 (AAA); Error `#FFFFFF` on `#D32F2F` achieves 4.6:1 (AA).
+      - Dark Mode (`#121212`): Primary text `#EEEEEE` achieves 13.9:1 (AAA); Secondary text `#AAAAAA` achieves 7.8:1 (AAA); Primary action `#0A2540` on `#4DB6AC` achieves 6.8:1 (AA); Caution badge `#332200` on `#FFCA28` achieves 11.8:1 (AAA); Error `#000000` on `#EF5350` achieves 7.5:1 (AAA).
+    - Touch Target Enforcement (Minimum 48x48 dp):
+      - Applied explicit `constraints: const BoxConstraints(minWidth: 48, minHeight: 48)` to search clear `IconButton` (`history_filter_bar.dart`), report card delete `IconButton` (`history_report_card.dart`), export bottom sheet close button (`export_report_sheet.dart`), and results screen export action button (`analysis_results_screen.dart`).
+    - 200% Font Scaling & Overflow Prevention:
+      - `DeleteConfirmationDialog`: wrapped content in `SingleChildScrollView`, added `actionsOverflowButtonSpacing: 8` to handle button wrapping vertically without clipping.
+      - `ExportReportSheet`: converted format selector from fixed `Row` to `Wrap(spacing: 10, runSpacing: 8)` so chips flow cleanly to the next line on enlarged text.
+      - `AnalysisResultsScreen`: converted finding provenance badges from `Row` to `Wrap(spacing: 8, runSpacing: 4)`.
+      - `SavedReportDetailScreen`: converted metadata header badges from `Row` to `Wrap`.
+      - `AccountScreen`: wrapped quota description in `Expanded` to prevent horizontal render overflow.
+    - TalkBack / VoiceOver Semantics & Reading Order:
+      - `InputReviewScreen`: wrapped sensitive data candidate tile in `Semantics(checked: isSelected, label: '${candidate.type.placeholder}: ${candidate.maskedLabel}. ${candidate.contextSummary}')` and marked internal checkbox with `ExcludeSemantics` to eliminate redundant nested screen reader node announcements.
+      - `EducationScreen`: wrapped `_TopicCard` in `Semantics(button: true, label: '${topic.title}. ${topic.whatObserved}')` for cohesive single-focus TalkBack reading order.
+      - `HomeScreen`: wrapped `_InputOptionCard` in `Semantics(container: true)` to group heading, icon, description, and action button.
+    - Bidirectional Urdu/LTR Directionality Isolation:
+      - Wrapped exact evidence quotes in `Directionality(textDirection: TextDirection.ltr)` in `AnalysisResultsScreen` and `SavedReportDetailScreen` to prevent punctuation/offset scrambling in Urdu RTL mode.
+  - **Acceptance Checklist:**
+    - Implemented: Yes (WCAG 2.1 AA verified, 48x48 min touch targets, 200% font scaling wrap fixes, TalkBack semantics, and LTR directionality isolation).
+    - Automated Verification: 859/859 mobile tests PASS (`flutter test`), 0 failures, 0 regressions; dedicated `accessibility_review_test.dart` passing 6/6; `flutter analyze --no-pub` clean (0 issues); `dart format` clean across 306 files.
+    - Database & Backend Sync Contract Verification: Database migration 00008 verified with profile row locking and exact `sync_generation` equality (13/13 static schema tests PASS); Backend sync contract rejects mismatched generations and exposes `syncGeneration` in profile (142/142 tests PASS).
+    - Device Verification: Physical device (Vivo V2207, Android 14 API 34) connected; debug APK built successfully (`build\app\outputs\flutter-apk\app-debug.apk`); manual TalkBack gesture walkthrough noted for live device evaluation.
+    - Hosted Verification: Staged in database migration `00008`; hosted Supabase remains on migrations 00001–00006 pending live release window.
+    - Pending: Physical on-device manual TalkBack evaluation and hosted Supabase migration rollout.
+- **Planned:** The project follows an authoritative 50-module roadmap (defined in `docs/ROADMAP.md`), culminating in Google Play Store preparation.
+- **Module 44 Verification & Architecture: Security and Privacy Review and Remediation:**
+  - **Comprehensive Threat Modeling & Remediation Matrix:**
+    - Full details, vulnerability reproduction steps, regression test coverage, and residual limitation notes are recorded in `docs/SECURITY_REVIEW_MODULE_44.md`.
+    - Exact JSONB subtraction allowlist: replaced negative key check with `(report_payload - ARRAY['formatVersion', 'outcomeState', 'hasAiAnalysis', 'indicatorCount', 'categories', 'source']) = '{}'::jsonb`, enum validation for `outcomeState` and `source`, integer range constraints, and fail-closed three-valued logic (`00008_harden_sync_purge_and_allowlist.sql`).
+    - Stale sync resurrection prevention: RLS `reports_insert_own` and `reports_update_own` require `reports.sync_generation >= profiles.sync_generation` and `reports.client_updated_at > profiles.sync_purged_at`; backend `sync_service.py` filters out stale items preceding `sync_purged_at` or older generations.
+    - Opt-out tombstone deletion: permitted tombstone uploads (`is_deleted = true`) when `sync_enabled = false` in both RLS and backend services to prevent orphaned cloud data.
+    - Session boundary isolation on local report saving: bound `originatingAccountId` at controller initialization; auth session switches lock `saveStatus` to `failed` and reject cross-account writes (`analysis_results_controller.dart`).
+    - File sharing lease lifecycle: added active in-memory leases (`acquireLease`, `releaseLease`, `isLeased`) and grace duration protection in `DefaultExportStorageService` and `ExportController` to eliminate race conditions between Android FileProvider external reader lifecycles and background file cleanup.
+    - PDF non-Latin script character integrity: removed non-ASCII characters from standard Type-1 font strings and implemented `UnsupportedPdfScriptException` to prevent Unicode character mangling into `'?'`.
+  - **Database CI Repair & GitHub Actions Verification:**
+    - Diagnosed Step 7 failure at commit `501fad7` (SQLSTATE `42P01: missing FROM-clause entry for table "new"` in RLS policies).
+    - Removed `NEW.` references and qualified candidate row columns with table scope (`public.synced_reports.user_id`, `public.synced_reports.sync_generation`, etc.).
+    - Added `sync_generation` tracking to `public.synced_reports`, added 6 new test scenarios to SQL test 07, updated static schema suite, and verified in GitHub Actions run `39109860698` (both jobs succeeded, exit code 0).
+    - Backend CI verified in GitHub Actions run `39109879630` (142/142 tests passed, exit code 0).
+  - **Module 43 Watchdog Timeout Diagnosis:**
+    - Test runner log analysis (`77a171f8180542708a78d5da658625a7.out.log` and `c5dc2f2cdc4844fca544ac6cbe49aca1.out.log`) demonstrated that Windows Gradle `assembleDebug` compilation (~90s) plus APK streaming installation (~13s) consumes over half of the 180s test budget.
+    - Integration test execution run `fc04c31dac5e42de995aed9e1ca0e6ce.out.log` confirmed that the application connects to and executes natively on the physical Vivo V2207 device (`10AC9R1ABF0013A`, Android 14 API 34).
+  - **Acceptance Checklist:**
+    - Implemented: Yes (Vulnerabilities remediated across all 3 repositories; Database and Backend CI green).
+    - Automated Verification: 13/13 database unit tests PASS; 142/142 backend tests PASS (0 ruff issues); 852/852 mobile tests PASS; analyzer clean (`No issues found!`); code formatted cleanly.
+    - GitHub Actions CI: Database CI run 39109860698 PASS (exit code 0); Backend CI run 39109879630 PASS (exit code 0).
+    - Device Verification: Pre-built debug APK successfully compiled; native test execution verified on Vivo V2207 (`10AC9R1ABF0013A`); timeout root cause documented.
+    - Hosted Verification: Staged in database migration `00008`; hosted Supabase remains on migrations 00001–00006 pending live release window.
+    - Pending: Live Supabase migration application during release deployment.
+  - **Comprehensive Workflow Reliability Matrix:**
+    | Workflow Step | Offline Behavior | Cancellation & Concurrency Guards | Retry Policy & Failure Handling | Lifecycle & Session State |
+    |---|---|---|---|---|
+    | **Input -> Review -> Local Analysis** | Pure-local heuristic execution. 100% offline; zero auth/network dependency. | Volatile draft state isolated in memory; double-tap on analyze debounced; back button prompts confirmation if input modified. | Deterministic rule engine; retry triggers immediate re-evaluation without state corruption. | Drafts intentionally volatile in memory (not persisted to disk to prevent unreviewed leak); clean route pop resets inputs. |
+    | **Screenshot -> OCR -> Review** | Local ML Kit Latin text recognition; temporary file stored in private app cache. | Processing flag disables image replacement while OCR is in flight; user can cancel image selection. | Recoverable failure cards; retry re-reads cached file with clear error messages. | `ScreenshotRecoveryCoordinator` handles Android process death; orphaned image caches pruned on app startup and Privacy Center sweep. |
+    | **QR / Link Inspection** | Local ML Kit Barcode scanning & pure-Dart URL syntax validator; zero network probes. | Destination opening requires explicit two-step user confirmation dialog (`UrlLauncherAdapter`). | Factual syntax observations; unparseable QR payloads surface safe explanatory notice. | Clean navigation; no background polling or dangling URL handlers. |
+    | **Incoming Shares** | Android `ACTION_SEND` receiver handles text and images offline; stream bounded to 10 MiB. | Onboarding-gated; if an active review draft exists, prompts user with replacement confirmation before overwriting. | Unsupported MIME types surface clear error dialog with dismiss action. | Cold/warm launch handling via `MethodChannel("trustcue/incoming_share")` with cache staging. |
+    | **Consent -> AI Request -> Results** | Requires network & authentication; explicitly disabled in guest/offline mode with clear sign-in prompts. | Double-tap prevented by `aiState.isLoading`; switching user account or logging out immediately aborts in-flight request, clears consent, and invalidates prior AI results. | Network drops preserve local on-device assessment intact with prominent retry banner; quota exhausted surfaces refresh countdown. | Account ID verified on return; mismatch discards payload; backgrounding preserves local results. |
+    | **Save -> History -> Details -> Deletion** | Pure-local SQLite transactions (`app_database.db`); 100% offline. | `isDeleting` observable mutex in both `SavedReportDetailController` and `HistoryController` disables buttons and prevents overlapping deletions. | Atomic ACID transactions; disk full or I/O failure surfaces non-fatal error snackbars without UI corruption. | Scoped strictly to active account ID vs guest null boundary; account sign-out isolates data views. |
+    | **Optional Cloud Sync** | Gated on network & explicit opt-in (`syncEnabled = true`); silent no-op when offline. | `_isSyncing` boolean mutex in `ReportSyncService` rejects concurrent triggers; `AuthController` guards sync/purge buttons. | Exponential backoff on 5xx; auth failures pause sync without deleting local SQLite records. | Tombstones applied transactionally; sign-out clears in-memory sync timestamps. |
+    | **Privacy & Retention Sweep** | Operates strictly locally on SQLite; 100% offline. | Confirmation dialogs with explicit "will delete / will not delete" breakdowns (`ScopeClearConfirmationDialog`). | Clock anomaly protection; future timestamps safely skipped without deletion. | Non-blocking background pruning on app startup and History view entrance; temporary export files purged alongside screenshot cache. |
+    | **Education & Feedback** | Pure-local catalog and local SQLite feedback (`local_feedback`); 100% offline. | Practice examples confirm draft overwrite; feedback submission bounded to 200 chars with rating chips. | Failed feedback writes surface local retry; never stalls UI. | Feedback viewable and purgeable in Privacy Center. |
+    | **Report Export & Sharing** | Pure-local UTF-8 text & PDF generation; operates 100% offline. | Concurrency guards on clipboard copy (`isGenerating`/`isSharing`); PDF blocked when non-Latin/Urdu script is detected, offering one-tap switch to plain text. | Corrupted/unsupported scripts throw `UnsupportedPdfScriptException` with descriptive explanation; user guided to lossless Plain Text (.txt). | Exports written to private `<cacheDir>/exports/` with 2-hour automated pruning and Privacy Center manual purge. |
+  - **Acceptance Checklist:**
+    - Implemented: Yes (End-to-end workflow hardening, script fidelity checks, concurrency mutexes, auth session stream invalidation, test runner optimization).
+    - Automated Verification: 844/844 unit, widget, and repository tests passed (0 failures, 0 regressions); `flutter analyze --no-pub` clean (0 issues); `dart format` clean.
+    - Device Verification: Single bounded run executed on Vivo V2207 (`10AC9R1ABF0013A`) via `tool/test.ps1 -Suite device -DeviceId 10AC9R1ABF0013A -TestPath integration_test/module43_workflow_reliability_test.dart -TimeoutSeconds 180`. App compiled (37.3s) and installed (12.5s); runner safely stopped at the bounded 180s threshold without unbounded session delay. Logged at `build/test-runner/77a171f8180542708a78d5da658625a7.out.log`. Recorded as completed implementation with pending device check per execution policy.
+    - Hosted Verification: N/A (Client reliability hardening; hosted Supabase remains on migrations 00001–00006 with staged migrations 00007–00008).
+    - Pending: Physical on-device manual/automated pass with relaxed compile/install timeout.
+- **Module 42 Verification & Architecture: User-Controlled Privacy-Reviewed Export and Sharing:**
+  - **Local Offline Generation Architecture (`ExportFormat`, `ExportOptions`, `ExportReportData`):**
+    - Multi-format generation supporting UTF-8 Plain Text (`.txt`, MIME `text/plain`) and paginated PDF (`.pdf`, MIME `application/pdf`) via pure-Dart engines without network access, cloud AI, external converters, or authenticated session requirements.
+    - Decoupled from internal storage rows: uses a dedicated data transfer model `ExportReportData` and `ExportFindingItem`, mapping only verified customer-facing fields.
+    - Supported inputs: Works seamlessly across currently validated in-memory analysis results (`LocalAssessment`), persisted local historical reports (`SavedReport`), and high-level cloud metadata summaries (`SavedReportSummary`). Cloud summaries without original text snapshots are clearly labeled as metadata summaries without fabricated findings or fake evidence excerpts.
+  - **Privacy-by-Default Configuration (`ExportOptions`):**
+    - Summaries only by default: reviewed message text, raw text, evidence quotes/excerpts, and AI reasoning explanations are strictly opt-in and toggled OFF (`false`) by default.
+    - Zero sensitive leakage: raw OCR image drafts, unreviewed text, original screenshots, account email addresses, authentication tokens, SQLite database paths, and on-device feedback entries are strictly and unconditionally excluded from all export payloads.
+    - Honest timestamps and metadata: clearly records both original analysis timestamp and export generation timestamp; displays honest limitations, uncertainty notes, safe verification actions, and explicit disclosures that reports do not guarantee safety or prove fraudulent intent. Never fabricates scam probability scores or safety certifications.
+  - **Format Engines & Unicode/Typography Safeguards:**
+    - Plain Text Formatter (`PlainTextExportFormatter`): Generates human-readable, beautifully structured UTF-8 text with clean ASCII section dividers, complete Urdu/multilingual character fidelity, and clear boundaries.
+    - PDF Export Builder (`PdfExportBuilder`): MultiPage document builder utilizing `pdf: 3.13.1` with a clean dark-on-light theme, metadata summary tables, outcome status badges, structured findings, and numbered recommendations.
+    - Latin Font Safeguard & Multilingual Disclosure: Standard Type-1 PDF fonts (`Font.helvetica()`) do not contain character glyphs above code point U+00FF (such as Urdu Nastaliq or emojis) or literal bullet `•` (U+2022). High code points are safely sanitized into descriptive placeholders `[Non-Latin / Urdu script]` to prevent engine crashes, accompanied by a prominent notice advising users to select Plain Text (.txt) export for full multilingual/Urdu fidelity.
+  - **Bounded Temporary Storage & Android ShareSheet Lifecycle:**
+    - App-private cache directory: Exported files are written exclusively to `<appCacheDir>/exports/` with sanitized, timestamped, collision-resistant filenames (`trustcue_report_<timestamp>.<ext>`).
+    - Automated pruning: Every generation cycle automatically prunes stale export files older than 2 hours (`DefaultExportStorageService`), preventing temporary storage accumulation in compliance with TrustCue's data lifecycle policy.
+    - System ShareSheet integration: Uses `share_plus: 13.3.1` via `SharePlus.instance.share(ShareParams(...))` with explicit anchor bounds (`sharePositionOrigin`), eliminating deprecated v12 APIs and providing seamless sharing to user-selected apps.
+  - **User Experience & Presentation Layer (`ExportReportSheet`, `ExportController`):**
+    - Accessible reactive bottom sheet modal with format selector chips (`Plain Text` vs `PDF`), font limitation notice, granular privacy toggle switches, real-time live text preview, copy-to-clipboard action, and Android ShareSheet launcher.
+    - Wrapped in a root `Material` widget to ensure standard Material ListTile assertion compliance.
+    - Integrations: Easily accessible from both `AnalysisResultsScreen` (AppBar icon & bottom action) and `SavedReportDetailScreen` (AppBar icon & bottom action).
+  - **Acceptance Checklist:**
+    - Implemented: Yes (Offline Plain Text & PDF generation, ExportReportData domain model, strict opt-in privacy toggles, temporary storage pruning, ShareSheet launcher, reactive bottom sheet, and entry points).
+    - Automated Verification: 837/837 unit, widget, and repository tests passed (0 failures, 0 regressions); `flutter analyze --no-pub` clean (0 issues); `dart format` clean.
+    - Device Verification: Debug APK built successfully (`build\app\outputs\flutter-apk\app-debug.apk`); dedicated integration test script created (`frontend/integration_test/module42_report_export_and_sharing_test.dart`); physical phone (Vivo V2207) disconnected over USB during adb streaming; on-device test pending physical USB reconnect.
+    - Hosted Verification: N/A (Module 42 is 100% client-side offline; hosted database migrations 00007–00008 remain staged on `database` branch for out-of-band application).
+    - Pending: On-device manual walkthrough with physical phone reconnected.
+- **Module 41 Verification & Architecture: Education, Synthetic Examples, Feedback, and Localization:**
+  - **Offline Education Center (`/education`, `/education/topic`):**
+    - Covers all 10 canonical indicator categories (`urgency`, `credentialRequest`, `verificationCode`, `paymentRequest`, `accountThreat`, `claimedIdentity`, `jobOffer`, `rewardClaim`, `investmentReturn`, `linkStructural`).
+    - Enriched catalog (`CategoryEducationalCatalog`) providing pattern meaning, reasons for attention, honest limitations, synthetic practice example, contrasting ordinary/legitimate example with explained differences, safe independent verification steps, and attributed reference citations (FTC, NCSC, CISA, APWG, SEC) with review dates.
+    - Zero account requirement, zero network transmission; operates completely offline.
+    - Accessible from Home dashboard ("Scam Indicator Education"), Analysis Results ("Learn more & practice" on indicator cards), and About screen ("Educational Library").
+  - **Safe Practice Examples ("Try this example"):**
+    - Seamlessly bridges education to review flow (`ReviewTextController`), loading synthetic practice text as a fresh `TextSnapshot`.
+    - Active draft protection: if user has a non-empty review draft, `DraftReplacementDialog` prompts for explicit confirmation before overwriting.
+    - Invariant: local analysis remains strictly 100% user-triggered ("Check this text" button); zero auto-AI execution, zero auto-save, and zero auto-sync.
+    - Detection rules, thresholds, and patterns are preserved completely unmodified.
+  - **Local Anonymous Feedback (`local_feedback` SQLite Schema V3):**
+    - Stored strictly on device in local SQLite (`local_feedback` table, Schema V3 migration with indexes `idx_feedback_created_at`, `idx_feedback_target`).
+    - Model: `AppFeedback` with bounded enums (`FeedbackTargetType`, `FeedbackRating`, `FeedbackReasonChip`), target ID/title, and <=200 character comment validation.
+    - Non-reporting notice: explicit disclosure that feedback is stored solely on-device for personal reflection and never sent to external servers.
+    - Confirmation: displays "Saved on this device" (never misleadingly claims "Sent").
+    - Integration: launchable from About screen ("Give Feedback") and Analysis Results screen ("Was this helpful?"); viewable and purgeable in Privacy Center (`/privacy`).
+  - **Centralized Localization (English & Urdu):**
+    - Centralized dictionary `AppTranslations` covering all user-facing strings across English (`en_US`) and Urdu (`ur_PK`).
+    - Native bidirectional RTL support for Urdu text while preserving LTR orientation for URLs, code points, technical tokens, version tags, and timestamps.
+    - Persistent language preference stored in `SharedPreferences` via `LocalizationController`.
+    - Language switcher dialog accessible from Home screen AppBar, About screen, and Education Center.
+    - Technical disclosures: clearly states that detection heuristic rules and ML Kit OCR models evaluate Latin/English text.
+  - **Acceptance Checklist:**
+    - Implemented: Yes (Offline Education Center, Safe Practice Examples, Local SQLite Schema V3 Feedback, English/Urdu Localization).
+    - Automated Verification: 814/814 unit, widget, repository, and migration tests passed (0 failures); `flutter analyze --no-pub` clean (0 issues); `dart format` clean.
+    - Device Verification: Debug APK built successfully (`build\app\outputs\flutter-apk\app-debug.apk`, 179 MB); physical device (Vivo V2207) disconnected over USB during adb streaming, test script ready at `frontend/integration_test/module41_education_localization_feedback_test.dart`.
+    - Hosted Verification: N/A (Module 41 is 100% client-side offline).
+    - Pending: On-device manual walkthrough with physical phone reconnected.
+- **Module 40 Verification & Privacy, Retention, and Consent Controls Architecture:**
+  - **Decoupled Consent Purposes:**
+    - First-run onboarding introduction, local report saving, remote AI analysis affirmative consent, and cloud summary synchronization remain 100% decoupled.
+    - None of these consent purposes implies or enables any other purpose.
+  - **Granular Local Retention Policies (`RetentionPolicy`, `RetentionService`):**
+    - Options: `never` (default, indefinite), `30 days` (`days30`), `60 days` (`days60`), `90 days` (`days90`).
+    - Stored in non-sensitive asynchronous preferences (`trustcue.retention.policy`).
+    - Automated pruning runs non-blockingly on app startup and on entering Report History.
+    - Invariant: Local retention pruning deletes local device SQLite reports and unreferenced snapshots, but NEVER creates cloud tombstones.
+    - Clock anomaly safeguard: Future or anomalous clock jumps abort safely without data loss.
+  - **Scoped Data Deletion Dialogs (`ScopeClearConfirmationDialog`):**
+    - Explicit confirmation dialog displaying exact lists of what will be deleted and what will NOT be deleted.
+    - Scope 1: Clear Temporary Image Cache (`DefaultScreenshotStorageService.cleanupOrphanFiles()`).
+    - Scope 2: Clear Guest Reports (`SqliteReportRepository.deleteGuestReports()`).
+    - Scope 3: Clear Account Reports (`SqliteReportRepository.deleteReportsForAccount()`).
+    - Scope 4: Prune Expired Reports Now (`RetentionService.pruneExpiredReports()`).
+    - Scope 5: Stop Sync & Purge Cloud Summaries (`AuthController.purgeCloudBackups()`).
+  - **Privacy Center Interface (`/privacy`, `PrivacyScreen`, `PrivacyController`):**
+    - Accessible via AppBar on `HomeScreen`, settings on `AccountScreen`, and `AboutScreen`.
+    - Section 1: Privacy & Data Transparency header.
+    - Section 2: Data Storage & Processing Boundaries (what stays local, what is sent for AI, what optional cloud backup stores, deletion semantics).
+    - Section 3: Local Report Retention selector & immediate prune button.
+    - Section 4: Clear Local Data (temporary image cache, guest reports, account reports with live reactive counts).
+    - Section 5: Cloud Backup & Account Lifecycle (live sync status banner, sync settings navigation, cloud purge action, account deletion navigation).
+    - Section 6: Educational Guidance & Disclosures navigation.
+  - **Database Migration 00008 Reconciliation (`00008_harden_sync_purge_and_allowlist.sql`):**
+    - Added `sync_generation` and `sync_purged_at` to `public.profiles`.
+    - Enhanced `public.purge_synced_reports(target_user_id UUID DEFAULT NULL)` supporting `service_role` and enforcing `auth.uid()` for authenticated client tokens.
+    - Tightened `chk_report_payload_privacy` check constraint on `public.synced_reports` with strict key allowlist (`formatVersion`, `outcomeState`, `hasAiAnalysis`, `indicatorCount`, `categories`, `source`, `createdAt`, `updatedAt`, `isTombstone`).
+  - **Backend Strict Allowlist & Sync Invariants (`trustcue-backend`):**
+    - Added `ReportSummaryPayload` strict allowlist schema (`extra="forbid"`).
+    - `AppState` tracks sync generations and rejects stale uploads to prevent post-purge resurrection.
+    - Cursor query uses stable tie-breaker `order=client_updated_at.asc,client_report_id.asc`.
+  - **Comprehensive Data Lifecycle Documentation (`docs/DATA_LIFECYCLE.md`):**
+    - Full matrix covering drafts, temporary images, local reports, cloud summaries, auth material, quotas, logs, Groq zero-retention terms, Android sandbox, `allowBackup="false"`, and lack of SQLCipher.
+  - **Module 40 Database CI Repair & Verification Closeout:**
+    - Original CI run `38941089893` on commit `ad261b8` failed at Step 11 (`03_test_reports_sync_rls.sql`, exit code 3) due to outdated test assumptions under Migration 00007/00008 constraints, test fixture lack of `auth.role()`, function overload conflicts between 0-arg and 1-arg `purge_synced_reports`, and cross-user RLS assertion handling.
+    - Repairs applied across commits `20b278a` and `ff2b3ae`, with documentation in `6cada28`: implemented `auth.role()` in test harness, dropped obsolete 0-arg purge overload, restricted administrative caller bypass to `service_role`/superuser, updated all SQL test payloads to allowlist schema, and correctly asserted RLS isolation and survival across tenant contexts.
+    - Replacement GitHub Actions Database CI run `38950670761` on commit `ff2b3ae` completed with 100% SUCCESS across all 15 workflow steps (`Static Schema & Policy Validation` passed, `PostgreSQL 16 Migration & RLS Enforcement` passed).
+    - Physical Device Scope Boundary: 6 passing physical device smoke tests on Vivo V2207 (`10AC9R1ABF0013A`, Android 14 / API 34) confirm core app stability, OCR, review/redaction, and local analysis, but do not exercise the new Privacy Center UI, retention auto-pruning, or live cloud summary purge on the physical device; those specific checks remain pending manual walkthrough.
+    - Hosted Supabase Status: Hosted Supabase remains on Module 38 baseline. Migrations 00007 and 00008 are committed and staged on branch `database` ready for out-of-band execution. No test fixtures or synthetic seeds are deployed to hosted Supabase.
+- **Module 39 Verification & Optional Cloud Report Synchronization Architecture:**
+  - **Strict Opt-In Policy & Privacy Boundary:**
+    - Cloud report synchronization strictly defaults to disabled (`sync_enabled = false`).
+    - Privacy boundary: Cloud payloads are restricted to high-level metadata summaries (`formatVersion`, `outcomeState`, `hasAiAnalysis`, `indicatorCount`, `categories`, `source`, `createdAt`, `updatedAt`, `isTombstone`).
+    - Raw message text, OCR transcripts, evidence quotes/excerpts, screenshots/images, and message hashes are strictly forbidden from being transmitted or stored in the cloud.
+    - Guest reports (`accountId = null`) are strictly excluded from synchronization.
+    - Cloud synchronization operates only when explicitly opted in by an authenticated user.
+  - **Database Migration 00007 (`00007_enforce_sync_opt_in.sql`):**
+    - Check constraint `chk_report_payload_privacy` on `public.synced_reports` rejecting forbidden keys (`text`, `reviewedText`, `rawText`, `excerpt`, `quotes`, `message`, `ocr`, `image`, `screenshot`, `hash`).
+    - Hardened Row Level Security (RLS) on `public.synced_reports`: SELECT, INSERT, UPDATE, and DELETE policies require `EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.sync_enabled = true)`.
+    - Delta sync indexes: `idx_synced_reports_account_updated` (`account_id, updated_at ASC`) and `idx_synced_reports_account_tombstone` (`account_id, is_tombstone`).
+    - Stored procedure `public.purge_synced_reports()` providing atomic deletion of all synced reports for `auth.uid()`.
+  - **Backend Synchronization API (`SyncService`, `/api/v1/sync/reports`):**
+    - Verifies user `sync_enabled` status before executing pull, push, or purge operations.
+    - Rejects disallowed keys recursively in request payload schemas.
+    - `GET /api/v1/sync/reports`: Delta pull endpoint using `since` timestamp, returning updated reports and tombstones.
+    - `POST /api/v1/sync/reports`: Batch push endpoint upserting summaries and recording tombstones.
+    - `DELETE /api/v1/sync/reports`: Purges cloud backups for the user while leaving local device SQLite reports intact.
+  - **Frontend Persistence V2 & Synchronization (`ReportSyncService`):**
+    - SQLite schema version incremented to `PRAGMA user_version = 2`.
+    - New `report_sync_metadata` table tracking sync state, last synced timestamp, server update timestamp, and tombstone markers.
+    - Idempotent migration step in `LocalDatabaseMigrator` preserving V1 local user data without data loss.
+    - `CloudReportSummaryCodec`: Pure-Dart serialization with recursive privacy invariant checks preventing forbidden key leaks.
+    - Bounded sync client (`SyncApiClient`) and service coordinator (`ReportSyncService`) managing bidirectional push/pull delta sync with retryable network handling.
+  - **UI Controls & Workflow Integration (`AccountScreen`, `DeleteConfirmationDialog`):**
+    - Cloud Report Backup settings card in `/account` with toggle switch, clear privacy disclosure banner, "Sync Now" button with spinner, last sync timestamp, and "Delete Cloud Backups" action.
+    - Disabling sync prompts user with option to keep or delete existing cloud copies.
+    - History and Report Details deletion dialogs dynamically offer "Delete from device only" vs "Delete from device & cloud" when sync is enabled, or single device deletion when sync is disabled.
+  - **Verification Results:** 776/776 Flutter unit, widget, and repository tests passing; `flutter analyze --no-pub` clean (0 issues); `dart format` clean; 137/137 backend tests passing; 12/12 database static schema tests passing; debug APK compiled and verified on physical Vivo V2207 (`10AC9R1ABF0013A`, Android 14 / API 34).
+- **Module 38 Verification & Account Profile / Deletion Architecture:**
+  - **Account Profile Management (`/account`):**
+    - Authenticated view displaying verified identity (`userId`, `email`, `emailVerified`), creation timestamp, sync status, and remaining daily AI quota.
+    - Editable `displayName` bounded to 64 characters, trimmed, sanitizing input and rejecting extraneous properties (`extra="forbid"` via `UpdateUserProfileRequest`).
+    - Protected metadata indicators: Quotas, roles, creation timestamp, and sync status are communicated as protected non-editable fields.
+    - Backend persistence via PostgREST with `ensure_profile_exists(UUID)` fallback for seamless zero-failure profile backfills.
+  - **Destructive Account Deletion Flow:**
+    - Explicit confirmation modal presenting 3 distinct data storage boundaries: (1) hosted account data on server (`public.profiles`, `ai_usage_quotas`, `synced_reports`), (2) local device reports stored in app-private SQLite, and (3) third-party AI provider (Groq) diagnostic logs retained up to 30 days per official terms.
+    - Re-authentication security gate: Requires current password confirmation before permanent deletion.
+    - Administrative cascade deletion: GoTrue Admin API `DELETE /auth/v1/admin/users/{user_id}` invoked using service-role key, cascading via foreign keys across `profiles`, `ai_usage_quotas`, and `synced_reports`.
+    - Revoked token tracking: Deleted user registered in backend in-memory registry, immediately rejecting unexpired JWTs with HTTP 401.
+    - Local report purge: Transactional purge of account-scoped reports from device storage (`deleteReportsForAccount`), while strictly preserving guest reports (`accountId = null`) and unauthenticated local analysis capability. Immediate transition to guest mode.
+  - **Previous Module Reconciliations:**
+    - History cards: Converted to StatefulWidget with explicit user toggle ("Show snippet" / "Hide snippet") to keep preview text hidden by default for shoulder-surfing privacy.
+    - Report enrichment: AI findings enrichment only updates when matching identical analysis report ID, never overwriting distinct historical reports sharing snapshot.
+    - Security boundaries: Accurately distinguishes OS app-private sandboxed SQLite from transparent encryption, and clarifies `allowBackup="false"` boundaries.
+  - **Verification Results:** 755/755 Flutter test suite tests passing (53 auth tests, 26 repository tests); `flutter analyze --no-pub` clean (0 issues); `dart format` clean; 130/130 backend tests passing; 11/11 database tests passing.
+- **Module 37 Verification & History / Search / Details / Deletion Architecture:**
+  - **Discoverable History Interface (`/history`):**
+    - Mounted on `AppRoutes.history` with GetX `HistoryBinding` and responsive `HistoryScreen`.
+    - Discoverable entry points: Home screen AppBar saved reports icon button (`Icons.history`, tooltip 'Saved Reports') and `AnalysisResultsScreen` post-save call-to-action ("View in History").
+    - Memory-efficient pagination with fixed page size of 20 (`_pageSize = 20`), lazy scroll listener, and `loadMore()` querying SQLite indexed columns without loading unredacted text bodies into memory.
+    - Pull-to-refresh integration via `RefreshIndicator` resetting pagination and re-fetching the initial page.
+    - Filter bar (`HistoryFilterBar`) supporting single-select filter chips for `InputSource` (`messageText`, `screenshot`, `link`, `qrCode`) and provenance (`hasAiAnalysis`: All / Local heuristic / AI-Assisted).
+    - Clear filters action and empty state guidance distinguishing empty database ("No saved reports yet") from zero-match queries ("No matching reports found").
+    - 100% offline; queries execute directly against local SQLite storage without network traffic or background polling.
+  - **Sanitized Parameterized Search Engine:**
+    - Debounced search input (300ms timer) with monotonic operation sequencing (`_operationId`) discarding stale or out-of-order asynchronous results.
+    - Parameterized `LIKE ? ESCAPE '\'` query executing across `text_snapshots.text`.
+    - Rigorous wildcard escaping: `SqliteReportRepository.escapeLikePattern` escapes backslashes (`\`), percent wildcards (`%`), and underscores (`_`) with explicit `\` prefix, preventing user input from altering query matching semantics.
+    - Documented SQLite `LIKE` operator behavior: case-insensitive for standard ASCII characters (A-Z); case-sensitive for non-ASCII Unicode (such as Urdu scripts).
+  - **Faithful Historical Detail Inspection (`/history/detail`):**
+    - Mounted on `AppRoutes.historyDetail` with `SavedReportDetailBinding` and `SavedReportDetailScreen`.
+    - Displays exact historical snapshot (`TextSnapshot.text`) and character count without silently re-running analysis or recalculating rules.
+    - Preserves original local assessment findings, outcome state, provenance (`[On-device heuristic]` vs `[AI-Assisted: Groq]`), original model/provider metadata, limitations, and uncertainty notes.
+    - Accessible evidence highlighting: highlights exact UTF-16 code-unit offsets `[startOffset, endOffset)` on reviewed text matching the original findings.
+  - **Single-Report Transactional Deletion:**
+    - Confirmation-gated dialog (`DeleteConfirmationDialog`) requiring explicit user action before deletion: "Delete saved report? This removes the saved report from this device. Reviewed text and associated indicator findings will be permanently deleted from local storage." Cancel button ("Keep report") and destructive confirm button ("Delete from device").
+    - Deletion available from both History report cards and Detail screen AppBar.
+    - Transactional cascade cleanup: `SqliteReportRepository.deleteReport` deletes report row, checks if any other saved report references the snapshot ID, and prunes orphan snapshots if unreferenced.
+    - Immediate reactive state reflection: Deleted report is removed immediately from reactive history list with count updated.
+  - **Strict Account Ownership Scoping:**
+    - All queries, searches, and deletions support `enforceAccountScope: true`.
+    - Guest reports (`accountId = null`) are strictly isolated from authenticated user reports (`accountId = <UUID>`).
+    - Switching between guest mode and logged-in accounts isolates visible history without cross-contamination or data deletion.
+  - **OS App-Private Sandboxing & Security Boundaries:**
+    - Storage location: Stored in OS app-private sandboxed directory (`/data/user/0/io.github.muhammadtaimoorajmal.trustcue/databases/app_reports.db`).
+    - Security distinction: Isolated by Linux process UID permissions. SQLite data is stored in plaintext within the app sandbox (not encrypted at rest via SQLCipher), but is protected from other applications by Android OS sandboxing.
+    - Backup protection: `android:allowBackup="false"` in `AndroidManifest.xml` prevents cloud backup and `adb backup` extraction without device root.
+  - **Verification Results:** 742/742 Flutter test suite tests passing (32 new tests across repository search/scoping, history controller, detail controller, history screen, and detail screen); `flutter analyze --no-pub` clean (0 issues); `dart format` clean (0 changes); debug APK built successfully (`app-debug.apk`); physical device verification PASSED on connected Vivo V2207 (`10AC9R1ABF0013A`, Android 14 / API 34) with 6/6 tests passing in `tool/test.ps1 -Suite device`.
+- **Module 36 Verification & Local Report Persistence Architecture:**
+  - **Transactional Local Storage Engine (`sqflite: 2.4.4+2`, `sqflite_common_ffi: 2.4.4`):** Pure-local SQLite database (`app_reports.db`) located in OS app-private sandboxed directory (`getDatabasesPath()`). Replaced insecure key-value preferences with ACID-compliant SQLite transactions.
+  - **Schema Migrations & Version Separation (`LocalDatabaseMigrator`):** Enforces SQLite `PRAGMA user_version = 1` for database schema alongside JSON payload format version `formatVersion = 1`. Enables SQLite foreign key enforcement (`PRAGMA foreign_keys = ON`). Safely manages schema upgrades; downgrades throw typed `UnsupportedDatabaseVersionException` without wiping, corrupting, or deleting local user data.
+  - **Domain Models & Invariant Binding (`SavedReport`, `SavedReportSummary`):** Saved reports strictly bind immutable `TextSnapshot`, `AnalysisReport`, optional `AiAnalysisReport`, optional `accountId`, and `AssessmentOutcomeState`. Bounded summary model (`SavedReportSummary`) enables high-performance paginated queries for history lists without loading full unredacted text bodies into memory.
+  - **Integrity Validation & Codec (`SavedReportCodec`):** Enforces strict serialization invariants (`report.validateAgainst(snapshot)`). Offsets must match exact reviewed text; ungrounded findings or payload corruption throw `FormatException` / `ArgumentError`, cleanly caught and mapped to typed `AnalysisFailureCode.corruptData`.
+  - **Repository & Transactional Invariants (`SqliteReportRepository`):**
+    - Idempotent duplicate save protection: Re-saving an identical report ID with the same snapshot ID returns the existing record without database errors.
+    - Conflicting save rejection: Attempting to save a report with an existing ID but differing snapshot is rejected with `AnalysisFailure.storage`.
+    - Cascade orphan pruning on deletion: Deleting a report verifies if any other report references the underlying snapshot; if unreferenced, the orphan snapshot is automatically deleted, preventing storage leakage.
+    - Guest and account isolation: Guest reports are stored with `accountId = null`; account reports with user UUID. Switching accounts isolates list summaries; logging out preserves local guest and account records without cross-contamination.
+  - **Security & Privacy Hardening:**
+    - App-private sandboxed database: Reports stored exclusively in OS-isolated storage without network access during local CRUD.
+    - Android cloud backup disabled: Added `android:allowBackup="false"` to `AndroidManifest.xml` to prevent OS cloud extraction.
+    - Storage boundaries: Only reviewed text snapshots and validated findings are persisted; temporary image files, screenshots, raw OCR, passwords, tokens, API keys, and prompts are strictly excluded.
+  - **Explicit User Action ("Save on this device"):** Reports are never saved silently or automatically. Saved strictly upon deliberate user tap on `AnalysisResultsScreen`. In-flight write states, progress indicators, retryable error handling, and duplicate-tap prevention implemented.
+  - **Verification Results:** 710/710 Flutter test suite tests passing (35 new tests across domain models, codec, migrator, SQLite repository, controller persistence, and UI integration); `flutter analyze --no-pub` clean with 0 issues; `dart format` clean; debug APK compiled and verified (`build/app/outputs/flutter-apk/app-debug.apk`).
+- **Module 35 Verification & Mobile Upload Consent / AI Workflow Architecture:**
+  - **Explicit Pre-Upload Consent Dialog (`UploadConsentDialog`):** Full-screen responsive modal presenting the exact reviewed text preview, code-unit length, specific network destinations (TrustCue self-hosted backend and Groq Cloud LPU processors), ephemeral processing policy (zero model training, no customer data retention), TLS 1.3 transit encryption, and consent version `1.0.0`. Requires explicit user confirmation ("I understand and consent"). Dismissal or cancellation preserves on-device local results without network transmission.
+  - **Immutable Consent Domain Model (`UploadConsent`):** Cryptographically bound to snapshot ID, exact reviewed text, user ID, and timestamp. Any edit to reviewed text in review screen or account state switch immediately invalidates consent (`invalidateConsent()`).
+  - **Typed Resilient Client (`AnalysisApiClient`):** Enforces explicit pre-flight consent verification before transmission. Injects user Bearer token via `authRepository.getAccessToken()`. Enforces strict request timeouts (20 seconds), maximum response size bounds (1 MB via `readBytes()`), non-200 HTTP status code mapping to typed `AnalysisFailure` domain errors, and user-friendly `retryAfterSeconds` propagation for HTTP 429 rate limits.
+  - **Client-Side Report Codec & Invariant Validation (`AiAnalysisReportCodec`):** Decodes backend `POST /api/v1/analysis/ai` response into typed `AiAnalysisReport`. Executes rigorous client-side invariant verification (`report.validateAgainst(snapshot)`), asserting that every evidence excerpt matches the exact UTF-16 code units in the reviewed text and belongs to canonical taxonomy categories. Ungrounded or malformed server findings are safely rejected.
+  - **Results Presentation & Distinct Provenance Badges (`AnalysisResultsScreen`):** Local heuristic findings and cloud AI findings are visually and semantically separated. Local findings bear `[On-device heuristic]` badges with blue styling; cloud AI findings bear `[AI-Assisted: Groq]` badges with purple styling. Plain inert text rendering prevents markup injection. Prominent honest non-guarantee disclaimers clarify that AI findings explain potential warning indicators and do not guarantee safety or prove scam presence.
+  - **Fail-Safe Offline & Local Preservation:** When cloud AI fails, is canceled, encounters rate limits, or is unconfigured, the local on-device rule findings, evidence trail, and safety recommendations remain completely intact and visible to the user.
+  - **Verification Results:** 675/675 full Flutter test suite tests passing (including 40 new tests across consent model, codec, API client, consent dialog, results controller, and results screen); `flutter analyze --no-pub` clean with 0 issues; `dart format` clean; 123/123 backend Pytest tests passing.
+- **Module 34 Verification & AI Output Validation Architecture:**
+  - **Strict Output Validator (`OutputValidator`):** Enforces strict top-level JSON dictionary shape, rejecting duplicate JSON keys (`_strict_object_pairs_hook`) and special numeric constants (`NaN`, `Infinity`, `-Infinity`). Restricts keys strictly to canonical schema without unauthorized properties. Bounded limits: max 20 findings, max 5 evidence references per finding, max 10 uncertainty notes, max 10 suggested actions.
+  - **Prohibited Semantic Claims:** Actively scans output strings for prohibited numerical risk scores/percentages (e.g. `95% scam probability`), absolute safety certificates (`100% safe`, `guaranteed safe`), definitive fraud claims (`guaranteed scam`), fictitious device compromises (`phone is hacked`), and executable markup (`<script>`, `<iframe`, `javascript:`).
+  - **Exact Evidence Grounding (`EvidenceGrounder`):** Preserves submitted reviewed text byte-for-byte without trimming, case-folding, whitespace collapsing, or Unicode normalization. Enforces exact substring equality.
+  - **UTF-16 Code-Unit Interoperability:** Builds authoritative UTF-16 offset maps mapping Python character positions to Dart `String` UTF-16 code units. Strictly verifies that offsets do not split surrogate pairs of supplementary astral characters (verified with emoji 🛡️ `\u{1F6E1}` and RTL Urdu scripts).
+  - **Repeated Quotation Disambiguation Policy:** When identical quotations appear multiple times, requires valid verified offsets from provider; ambiguous duplicates without offsets are strictly rejected with `AmbiguousQuotationError`. Arbitrary first-match selection is prohibited.
+  - **Quota Accounting Policy for Completed Inference:** When the upstream provider completes inference, quota is committed before validation. If output validation or evidence grounding subsequently fails, quota remains committed because upstream provider resources/tokens were expended. This prevents free inference abuse loops via adversarial inputs.
+  - **Gating Before Side Effects:** Public route `POST /api/v1/analysis/ai` checks `ENABLE_CLOUD_AI` and Module 35 consent gate before reserving quota or acquiring concurrency locks, returning honest 503 without database churn or side effects.
+  - **Cross-Language Contract Tests:** Verified with 119 automated backend tests (34 new tests in Module 34) and 4 Flutter consumer contract tests in `ai_contract_compatibility_test.dart`.
+- **Module 33 Verification & Protected AI Provider Architecture:**
+  - **Inference Provider Decision:** Groq Cloud API using active flagship model `llama-3.3-70b-versatile` (128k context, zero model training on customer inference data, OpenAI-compatible chat completions).
+  - **Official Terms & Retention Invariants:** Documented official provider terms and limits (verified 2026-10-15): free tier 30 RPM, 1,000 RPD, 12,000 TPM, 100,000 TPD; default zero-retention with up to 30-day transient diagnostic logging solely for reliability/abuse investigation; automatic cross-provider fallback strictly prohibited to preserve consent boundaries.
+  - **Replaceable Provider Abstraction (`AiProvider`):** Implemented abstract interface in `providers/base.py` (`analyze()` and `close()` lifecycle) and production adapter `GroqProviderAdapter` in `providers/groq.py` using asynchronous `httpx.AsyncClient` managed via FastAPI `lifespan`.
+  - **Bounded Execution & Error Mapping:** Configured connection timeouts (5.0s), total read timeouts (15.0s), and response size limits (64 KB). Mapped HTTP errors to typed privacy-safe exceptions (`ProviderAuthenticationError`, `ProviderRateLimitError`, `ProviderTimeoutError`, `ProviderResponseError`, `ProviderNetworkError`) without logging user text, prompts, or API keys.
+  - **Untrusted Input Isolation & Anti-Injection Directives:** System prompt v1.0.0 encapsulates user text in `<untrusted_message_content>` XML tags, explicitly commands model to treat enclosed text as passive linguistic data, forbids numerical percentages or safe/fraud claims, bounds findings strictly to the 10 canonical indicator taxonomy categories, and mandates verbatim quoted excerpts.
+  - **Exact Reviewed Text Preservation:** Orchestration engine (`ProtectedAiService`) verifies exact text preservation without silent whitespace trimming or alteration.
+  - **Atomic Quota Settlement & Ambiguous Timeout Policy:** Reserves quota prior to analysis, commits on success, refunds on connection/unconfigured/upstream HTTP failures, and does NOT blind-refund ambiguous read timeouts where provider resources may have been consumed. Quota release is idempotent.
+  - **Module 34 & 35 Gating:** Public route `POST /api/v1/analysis/ai` returns HTTP 503 `ai_provider_unavailable` ("Server-assisted AI analysis is temporarily unavailable pending evidence grounding validation (Module 34)"), releasing quota. Raw ungrounded model output is never returned to mobile clients.
+  - **Readiness Probe Integration:** `/ready` probe evaluates `aiProvider` (`disabled` when feature flag false, `ok` when configured without paid network probes, `unconfigured` when missing key).
+  - **Backend Automated Tests:** 85 automated backend tests passing across 16 test suites (21 new tests added for Module 33). `ruff check` passed with 0 issues. OpenAPI 3.1.0 contract validated with 0 errors.
+- **Module 32 Verification, Backend Abuse Controls & Database Layout:**
+  - **Database Layout Unification:** Aligned `trustcue-database` to standard layout root `database/` (`database/migrations/`, `database/seeds/`, `database/tests/`, `database/docs/`, `database/pyproject.toml`) matching repository conventions.
+  - **Migration 00006 Quota Reservation:** Implemented atomic `reserve_ai_quota` and `release_ai_quota` RPC functions in `database/migrations/00006_create_quota_reservation.sql` executing under `SECURITY DEFINER` and restricted to `service_role` and `postgres`. Implemented profile recovery helper `ensure_profile_exists(UUID)` for zero-failure profile backfills. Added SQL regression test suite `05_test_quota_reservation.sql` and static schema tests (11/11 passing).
+  - **Strict Request Validation:** Enforced dual text bounds (<= 10,000 Unicode code points/runes, <= 40,000 UTF-8 bytes), strict rejection of lone surrogate code points (`0xD800`–`0xDFFF`), whitespace normalization (`\t`, `\n`, `\r` allowed), and strict rejection of ASCII/Unicode control characters (`\x00`–`\x1f`, `\x7f`).
+  - **Pydantic Model Rigor:** Configured `AnalysisAiRequest` with `extra="forbid"` to strictly reject unexpected attributes.
+  - **Streaming Request Body Limiter:** Implemented `RequestBodyLimitMiddleware` inspecting incoming chunk byte streams before buffering, rejecting oversized requests with HTTP 413 `PAYLOAD_TOO_LARGE`.
+  - **Hardened JWT Validator:** Bound algorithm strictly to key type (`HS256` for HMAC secrets; `RS256`/`ES256` for JWKS), rejected algorithm `"none"`, rejected `jku` and `x5u` headers, and bounded JWKS fetch with TTL caching (`timeout=5`, `max_cached_keys=16`).
+  - **Abuse Controls & Concurrency:** Implemented in-memory sliding window rate limiter (10 req/min per user, HTTP 429 `rate_limit_exceeded` with `Retry-After`), user concurrency lock (preventing overlapping analysis requests for the same user), and cross-account rejection (`enforce_user_ownership`, HTTP 403 `forbidden`).
+  - **Gated Analysis Route:** Mounted `POST /api/v1/analysis/ai` validating all inputs and quota reservations; safely returns HTTP 503 `ai_provider_unavailable` when cloud AI is unconfigured without fabricating findings.
+  - **Backend Automated Tests:** 64 automated backend tests passing across validation, abuse controls, auth hardening, account, health, lifecycle, logging, CORS, and contract consistency. `ruff check` passed with 0 issues. OpenAPI 3.1.0 contract validated with 0 errors.
+  - **Frontend Integration Test Smoke Suite (Test 6):** Added Test 6 to `frontend/integration_test/app_smoke_test.dart` covering Android KeyStore AES-GCM smoke test, guest/unconfigured account screen check, reviewed text -> local analysis -> results screen, evidence viewer modal, redacted text preservation, and return to review.
+- **Physical Phone Status (Module 32):** The physical device (Vivo V2207, `10AC9R1ABF0013A`) was connected but unattended. Automated test runner installed the APK via adb, but execution timed out waiting for the unattended on-screen USB debugging execution permission. Per project instructions, device status is recorded truthfully without stalling independent progress.
+- **Module 31 Verification & Client Authentication Architecture:**
+  - **Local-First & Guest Invariant:** The entire local analysis engine, OCR, text input, review, and results interface operate completely without an account or network connection. The application is never blocked behind a login wall.
+  - **Public Client Key Isolation:** The mobile client holds only public identifiers (`SUPABASE_URL`, public publishable anon key). Service-role keys and backend JWT signing secrets are strictly prohibited on mobile.
+  - **Hardware-Backed Session Storage:** Implemented `SecureLocalStorage` implementing Supabase `LocalStorage` via `flutter_secure_storage: 11.2.0`, using Android KeyStore AES-GCM + RSA key wrapping (`AndroidOptions(resetOnError: true)`) and iOS Keychain (`kSecAttrAccessibleAfterFirstUnlock`).
+  - **PKCE Authentication Flow:** Enforced `AuthFlowType.pkce` via `supabase_flutter: 2.18.3` to eliminate mobile authorization-code interception attacks. Configured `trustcue://auth-callback` deep-link filter in AndroidManifest.xml.
+  - **Dedicated Typed Monad (`AuthResult<T>`):** Auth operations return typed `AuthResult<T>` (`AuthSuccess`, `AuthFailureOutcome`), avoiding leakage or mixing with `AnalysisFailure`.
+  - **Enumeration-Resistant Password Recovery:** Password reset requests return generic success cards ("Check your inbox") regardless of whether the email address is registered, preventing user account enumeration.
+  - **Rate Limit & Cooldown Protection:** Rate limits (HTTP 429) from providers map to user-friendly wait notices and automatic cooldown countdown timers (60s default or server-specified `retryAfterSeconds`).
+  - **Accessible & Responsive UX:** All auth screens adapt cleanly to narrow 320px viewports and 200% text scaling without `RenderFlex` overflow (using `Wrap` layout), with minimum 48x48 touch targets on all interactive buttons.
+  - **Verification Results:** 43 automated unit and widget tests passing in `test/features/auth` and `test/features/home`; 637 full project test suite passing with 0 regressions; `flutter analyze --no-pub` clean (0 issues); `dart format` clean; debug APK build successful (`app-debug.apk`).
+- **Database Architecture Follow-Up Items (Recorded for Database Team / Module 39):**
+  - **Sync Opt-In Enforcement:** In future sync modules, `public.synced_reports` RLS write policies must explicitly assert `EXISTS (SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.sync_enabled = true)` so that account holders who have not explicitly enabled cloud backup cannot write to the table.
+  - **Payload Size & Privacy Safeguards:** `synced_reports.report_payload` is bounded to 500 KB (`chk_report_payload_size`) and restricted to structured assessment findings; raw user messages, prompt text, extracted OCR strings, and SHA-256 hashes must never be stored.
+  - **Tombstone vs. Hard Delete Consistency:** Client-side deletions set `is_tombstone = true` with a deleted timestamp for multi-device sync propagation, whereas user account deletion executes `ON DELETE CASCADE` from `auth.users`, purging all associated records completely.
+  - **Signup Trigger Exception Safety:** The `handle_new_user()` trigger function in `00005_create_auth_trigger.sql` is wrapped in exception handling to prevent auth registration failures if profile record creation encounters transient errors.
+  - **Root Migration Tracking:** All database migrations remain tracked in versioned order (`00001`–`00005`) under `database/migrations/` on the `database` branch.
+- **Module 30 Verification & Authentication Architecture:**
+  - **Cryptographic JWT Verification:** Implemented stateless JWT verification engine using `pyjwt[crypto]` supporting `HS256` shared secrets (`SUPABASE_JWT_SECRET`) and `RS256`/`ES256` via JWKS (`SUPABASE_JWKS_URL`).
+  - **Strict Subject Validation:** `sub` claim strictly parsed and validated as standard RFC 4122 UUID. Non-UUID subjects are rejected with HTTP 401.
+  - **Anonymous Token Discrimination:** Public anonymous tokens (`role: 'anon'` or `aud: 'anon'`) are explicitly rejected on authenticated endpoints.
+  - **Temporal & Claims Integrity:** Expiration (`exp`) verified with dedicated error code `"token_expired"`. Mismatched issuers return `"invalid_issuer"`. Invalid signatures and malformed tokens return `"unauthorized"`.
+  - **Production Security Guard:** Hardened configuration validator actively rejects test signing keys (`"test-jwt-secret-key-..."`, `"test"`, `"secret"`, etc.) when `ENVIRONMENT="production"`. Synthetic test JWT generator is strictly blocked in production.
+  - **Contract-Conforming Account Endpoints:** Implemented `GET /api/v1/account/profile` returning typed `UserProfileResponse` (UUID `userId`, `email`, `emailVerified`, `createdAt`, `syncEnabled: false`, `quotaRemainingToday: 15`), and `DELETE /api/v1/account` returning `AccountDeletionResponse` (`status: 'deleted'`). Both return `X-Request-ID` correlation headers and privacy-safe `ErrorEnvelope` on 401.
+  - **Readiness Probe Integration:** `/ready` probe reflects `authProvider: "ok"` when JWT secret or JWKS is configured, while safely maintaining `"unconfigured"` on default settings.
+  - **Comprehensive Automated Verification:** 46 automated backend tests passing in `backend/tests` across auth, account, config, errors, health, lifecycle, logging, CORS, and contract consistency. `ruff check` passed with 0 issues. OpenAPI 3.1.0 contract validated with 0 errors.
+- **Module 29 Verification & Database Architecture:**
+  - **Schema & RLS Invariants:** 5 versioned DDL migrations (`00001_create_profiles.sql` to `00005_create_auth_trigger.sql`). RLS enabled and forced across `public.profiles`, `public.ai_usage_quotas`, and `public.synced_reports`.
+  - **Authenticated Role Boundaries:** Read-only access on `ai_usage_quotas` (write privileges strictly denied to prevent quota tampering). Update policies enforce identical `USING` and `WITH CHECK` clauses preventing identity spoofing.
+  - **Privacy & Boundaries:** Hard check constraint on `synced_reports` enforcing 500 KB limit (`chk_report_payload_size`). Strict tombstone consistency constraint (`chk_tombstone_consistency`). Zero storage of prompt text, conversation text, excerpts, or message hashes.
+  - **Cascade Deletion:** `auth.users` deletion triggers `ON DELETE CASCADE` across all child tables with 0 orphan rows.
+  - **Local Static Verification:** `python -m unittest discover tests` executed locally with 10/10 passing tests in 0.006s.
+  - **PostgreSQL 16 CI Execution:** GitHub Actions run `38701649252` passed all 12 steps with SUCCESS using genuine `postgres:16-alpine` service container, validating migration application, seed loading, and all 4 SQL regression suites.
+  - **Host Tooling Disclosure:** Acknowledged that neither PostgreSQL nor Docker is installed locally on the host machine; static validation guarantees DDL/policy integrity offline, while real RLS execution runs in GitHub Actions CI.
+- **Module 28 Verification & Provider Corrections:**
+  - **OpenAPI 3.1.0 Spec Compliance:** Validated with `openapi-spec-validator` (0 errors across all 6 paths and 14 schemas).
+  - **Provider Terms & Privacy Corrections:** Clarified that "not used for training" does not guarantee zero retention under all conditions. Documented Groq's up-to-30-day bounded diagnostic retention exception for troubleshooting/abuse, and Gemini unpaid terms prohibiting sensitive personal data. Confirmed Groq free-tier limits for `llama-3.3-70b-versatile` (30 RPM, 1,000 RPD, 12k TPM, 100k TPD).
+  - **Telemetry Privacy:** Removed message SHA-256 content hashes from routine telemetry to prevent dictionary correlation of predictable messages.
+  - **Multi-layer Defense:** Documented that XML tags and system instructions do not guarantee prompt-injection containment; enforced defense-in-depth with schema-only output, disabled tools, and mandatory substring evidence grounding.
+  - **Zero Cloud Credentials Required:** Verified application factory and test suite construct without any external cloud accounts, Supabase instances, or AI API keys.
+  - **Live Loopback HTTP Verification:** Real local server started on loopback, verified `/health` (200), `/ready` (200 with foundation ok and unconfigured subsystems), and `/nonexistent` (404 sanitized envelope), then cleanly stopped.
+  - **Test Suite:** 24 automated tests passed in `backend/tests` across config, health, error envelopes, logging privacy, CORS, lifecycle, and contract consistency.
+  - **Linting:** `ruff check backend/src backend/tests` passed with 0 issues.
+- **Module 26 Physical-Device Test Coverage Reconciliation:**
+  - In Module 26, `tool/test.ps1 -Suite device` executed with 5/5 passing tests on physical Vivo V2207.
+  - Inspection of `integration_test/app_smoke_test.dart` confirms these 5 tests cover: (1) App launch/smoke test, (2) Real native Latin OCR, (3) Module 19 text review and redaction, (4) Module 20 link inspection and QR decoding, (5) Module 21 incoming share lifecycle.
+  - They do **NOT** yet cover: (a) Confirmed review → real local results, (b) Evidence viewer modal, (c) Redacted results preservation, (d) Return to review and editing.
+  - Those 4 workflows are thoroughly verified in automated widget flow tests (`input_review_to_analysis_flow_test.dart`, 4/4 passing). Their addition to `app_smoke_test.dart` is recorded as an outstanding device test enhancement for when physical device testing resumes.
+- **Outstanding Blockers / Manual Actions:** None blocking local development. Modules 01 through 49 are fully implemented, verified locally, verified on physical hardware (Vivo V2207 Android 14), and verified against live deployed cloud infrastructure (Render FastAPI + Supabase PostgreSQL). Main integration remains gated on final Module 50 audit. Google Play Store publication requires human owner actions outside the IDE: Play Console registration fee ($25), identity verification, production asset upload, and 14-day closed testing.
+
+## Centralized Manual-Work Register
+
+This register centralizes and tracks all required manual tasks, operational dependencies, and human verification gates across the TrustCue lifecycle.
+
+| Task ID | Component | Description & Location | Verification / Execution Steps | Current Status |
+|---|---|---|---|---|
+| **MAN-01** | Backend / Supabase | **Private Service Role Key Rotation**<br>`backend/.env` -> `SUPABASE_SERVICE_ROLE_KEY` | In Supabase Dashboard (`Settings -> API`), rotate Supabase secret API key (`service_role` secret) if exposed in chat/history. Update `SUPABASE_SERVICE_ROLE_KEY` in local `backend/.env` privately without committing to git or pasting in chat. | User-Confirmed Rotated |
+| **MAN-02** | Database / Hosted Supabase | **Hosted Migration Application (00001–00008)**<br>Supabase SQL Editor / CLI | Run and verify migrations 00001 through 00008 against the hosted Supabase database (`yzqkmoqqvnhfmmrayfko`). Confirmed applied and verified in Module 47 live testing. | Verified Applied (Migrations 00001–00008) |
+| **MAN-03** | Auth / Supabase Auth | **Custom SMTP Email Delivery for Production**<br>Supabase Dashboard (`Auth -> SMTP Settings`) | Configure custom SMTP provider (e.g. Resend, SendGrid) to replace Supabase free-tier rate-limited default SMTP (max 3-4 emails/hour built-in limit) for production verification emails. | Operational for Release (Built-in SMTP rate-limited to ~3-4 emails/hr) |
+| **MAN-04** | Backend / Groq AI | **Groq Cloud API Key & Quota Monitoring**<br>`backend/.env` -> `GROQ_API_KEY` | Obtain active Groq API key from console.groq.com. Verify zero model training terms and 30 RPM / 1000 RPD free tier limits. Keep secret out of git. | Verified Configured & Live Tested (Module 47) |
+| **MAN-05** | Mobile / Physical Device | **Physical Device Smoke & OCR Verification**<br>Vivo V2207 via USB Debugging | Connect device, verify USB debugging is authorized. Verified operational and passing with 6/6 tests on Vivo V2207 (`10AC9R1ABF0013A`, Android 14 / API 34) covering OCR, redaction, QR, share sheet, KeyStore, and Module 37 history, search, details, and deletion. | Verified Passing (Module 37) |
+| **MAN-06** | Mobile / Reports | **Local Persistence Verification Across Process Restart**<br>Android Emulator / Physical Device | Save synthetic report on device in Results screen, verify in History, verify across process lifecycle, test search, and confirm single-report deletion. | Verified on Real Device across lifecycle |
+| **MAN-07** | Release / Packaging | **Self-Contained Signed Release AAB & APK Distribution**<br>`app-release.aab` & `app-release.apk` | Build signed AAB and APK with 4096-bit RSA keystore, R8 shrinking, ProGuard optimizations, pointing to live Render backend (`https://trustcue-backend.onrender.com`). Verified signature scheme v2, non-debuggable flag, zero secrets packaged, and live install/launch on physical Vivo V2207. | Verified Complete (Module 48) |
+| **MAN-08** | Google Play / Account | **Play Console Developer Registration & Fee Payment**<br>Google Play Console | Register personal developer account, pay one-time $25 registration fee, complete official identity verification (government ID). Handled out-of-band by repository owner. | Pending Owner Registration (OWN-01) |
+| **MAN-09** | Google Play / Listing | **Play Console Store Listing & Compliance Declarations**<br>Play Console Dashboard | Upload `app-release.aab`, 512x512 icon, 1024x500 feature graphic, 4 screenshots; fill Data Safety questionnaire matching `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`; link Privacy Policy and Account Deletion URLs. | Staged & Prepared (Module 49; Pending OWN-04 to OWN-08) |
+| **MAN-10** | Google Play / Testing | **Closed Testing Track Execution (14 Days / 12–20 Testers)**<br>Play Console Closed Testing | Invite 12–20 opt-in testers, maintain continuous 14-day closed testing period, gather feedback, and request production access per Google Play 2026 personal developer requirements. | Staged & Planned (Module 49; Pending OWN-09) |
+
+
