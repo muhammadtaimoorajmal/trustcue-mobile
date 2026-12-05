@@ -1,5 +1,13 @@
 # TrustCue Database Schema & Migration Repository
 
+[![Database CI](https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml/badge.svg?branch=database)](https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml)
+[![PostgreSQL 16/17 RLS](https://img.shields.io/badge/PostgreSQL%2016%2F17-RLS%20enforced-336791?logo=postgresql&logoColor=white)](database/docs/ARCHITECTURE.md)
+[![Migrations](https://img.shields.io/badge/Migrations-10-informational)](database/migrations)
+[![MariaDB Mirror](https://img.shields.io/badge/MariaDB-phpMyAdmin%20mirror-003545?logo=mariadb&logoColor=white)](database/mysql_phpmyadmin/trustcue_phpmyadmin.sql)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+> Part of **TrustCue** — see the [project overview on `main`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main#readme) for screenshots, architecture, and the full four-branch guide.
+
 This repository worktree contains the versioned PostgreSQL migrations, Row Level Security (RLS) policies, test fixtures, and regression test suites for the **TrustCue** platform.
 
 ---
