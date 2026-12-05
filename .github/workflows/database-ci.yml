@@ -1,0 +1,125 @@
+name: Database CI
+
+on:
+  push:
+    branches:
+      - database
+      - main
+    paths:
+      - 'database/**'
+      - '.github/workflows/database-ci.yml'
+  pull_request:
+    branches:
+      - database
+      - main
+    paths:
+      - 'database/**'
+      - '.github/workflows/database-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Static Schema & Policy Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Static Schema Test Suite
+        run: python -m unittest discover database/tests
+
+  postgres-rls-tests:
+    name: PostgreSQL 16 Migration & RLS Enforcement
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: static-checks
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: trustcue_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: trustcue_db
+      PGUSER: postgres
+      PGPASSWORD: postgres_ci_password
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Verify PostgreSQL connection
+        run: psql -c "SELECT version();"
+
+      - name: Apply Test Auth Compatibility Fixtures
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/fixtures/test_auth_compat.sql
+
+      - name: Apply Migrations Sequentially
+        run: |
+          for migration in database/migrations/*.sql; do
+            echo "Applying $migration..."
+            psql -v ON_ERROR_STOP=1 -f "$migration"
+          done
+
+      - name: Apply Synthetic Test Seeds
+        run: psql -v ON_ERROR_STOP=1 -f database/seeds/001_synthetic_test_seeds.sql
+
+      - name: Run SQL Regression Test 01 - Profiles RLS
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/01_test_profiles_rls.sql
+
+      - name: Run SQL Regression Test 02 - Quotas Isolation
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/02_test_quotas_isolation.sql
+
+      - name: Run SQL Regression Test 03 - Synced Reports RLS
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/03_test_reports_sync_rls.sql
+
+      - name: Run SQL Regression Test 04 - Cascade Deletion
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/04_test_cascade_deletion.sql
+
+      - name: Run SQL Regression Test 05 - Quota Reservation
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/05_test_quota_reservation.sql
+
+      - name: Run SQL Regression Test 06 - Sync Opt-In RLS
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/06_test_sync_opt_in_rls.sql
+
+      - name: Run SQL Regression Test 07 - Sync Purge and Allowlist
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/07_test_sync_purge_and_allowlist.sql
+
+      - name: Run SQL Regression Test 08 - Atomic Upload Purge Invariants
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/08_test_concurrent_upload_purge.sql
+
+      - name: Run SQL Regression Test 08 - Real Concurrent Upload Purge Race Test
+        run: bash database/tests/sql/08_test_concurrent_upload_purge.sh
+
+
+      - name: Run SQL Regression Test 09 - Avatar Storage RLS
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/09_test_avatar_storage_rls.sql
+
+      - name: Run SQL Regression Test 10 - Durable Quota Reservations
+        run: psql -v ON_ERROR_STOP=1 -f database/tests/sql/10_test_durable_quota_reservations.sql
