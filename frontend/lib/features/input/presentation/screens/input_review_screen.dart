@@ -12,6 +12,8 @@ import 'package:trustcue_mobile/core/widgets/app_text_field.dart';
 import 'package:trustcue_mobile/features/input/domain/models/sensitive_data_candidate.dart';
 import 'package:trustcue_mobile/features/input/domain/validation/message_text_validator.dart';
 import 'package:trustcue_mobile/features/input/presentation/controllers/input_review_controller.dart';
+import 'package:trustcue_mobile/features/localization/domain/models/app_language.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 
 /// Screen allowing users to inspect, correct, and optionally redact sensitive details
 /// from prepared message text or OCR extraction results.
@@ -34,10 +36,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Review text'),
+          title: Text(trOr('review_title', 'Review text')),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            tooltip: 'Back',
+            tooltip: trOr('back', 'Back'),
             onPressed: () async {
               final canPop = await controller.handleBackNavigation();
               if (canPop) {
@@ -123,7 +125,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Reviewing text does not analyze it or authorize uploading it.',
+                  trOr(
+                    'review_privacy_banner',
+                    'Reviewing text does not analyze it or authorize uploading it.',
+                  ),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: theme.colorScheme.onPrimaryContainer,
@@ -138,8 +143,14 @@ class InputReviewScreen extends GetView<InputReviewController> {
         // Subtitle instructions
         Text(
           controller.isScreenshotSource
-              ? 'Check the extracted text against your screenshot. Words or numbers may have been misread.'
-              : 'Check the message and remove details you do not want included.',
+              ? trOr(
+                  'review_instructions_ocr',
+                  'Check the extracted text against your screenshot. Words or numbers may have been misread.',
+                )
+              : trOr(
+                  'review_instructions_text',
+                  'Check the message and remove details you do not want included.',
+                ),
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.pagePaddingSmall),
@@ -154,8 +165,11 @@ class InputReviewScreen extends GetView<InputReviewController> {
         AppTextField(
           controller: controller.textEditingController,
           focusNode: controller.focusNode,
-          label: 'Message text',
-          hint: 'Review and correct message content here...',
+          label: trOr('review_field_label', 'Message text'),
+          hint: trOr(
+            'review_field_hint',
+            'Review and correct message content here...',
+          ),
           multiline: true,
           minLines: 5,
           maxLines: 12,
@@ -172,13 +186,19 @@ class InputReviewScreen extends GetView<InputReviewController> {
           runSpacing: 8,
           children: [
             AppButton.secondary(
-              label: 'Check for sensitive details',
+              label: trOr(
+                'review_check_sensitive_btn',
+                'Check for sensitive details',
+              ),
               onPressed: controller.checkSensitiveDetails,
             ),
             Tooltip(
-              message: 'Replace highlighted text in editor with [REDACTED]',
+              message: trOr(
+                'review_redact_tooltip',
+                'Replace highlighted text in editor with [REDACTED]',
+              ),
               child: AppButton.secondary(
-                label: 'Redact selection',
+                label: trOr('review_redact_selection_btn', 'Redact selection'),
                 icon: Icons.visibility_off_outlined,
                 onPressed: controller.hasTextSelection.value
                     ? controller.redactSelectedText
@@ -204,7 +224,7 @@ class InputReviewScreen extends GetView<InputReviewController> {
 
         // Confirm Button
         AppButton.primary(
-          label: 'Confirm reviewed text',
+          label: trOr('review_confirm_btn', 'Confirm reviewed text'),
           onPressed: controller.isConfirmed.value
               ? null
               : () => controller.confirmReviewedText(),
@@ -223,7 +243,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
                   child: Semantics(
                     liveRegion: true,
                     child: Text(
-                      'Reviewed text is ready on this device. It has not been analyzed or sent anywhere.',
+                      trOr(
+                        'review_confirmed_banner',
+                        'Reviewed text is ready on this device. It has not been analyzed or sent anywhere.',
+                      ),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                         color: successColor,
@@ -236,12 +259,15 @@ class InputReviewScreen extends GetView<InputReviewController> {
           ),
           const SizedBox(height: AppSpacing.pagePaddingSmall),
           AppButton.primary(
-            label: 'Analyze on this device',
+            label: trOr('review_analyze_btn', 'Analyze on this device'),
             onPressed: controller.analyzeOnThisDevice,
           ),
           const SizedBox(height: 4),
           Text(
-            'Checks the reviewed text using local rules. Nothing is uploaded.',
+            trOr(
+              'review_analyze_note',
+              'Checks the reviewed text using local rules. Nothing is uploaded.',
+            ),
             style: theme.textTheme.bodySmall,
             textAlign: TextAlign.center,
           ),
@@ -254,19 +280,22 @@ class InputReviewScreen extends GetView<InputReviewController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'How TrustCue handles your text',
+                trOr('review_handling_title', 'How TrustCue handles your text'),
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
-                'All corrections and redactions remain local to your device session.',
+                trOr(
+                  'review_handling_desc',
+                  'All corrections and redactions remain local to your device session.',
+                ),
                 style: theme.textTheme.bodySmall,
               ),
               const SizedBox(height: 8),
               AppButton.secondary(
-                label: 'Review safe-use guidance',
+                label: trOr('home_safe_use_btn', 'Review safe-use guidance'),
                 onPressed: controller.openSafeUseGuidance,
               ),
             ],
@@ -357,19 +386,25 @@ class InputReviewScreen extends GetView<InputReviewController> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Possible sensitive details',
+            trOr('review_sensitive_heading', 'Possible sensitive details'),
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            'These checks can miss information or flag ordinary text. Review the message yourself.',
+            trOr(
+              'review_sensitive_disclaimer',
+              'These checks can miss information or flag ordinary text. Review the message yourself.',
+            ),
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 4),
           Text(
-            'Redactions apply to this text, not to the original screenshot.',
+            trOr(
+              'review_sensitive_ocr_note',
+              'Redactions apply to this text, not to the original screenshot.',
+            ),
             style: theme.textTheme.bodySmall?.copyWith(
               fontStyle: FontStyle.italic,
             ),
@@ -382,7 +417,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'No suggestions found. This does not mean the text contains no sensitive information.',
+                    trOr(
+                      'review_no_sensitive_found',
+                      'No suggestions found. This does not mean the text contains no sensitive information.',
+                    ),
                     style: theme.textTheme.bodySmall,
                   ),
                 ),
@@ -396,11 +434,11 @@ class InputReviewScreen extends GetView<InputReviewController> {
               children: [
                 TextButton(
                   onPressed: controller.selectAllCandidates,
-                  child: const Text('Select all'),
+                  child: Text(trOr('review_select_all', 'Select all')),
                 ),
                 TextButton(
                   onPressed: controller.clearCandidateSelections,
-                  child: const Text('Clear all'),
+                  child: Text(trOr('review_clear_all', 'Clear all')),
                 ),
               ],
             ),
@@ -568,7 +606,7 @@ class InputReviewScreen extends GetView<InputReviewController> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Final text preview',
+                    trOr('review_preview_heading', 'Final text preview'),
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -603,8 +641,11 @@ class InputReviewScreen extends GetView<InputReviewController> {
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: theme.dividerColor),
             ),
-            child: SelectableText.rich(
-              _buildHighlightedPreviewSpan(currentPreview, theme),
+            child: Directionality(
+              textDirection: determineExcerptDirection(currentPreview),
+              child: SelectableText.rich(
+                _buildHighlightedPreviewSpan(currentPreview, theme),
+              ),
             ),
           ),
         ],

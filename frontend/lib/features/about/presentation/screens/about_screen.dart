@@ -6,6 +6,7 @@ import 'package:trustcue_mobile/core/widgets/app_card.dart';
 import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
 import 'package:trustcue_mobile/features/feedback/domain/models/app_feedback.dart';
 import 'package:trustcue_mobile/features/feedback/presentation/widgets/feedback_dialog.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:trustcue_mobile/features/localization/presentation/widgets/language_selector_dialog.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -16,7 +17,7 @@ class AboutScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('About TrustCue')),
+      appBar: AppBar(title: Text(trOr('about_title', 'About TrustCue'))),
       body: AppPageBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -32,12 +33,18 @@ class AboutScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Understand the signals. Verify before you act.',
+                    trOr(
+                      'onboarding_hero_title',
+                      'Understand the signals. Verify before you act.',
+                    ),
                     style: theme.textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'TrustCue is being built to help people understand potential scam indicators in suspicious digital communication.',
+                    trOr(
+                      'about_summary',
+                      'TrustCue is being built to help people understand potential scam indicators in suspicious digital communication.',
+                    ),
                     style: theme.textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 16),
@@ -59,7 +66,10 @@ class AboutScreen extends StatelessWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'Local checks are available. Results are indicators, not a verdict. Cloud analysis, history, and report storage are not available.',
+                            trOr(
+                              'about_local_only_notice',
+                              'Local checks are available. Results are indicators, not a verdict. Cloud analysis, history, and report storage are not available.',
+                            ),
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
@@ -73,7 +83,7 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             AppButton.secondary(
-              label: 'User Guide & Safe Practice',
+              label: trOr('about_user_guide_btn', 'User Guide & Safe Practice'),
               icon: Icons.help_outline_rounded,
               onPressed: () {
                 if (Get.currentRoute != AppRoutes.guide) {
@@ -83,7 +93,7 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             AppButton.secondary(
-              label: 'Review safe-use guidance',
+              label: trOr('home_safe_use_btn', 'Review safe-use guidance'),
               onPressed: () {
                 if (Get.currentRoute != AppRoutes.guidance) {
                   Get.toNamed(AppRoutes.guidance);
@@ -92,7 +102,7 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             AppButton.secondary(
-              label: 'Scam Education Center',
+              label: trOr('home_education_title', 'Scam Education Center'),
               icon: Icons.school_outlined,
               onPressed: () {
                 if (Get.currentRoute != AppRoutes.education) {
@@ -102,7 +112,7 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             AppButton.secondary(
-              label: 'Privacy & Data Controls',
+              label: trOr('privacy_title', 'Privacy & Data Controls'),
               icon: Icons.shield_outlined,
               onPressed: () {
                 if (Get.currentRoute != AppRoutes.privacy) {
@@ -112,13 +122,13 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             AppButton.secondary(
-              label: 'Language / زبان',
+              label: trOr('about_language_btn', 'Language / زبان'),
               icon: Icons.language,
               onPressed: () => LanguageSelectorDialog.show(context),
             ),
             const SizedBox(height: 12),
             AppButton.secondary(
-              label: 'Share anonymous feedback',
+              label: trOr('about_feedback_btn', 'Share anonymous feedback'),
               icon: Icons.rate_review_outlined,
               onPressed: () {
                 FeedbackDialog.show(

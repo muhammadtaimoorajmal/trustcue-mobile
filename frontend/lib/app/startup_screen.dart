@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
+import 'package:trustcue_mobile/core/network/backend_wake_up.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
 import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
 import 'package:trustcue_mobile/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:trustcue_mobile/features/export/data/services/export_storage_service.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:trustcue_mobile/features/onboarding/data/onboarding_preferences.dart';
 import 'package:trustcue_mobile/features/reports/data/database/app_database.dart';
 import 'package:trustcue_mobile/features/reports/data/services/retention_preferences.dart';
@@ -18,9 +20,15 @@ class StartupScreen extends StatefulWidget {
     super.key,
     required this.preferences,
     this.requestedRoute,
+    this.warmUpBackend,
   });
   final OnboardingPreferences preferences;
   final String? requestedRoute;
+
+  /// Fire-and-forget backend warm-up hook; defaults to
+  /// [BackendWakeUp.warmUpIfConfigured], which is a no-op unless a cloud
+  /// backend URL is configured. Tests inject a fake to stay offline.
+  final BackendWarmUp? warmUpBackend;
 
   @override
   State<StartupScreen> createState() => _StartupScreenState();
@@ -31,23 +39,35 @@ class _StartupScreenState extends State<StartupScreen>
   bool _loading = true;
   bool _reading = false;
   late final AnimationController _splashController;
-  late final Animation<double> _fadeAnimation;
-  late final Animation<double> _scaleAnimation;
+  late final Animation<double> _logoFade;
+  late final Animation<double> _logoScale;
+  late final Animation<double> _titleFade;
+  late final Animation<Offset> _titleSlide;
+  late final Animation<double> _taglineFade;
 
   @override
   void initState() {
     super.initState();
     _splashController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 520),
+      duration: const Duration(milliseconds: 640),
     );
-    _fadeAnimation = CurvedAnimation(
-      parent: _splashController,
-      curve: Curves.easeOut,
-    );
-    _scaleAnimation = Tween<double>(begin: 0.88, end: 1.0).animate(
-      CurvedAnimation(parent: _splashController, curve: Curves.easeOutBack),
-    );
+    Animation<double> interval(double begin, double end, Curve curve) =>
+        CurvedAnimation(
+          parent: _splashController,
+          curve: Interval(begin, end, curve: curve),
+        );
+    _logoFade = interval(0.0, 0.55, Curves.easeOut);
+    _logoScale = Tween<double>(
+      begin: 0.86,
+      end: 1.0,
+    ).animate(interval(0.0, 0.7, Curves.easeOutBack));
+    _titleFade = interval(0.25, 0.8, Curves.easeOut);
+    _titleSlide = Tween<Offset>(
+      begin: const Offset(0, 0.25),
+      end: Offset.zero,
+    ).animate(interval(0.25, 0.8, Curves.easeOutCubic));
+    _taglineFade = interval(0.45, 1.0, Curves.easeOut);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final reduceMotion =
@@ -57,8 +77,17 @@ class _StartupScreenState extends State<StartupScreen>
       } else {
         _splashController.forward();
       }
+      _wakeBackendSilently();
       _load();
     });
+  }
+
+  /// Starts the optional cloud warm-up without awaiting it; never throws.
+  void _wakeBackendSilently() {
+    final warmUp = widget.warmUpBackend ?? BackendWakeUp.warmUpIfConfigured;
+    try {
+      unawaited(warmUp().catchError((Object _) {}));
+    } catch (_) {}
   }
 
   @override
@@ -121,100 +150,144 @@ class _StartupScreenState extends State<StartupScreen>
     }
   }
 
+  Widget _buildLogo(ThemeData theme) {
+    final scheme = theme.colorScheme;
+    return Container(
+      width: 128,
+      height: 128,
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: SweepGradient(
+          colors: [
+            scheme.primary,
+            scheme.tertiary,
+            scheme.primary.withValues(alpha: 0.35),
+            scheme.primary,
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: scheme.primary.withValues(alpha: 0.18),
+            blurRadius: 24,
+            spreadRadius: 2,
+          ),
+        ],
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              scheme.primaryContainer.withValues(alpha: 0.55),
+              scheme.surface,
+            ],
+          ),
+        ),
+        alignment: Alignment.center,
+        child: Semantics(
+          label: trOr('startup_logo_label', 'TrustCue shield logo'),
+          image: true,
+          child: Image.asset('assets/branding/logo.png', width: 72, height: 72),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _buildSplash(ThemeData theme) {
+    return [
+      FadeTransition(
+        opacity: _logoFade,
+        child: ScaleTransition(scale: _logoScale, child: _buildLogo(theme)),
+      ),
+      const SizedBox(height: 28),
+      FadeTransition(
+        opacity: _titleFade,
+        child: SlideTransition(
+          position: _titleSlide,
+          child: Column(
+            children: [
+              Text(
+                'TrustCue',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.4,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                trOr('home_headline', 'Understand the signals.'),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      const SizedBox(height: 6),
+      FadeTransition(
+        opacity: _taglineFade,
+        child: Text(
+          trOr('startup_tagline', 'Privacy-first on-device scam inspection'),
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+      const SizedBox(height: 32),
+      FadeTransition(
+        opacity: _taglineFade,
+        child: SizedBox(
+          width: 22,
+          height: 22,
+          child: CircularProgressIndicator(
+            strokeWidth: 2.4,
+            semanticsLabel: trOr('startup_loading', 'Getting TrustCue ready…'),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _buildError(ThemeData theme) {
+    return [
+      Icon(Icons.cloud_off_outlined, size: 48, color: theme.colorScheme.error),
+      const SizedBox(height: 16),
+      Semantics(
+        liveRegion: true,
+        child: Text(
+          trOr(
+            'startup_error',
+            'We couldn’t read your introduction preference. Please try again.',
+          ),
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge,
+        ),
+      ),
+      const SizedBox(height: 24),
+      AppButton.primary(label: trOr('retry', 'Retry'), onPressed: _load),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('TrustCue')),
-      body: AppPageBody(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: _loading
-                  ? [
-                      FadeTransition(
-                        opacity: _fadeAnimation,
-                        child: ScaleTransition(
-                          scale: _scaleAnimation,
-                          child: Container(
-                            padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: theme.colorScheme.primaryContainer
-                                  .withValues(alpha: 0.25),
-                              border: Border.all(
-                                color: theme.colorScheme.primary.withValues(
-                                  alpha: 0.35,
-                                ),
-                                width: 1.5,
-                              ),
-                            ),
-                            child: Semantics(
-                              label: 'TrustCue logo',
-                              child: Image.asset(
-                                'assets/branding/logo.png',
-                                width: 72,
-                                height: 72,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      FadeTransition(
-                        opacity: _fadeAnimation,
-                        child: Column(
-                          children: [
-                            Text(
-                              'Understand the signals.',
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              'Privacy-first on-device scam inspection',
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      const CircularProgressIndicator(
-                        semanticsLabel: 'Loading introduction preference',
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'Getting TrustCue ready…',
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                    ]
-                  : [
-                      Icon(
-                        Icons.cloud_off_outlined,
-                        size: 48,
-                        color: theme.colorScheme.error,
-                      ),
-                      const SizedBox(height: 16),
-                      Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          'We couldn’t read your introduction preference. Please try again.',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyLarge,
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      AppButton.primary(label: 'Retry', onPressed: _load),
-                    ],
+      body: SafeArea(
+        child: AppPageBody(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 400),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: _loading ? _buildSplash(theme) : _buildError(theme),
+              ),
             ),
           ),
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:trustcue_mobile/features/input/domain/models/input_source.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 
 /// Horizontal filtering and search control bar for saved report history.
 ///
@@ -45,7 +46,10 @@ class HistoryFilterBar extends StatelessWidget {
           onChanged: onSearchChanged,
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
-            hintText: 'Search reviewed text or findings...',
+            hintText: trOr(
+              'history_search_hint',
+              'Search reviewed text or findings...',
+            ),
             prefixIcon: const Icon(Icons.search, size: 22),
             suffixIcon: searchController.text.isNotEmpty
                 ? IconButton(

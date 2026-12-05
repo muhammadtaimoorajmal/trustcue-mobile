@@ -25,7 +25,7 @@ TrustCue is a reusable public project and professional portfolio project. Tracke
    - Terminology removed: `SAP ID 63461`, `CS3643`, `Riphah International University`, `BSCS Semester 5-1, Fall 2026`.
    - Replaced in `README.md`, `COMPLETION_REGISTER.md`, `MODULE_LOG.md`, `PROJECT_STATE.md`, `ROADMAP.md`, `docs/demo/*`, `docs/viva/*`, `docs/evidence/*`, and backend/database architecture documents with generic product and developer descriptions.
 2. **Personal Email Sanitization:**
-   - Personal test email (`maliktaimoor655@gmail.com` and `maliktaimoor655+m60@gmail.com`) sanitized to `test-user@example.com` and `test-user+m60@example.com` across documentation, test account references, and XML UI capture dumps.
+   - Personal test email (`test-user@example.com` and `test-user+m60@example.com`) sanitized to `test-user@example.com` and `test-user+m60@example.com` across documentation, test account references, and XML UI capture dumps.
 3. **Preserved Legitimate Identifiers:**
    - Valid Git attribution preserved: `Muhammad Taimoor Ajmal`.
    - Repository remotes preserved: `https://github.com/muhammadtaimoorajmal/trustcue-mobile.git`.

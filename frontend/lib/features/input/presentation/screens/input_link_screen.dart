@@ -10,6 +10,8 @@ import 'package:trustcue_mobile/core/widgets/app_card.dart';
 import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
 import 'package:trustcue_mobile/core/widgets/app_text_field.dart';
 
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import '../controllers/input_link_controller.dart';
 import '../../domain/models/link_inspection_result.dart';
 import '../../domain/models/qr_payload.dart';
@@ -28,7 +30,7 @@ class InputLinkScreen extends GetView<InputLinkController> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Link or QR code')),
+      appBar: AppBar(title: Text(trOr('link_title', 'Link or QR code'))),
       body: AppPageBody(
         child: SingleChildScrollView(
           child: Column(
@@ -86,7 +88,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Safety reminder', style: theme.textTheme.titleMedium),
+              Text(
+                trOr('input_safety_title', 'Safety reminder'),
+                style: theme.textTheme.titleMedium,
+              ),
               const SizedBox(height: 8),
               Text(
                 'Avoid opening an unfamiliar destination just to check it. Scam messages frequently conceal destination addresses using URL shorteners, typosquatting, or QR codes.',

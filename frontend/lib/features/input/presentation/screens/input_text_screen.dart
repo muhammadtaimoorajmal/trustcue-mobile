@@ -7,6 +7,7 @@ import 'package:trustcue_mobile/core/widgets/app_card.dart';
 import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
 import 'package:trustcue_mobile/core/widgets/app_text_field.dart';
 import 'package:trustcue_mobile/features/input/presentation/controllers/input_text_controller.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 
 /// Screen allowing users to enter, validate, normalize, and prepare suspicious
 /// message text locally without performing network requests or analysis.
@@ -47,7 +48,7 @@ class InputTextScreen extends GetView<InputTextController> {
         },
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Message text'),
+            title: Text(trOr('home_message_text_title', 'Message text')),
             leading: BackButton(onPressed: () => _handleBack(context)),
           ),
           body: AppPageBody(
@@ -61,12 +62,18 @@ class InputTextScreen extends GetView<InputTextController> {
                 ),
                 const SizedBox(height: AppSpacing.pagePaddingSmall),
                 Text(
-                  'Type or paste the message you want to review.',
+                  trOr(
+                    'input_text_heading',
+                    'Type or paste the message you want to review.',
+                  ),
                   style: theme.textTheme.headlineSmall,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'For messages copied from SMS, email, or chat.',
+                  trOr(
+                    'input_text_sub',
+                    'For messages copied from SMS, email, or chat.',
+                  ),
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: AppSpacing.pagePaddingLarge),
@@ -82,7 +89,10 @@ class InputTextScreen extends GetView<InputTextController> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Text preparation and local checks are available. Results are indicators, not a verdict.',
+                          trOr(
+                            'input_text_banner',
+                            'Text preparation and local checks are available. Results are indicators, not a verdict.',
+                          ),
                           style: theme.textTheme.bodyMedium,
                         ),
                       ),
@@ -91,9 +101,15 @@ class InputTextScreen extends GetView<InputTextController> {
                 ),
                 const SizedBox(height: AppSpacing.pagePaddingLarge),
                 AppTextField(
-                  label: 'Message',
-                  hint: 'Paste or type suspicious message text here',
-                  helperText: 'Never include passwords, PINs, or one-time verification codes.',
+                  label: trOr('input_text_label', 'Message'),
+                  hint: trOr(
+                    'input_text_hint',
+                    'Paste or type suspicious message text here',
+                  ),
+                  helperText: trOr(
+                    'input_text_helper',
+                    'Never include passwords, PINs, or one-time verification codes.',
+                  ),
                   errorText: controller.validationError.value?.message,
                   counterText: controller.characterCountText,
                   controller: controller.textEditingController,
@@ -118,7 +134,10 @@ class InputTextScreen extends GetView<InputTextController> {
                           child: Semantics(
                             liveRegion: true,
                             child: Text(
-                              'Text prepared on this device. It has not been analyzed or sent anywhere.',
+                              trOr(
+                                'input_text_prepared',
+                                'Text prepared on this device. It has not been analyzed or sent anywhere.',
+                              ),
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: theme.colorScheme.primary,
                                 fontWeight: FontWeight.w600,
@@ -131,7 +150,7 @@ class InputTextScreen extends GetView<InputTextController> {
                   ),
                   const SizedBox(height: AppSpacing.pagePaddingSmall),
                   AppButton.primary(
-                    label: 'Review text',
+                    label: trOr('input_text_review_btn', 'Review text'),
                     onPressed: () => controller.navigateToReview(),
                   ),
                 ],
@@ -150,7 +169,10 @@ class InputTextScreen extends GetView<InputTextController> {
                           child: Semantics(
                             liveRegion: true,
                             child: Text(
-                              'Reviewed text confirmed on device.',
+                              trOr(
+                                'input_text_confirmed',
+                                'Reviewed text confirmed on device.',
+                              ),
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
                               ),
@@ -163,14 +185,14 @@ class InputTextScreen extends GetView<InputTextController> {
                 ],
                 const SizedBox(height: AppSpacing.pagePaddingLarge),
                 AppButton.primary(
-                  label: 'Prepare text',
+                  label: trOr('input_text_prepare_btn', 'Prepare text'),
                   onPressed: controller.isPreparationDisabled
                       ? null
                       : () => controller.prepareText(),
                 ),
                 const SizedBox(height: AppSpacing.pagePaddingSmall),
                 AppButton.secondary(
-                  label: 'Clear text',
+                  label: trOr('input_text_clear_btn', 'Clear text'),
                   onPressed: controller.isClearDisabled
                       ? null
                       : () => controller.requestClearText(context),
@@ -181,12 +203,15 @@ class InputTextScreen extends GetView<InputTextController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Safety reminder',
+                        trOr('input_safety_title', 'Safety reminder'),
                         style: theme.textTheme.titleMedium,
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Review suspicious messages without clicking links or sharing verification codes.',
+                        trOr(
+                          'input_safety_desc',
+                          'Review suspicious messages without clicking links or sharing verification codes.',
+                        ),
                         style: theme.textTheme.bodyMedium,
                       ),
                     ],
@@ -194,7 +219,7 @@ class InputTextScreen extends GetView<InputTextController> {
                 ),
                 const SizedBox(height: AppSpacing.pagePaddingSmall),
                 AppButton.secondary(
-                  label: 'Review safe-use guidance',
+                  label: trOr('home_safe_use_btn', 'Review safe-use guidance'),
                   onPressed: () {
                     if (Get.currentRoute != AppRoutes.guidance) {
                       Get.toNamed(AppRoutes.guidance);

@@ -1,5 +1,12 @@
 import 'package:get/get.dart';
 
+/// Translates [key] in the active GetX locale, falling back to [fallback]
+/// when translations have not been registered (e.g. isolated widget tests).
+String trOr(String key, String fallback, [Map<String, String>? params]) {
+  final translated = params == null ? key.tr : key.trParams(params);
+  return translated == key ? fallback : translated;
+}
+
 /// Centralized localization dictionary for TrustCue.
 ///
 /// Invariants:
@@ -18,6 +25,17 @@ class AppTranslations extends Translations {
     'app_name': 'TrustCue',
     'cancel': 'Cancel',
     'save': 'Save',
+    'avatar_choose_photo': 'Choose Photo',
+    'avatar_remove': 'Remove',
+    'avatar_pick_failed':
+        'Could not open the selected image. Please try another photo.',
+    'avatar_privacy_note': 'Privacy Note: Your avatar is stored in a private, encrypted storage bucket and is only accessible to your authenticated account.',
+    'profile_avatar_preview': 'Profile photo preview',
+    'profile_updated_title': 'Profile Updated',
+    'profile_updated_desc': 'Your profile details have been saved.',
+    'profile_save_failed': 'Failed to save profile. Please retry.',
+    'display_name_hint': 'Enter your preferred name',
+    'display_name_too_long': 'Cannot exceed 64 characters',
     'close': 'Close',
     'confirm': 'Confirm',
     'delete': 'Delete',
@@ -286,6 +304,154 @@ class AppTranslations extends Translations {
     'guide_topic6_sec4_body': 'If picking an image fails, check that photo permissions are enabled for TrustCue in your device app settings.',
     'guide_topic6_sec5_title': 'Offline Operation',
     'guide_topic6_sec5_body': 'TrustCue core features work completely without mobile data or Wi-Fi. Only optional cloud AI and backup require connectivity.',
+    // Home & Common Extensions (Module 79)
+    'more_options': 'More options',
+    'saved_reports': 'Saved Reports',
+    'account': 'Account',
+    'scam_education': 'Scam Education',
+    'privacy_and_data': 'Privacy & Data',
+    'retry': 'Retry',
+    'startup_tagline': 'Privacy-first on-device scam inspection',
+    'startup_logo_label': 'TrustCue shield logo',
+    'startup_loading': 'Getting TrustCue ready…',
+    'startup_error':
+        'We couldn’t read your introduction preference. Please try again.',
+    'home_local_badge': '100% On-Device Local Checks • No Account Required',
+    'home_message_text_status': 'Local checks available',
+    'home_message_text_action': 'Enter message',
+    'home_screenshot_status': 'OCR & local checks available',
+    'home_screenshot_action': 'Choose screenshot',
+    'home_link_status': 'Inspection & local checks available',
+    'home_link_action': 'Inspect link or QR',
+    'home_education_subtag': 'Practice examples & verification',
+
+    // Onboarding
+    'onboarding_welcome_title': 'Welcome to TrustCue',
+    'onboarding_review_title': 'Safe-use guidance',
+    'onboarding_hero_title': 'Understand the signals. Verify before you act.',
+    'onboarding_hero_desc': 'TrustCue helps you examine suspicious digital communication, understand potential warning signs, and choose safer verification steps.',
+    'onboarding_step1_title': '1. Evidence-grounded analysis',
+    'onboarding_step1_desc': 'Pinpoints specific patterns—like urgent threats or pressure to pay—and highlights exact words so you understand why a message is flagged.',
+    'onboarding_step2_title': '2. On-device extraction',
+    'onboarding_step2_desc': 'Analyzes message text, screenshots, and links locally on your phone without sending your messages anywhere.',
+    'onboarding_step3_title': '3. Private by default',
+    'onboarding_step3_desc': 'Core checks require no account. Optional Cloud AI requires an account and your explicit consent for every request.',
+    'onboarding_care_title': 'Use guidance with care',
+    'onboarding_care_p1': 'Warning signs are not proof of fraud. Few warning signs do not guarantee that a message is safe.',
+    'onboarding_care_p2': 'Verify requests through contact details you independently know are official.',
+    'onboarding_care_p3': 'Do not share passwords, verification codes, or payment details in response to an unverified request.',
+    'onboarding_no_upload_note': 'Completing this introduction does not authorize uploading your messages or screenshots. Nothing is uploaded by this local workflow.',
+    'onboarding_ack_label': 'I understand that TrustCue provides guidance, not a guarantee of safety or fraud.',
+    'onboarding_continue_btn': 'Continue to TrustCue',
+
+    // About
+    'about_summary': 'TrustCue is being built to help people understand potential scam indicators in suspicious digital communication.',
+    'about_local_only_notice': 'Local checks are available. Results are indicators, not a verdict. Cloud analysis, history, and report storage are not available.',
+    'about_user_guide_btn': 'User Guide & Safe Practice',
+    'about_language_btn': 'Language / زبان',
+    'about_feedback_btn': 'Share anonymous feedback',
+
+    // Input & Review
+    'input_text_heading': 'Type or paste the message you want to review.',
+    'input_text_sub': 'For messages copied from SMS, email, or chat.',
+    'input_text_banner': 'Text preparation and local checks are available. Results are indicators, not a verdict.',
+    'input_text_label': 'Message',
+    'input_text_hint': 'Paste or type suspicious message text here',
+    'input_text_helper':
+        'Never include passwords, PINs, or one-time verification codes.',
+    'input_text_prepared': 'Text prepared on this device. It has not been analyzed or sent anywhere.',
+    'input_text_review_btn': 'Review text',
+    'input_text_confirmed': 'Reviewed text confirmed on device.',
+    'input_text_prepare_btn': 'Prepare text',
+    'input_text_clear_btn': 'Clear text',
+    'input_safety_title': 'Safety reminder',
+    'input_safety_desc': 'Review suspicious messages without clicking links or sharing verification codes.',
+    'review_title': 'Review text',
+    'review_privacy_banner':
+        'Reviewing text does not analyze it or authorize uploading it.',
+    'review_instructions_text':
+        'Check the message and remove details you do not want included.',
+    'review_instructions_ocr': 'Check the extracted text against your screenshot. Words or numbers may have been misread.',
+    'review_field_label': 'Message text',
+    'review_field_hint': 'Review and correct message content here...',
+    'review_check_sensitive_btn': 'Check for sensitive details',
+    'review_redact_selection_btn': 'Redact selection',
+    'review_redact_tooltip':
+        'Replace highlighted text in editor with [REDACTED]',
+    'review_sensitive_heading': 'Possible sensitive details',
+    'review_sensitive_disclaimer': 'These checks can miss information or flag ordinary text. Review the message yourself.',
+    'review_sensitive_ocr_note':
+        'Redactions apply to this text, not to the original screenshot.',
+    'review_no_sensitive_found': 'No suggestions found. This does not mean the text contains no sensitive information.',
+    'review_select_all': 'Select all',
+    'review_clear_all': 'Clear all',
+    'review_preview_heading': 'Final text preview',
+    'review_confirm_btn': 'Confirm reviewed text',
+    'review_confirmed_banner': 'Reviewed text is ready on this device. It has not been analyzed or sent anywhere.',
+    'review_analyze_btn': 'Analyze on this device',
+    'review_analyze_note':
+        'Checks the reviewed text using local rules. Nothing is uploaded.',
+    'review_handling_title': 'How TrustCue handles your text',
+    'review_handling_desc':
+        'All corrections and redactions remain local to your device session.',
+
+    // Screenshot & Link Inputs
+    'screenshot_title': 'Screenshot',
+    'screenshot_heading': 'Select a screenshot to inspect locally.',
+    'screenshot_pick_btn': 'Choose screenshot',
+    'screenshot_extract_btn': 'Extract text on device',
+    'link_title': 'Link or QR code',
+    'link_heading': 'Paste a suspicious link or scan a QR image.',
+    'link_inspect_btn': 'Inspect offline',
+
+    // History
+    'history_count': '@count saved report(s)',
+    'history_clear_filters': 'Clear filters',
+    'history_storage_title': 'On-device storage',
+    'history_storage_desc': 'Saved reports stay on this device. Searching and browsing evaluate locally without network calls.',
+    'history_error_title': 'Could not load saved reports',
+    'history_empty_title': 'No saved reports yet',
+    'history_empty_filter_title': 'No matching reports found',
+    'history_empty_desc':
+        'Reports saved after running an analysis check will appear here.',
+    'history_empty_filter_desc':
+        'Try adjusting your search keywords or clear your active filters.',
+    'history_clear_search_filters': 'Clear search filters',
+    'history_start_new_check': 'Start new check',
+    'history_load_more': 'Load more reports',
+
+    // Account & Auth
+    'account_guest_mode': 'Guest Mode',
+    'account_guest_desc': 'You are using TrustCue offline without an account. All local scam checks, screenshot OCR, link inspection, and local report history work without signing in.',
+    'account_optional_title': 'Optional Account Access',
+    'account_optional_desc': 'Sign in or create an account to access protected Cloud AI analysis (15 daily checks) and optional metadata-only cloud backup.',
+    'account_sign_in': 'Sign in',
+    'account_create_account': 'Create an account',
+    'account_privacy_retention': 'Privacy & Retention',
+    'account_privacy_retention_desc': 'Manage local data retention policies, clear cached images, and delete guest reports stored on this device.',
+    'account_open_privacy': 'Open Privacy Center',
+    'account_your_account': 'Your Account',
+    'account_edit_profile': 'Edit Profile',
+    'account_display_name': 'Display Name',
+    'account_edit': 'Edit',
+    'account_user_id': 'User ID',
+    'account_member_since': 'Member since',
+    'account_quota_title': 'Protected Cloud AI Quota',
+    'account_quota_reset': 'Quotas reset daily at midnight UTC.',
+    'account_backup_title': 'Cloud Report Backup',
+    'account_backup_enabled': 'Enabled (Summary backup)',
+    'account_backup_disabled': 'Disabled (Local only)',
+    'account_sign_out': 'Sign out',
+    'account_delete_account': 'Delete Account',
+
+    // Privacy Center
+    'privacy_header_title': 'Privacy & Data Transparency',
+    'privacy_header_desc': 'TrustCue operates with strict privacy boundaries. Understand where your data resides, what is shared, and how to permanently delete it.',
+    'privacy_boundaries_title': 'Data Storage & Processing Boundaries',
+    'privacy_retention_title': 'Local Report Retention',
+    'privacy_retention_desc': 'Configure automatic local storage cleanup. Reports older than the selected retention period will be pruned from this device on app startup.',
+    'analysis_results_title': 'Analysis results',
+    'history_search_hint': 'Search reviewed text or findings...',
     'guide_topic6_sec6_title': 'Resetting Data',
     'guide_topic6_sec6_body': 'You can clear saved reports, reset onboarding guidance, or change languages at any time from Privacy & Data controls.',
   };
@@ -295,6 +461,17 @@ class AppTranslations extends Translations {
     'app_name': 'ٹرسٹ کیو',
     'cancel': 'منسوخ کریں',
     'save': 'محفوظ کریں',
+    'avatar_choose_photo': 'تصویر منتخب کریں',
+    'avatar_remove': 'ہٹائیں',
+    'avatar_pick_failed':
+        'منتخب تصویر نہیں کھل سکی۔ براہ کرم کوئی اور تصویر آزمائیں۔',
+    'avatar_privacy_note': 'رازداری نوٹ: آپ کی پروفائل تصویر ایک نجی، خفیہ کردہ اسٹوریج میں محفوظ ہے اور صرف آپ کے تصدیق شدہ اکاؤنٹ کو دستیاب ہے۔',
+    'profile_avatar_preview': 'پروفائل تصویر کا پیش منظر',
+    'profile_updated_title': 'پروفائل اپ ڈیٹ ہو گئی',
+    'profile_updated_desc': 'آپ کی پروفائل کی تفصیلات محفوظ ہو گئی ہیں۔',
+    'profile_save_failed': 'پروفائل محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+    'display_name_hint': 'اپنا پسندیدہ نام درج کریں',
+    'display_name_too_long': '64 حروف سے زیادہ نہیں ہو سکتا',
     'close': 'بند کریں',
     'confirm': 'تصدیق کریں',
     'delete': 'حذف کریں',
@@ -566,6 +743,154 @@ class AppTranslations extends Translations {
     'guide_topic6_sec4_body': 'اگر تصویر منتخب نہ ہو رہی ہو تو فون کی سیٹنگز میں جا کر ٹرسٹ کیو کو تصاویر تک رسائی کی اجازت دیں۔',
     'guide_topic6_sec5_title': 'آف لائن استعمال',
     'guide_topic6_sec5_body': 'ٹرسٹ کیو کے بنیادی فیچرز بغیر انٹرنیٹ کے کام کرتے ہیں۔ صرف اختیاری کلاؤڈ AI اور بیک اپ کو نیٹ ورک چاہیے۔',
+    // Home & Common Extensions (Module 79)
+    'more_options': 'مزید اختیارات',
+    'saved_reports': 'محفوظ شدہ رپورٹس',
+    'account': 'اکاؤنٹ',
+    'scam_education': 'اسکیم سے آگاہی',
+    'privacy_and_data': 'رازداری اور ڈیٹا',
+    'retry': 'دوبارہ کوشش کریں',
+    'startup_tagline': 'رازداری پر مبنی آن ڈیوائس اسکیم معائنہ',
+    'startup_logo_label': 'ٹرسٹ کیو شیلڈ لوگو',
+    'startup_loading': 'ٹرسٹ کیو تیار ہو رہا ہے…',
+    'startup_error':
+        'آپ کی تعارفی ترجیح نہیں پڑھی جا سکی۔ براہ کرم دوبارہ کوشش کریں۔',
+    'home_local_badge': '100% آن ڈیوائس مقامی جانچ • اکاؤنٹ کی ضرورت نہیں',
+    'home_message_text_status': 'مقامی جانچ دستیاب ہے',
+    'home_message_text_action': 'پیغام درج کریں',
+    'home_screenshot_status': 'او سی آر اور مقامی جانچ دستیاب',
+    'home_screenshot_action': 'اسکرین شاٹ منتخب کریں',
+    'home_link_status': 'معائنہ اور مقامی جانچ دستیاب',
+    'home_link_action': 'لنک یا کیو آر جانچیں',
+    'home_education_subtag': 'عملی مثالیں اور تصدیق',
+
+    // Onboarding
+    'onboarding_welcome_title': 'ٹرسٹ کیو میں خوش آمدید',
+    'onboarding_review_title': 'محفوظ استعمال کی رہنمائی',
+    'onboarding_hero_title': 'اشاروں کو سمجھیں۔ کارروائی سے پہلے تصدیق کریں۔',
+    'onboarding_hero_desc': 'ٹرسٹ کیو آپ کو مشتبہ پیغامات کی جانچ کرنے، ممکنہ انتباہی علامات کو سمجھنے اور محفوظ تصدیق کے طریقے اختیار کرنے میں مدد دیتا ہے۔',
+    'onboarding_step1_title': '1. شواہد پر مبنی تجزیہ',
+    'onboarding_step1_desc': 'مخصوص انداز—جیسے فوری دھمکیاں یا ادائیگی کا دباؤ—کی نشاندہی کرتا ہے اور اصل الفاظ دکھاتا ہے تاکہ آپ وجہ سمجھ سکیں۔',
+    'onboarding_step2_title': '2. ڈیوائس پر متن کا اخراج',
+    'onboarding_step2_desc': 'آپ کے پیغامات، اسکرین شاٹس اور لنکس کو کسی جگہ بھیجے بغیر مقامی طور پر آپ کے فون پر جانچتا ہے۔',
+    'onboarding_step3_title': '3. بنیادی طور پر نجی',
+    'onboarding_step3_desc': 'بنیادی جانچ کے لیے اکاؤنٹ کی ضرورت نہیں۔ اختیاری کلاؤڈ AI کے لیے ہر بار آپ کی واضح اجازت درکار ہوتی ہے۔',
+    'onboarding_care_title': 'رہنمائی کو احتیاط کے ساتھ استعمال کریں',
+    'onboarding_care_p1': 'انتباہی علامات دھوکہ دہی کا حتمی ثبوت نہیں ہیں۔ کم علامات کا مطلب یہ نہیں کہ پیغام لازماً محفوظ ہے۔',
+    'onboarding_care_p2': 'غیر متوقع درخواستوں کی تصدیق صرف سرکاری یا پہلے سے معلوم رابطوں سے کریں۔',
+    'onboarding_care_p3': 'غیر تصدیق شدہ پیغام کے جواب میں پاس ورڈ، تصدیقی کوڈ یا ادائیگی کی تفصیلات ہرگز شیئر نہ کریں۔',
+    'onboarding_no_upload_note': 'اس تعارف کو مکمل کرنے سے آپ کے پیغامات یا تصاویر اپ لوڈ کرنے کی اجازت نہیں دی جاتی۔ یہ مقامی عمل کچھ بھی اپ لوڈ نہیں کرتا۔',
+    'onboarding_ack_label': 'میں سمجھتا/سمجھتی ہوں کہ ٹرسٹ کیو صرف رہنمائی فراہم کرتا ہے، حفاظت یا دھوکہ دہی کی حتمی ضمانت نہیں۔',
+    'onboarding_continue_btn': 'ٹرسٹ کیو پر آگے بڑھیں',
+
+    // About
+    'about_summary': 'ٹرسٹ کیو صارفین کو مشتبہ ڈیجیٹل پیغامات میں ممکنہ اسکیم کے اشاروں کو سمجھنے میں مدد دینے کے لیے تیار کیا گیا ہے۔',
+    'about_local_only_notice':
+        'مقامی جانچ دستیاب ہے۔ نتائج صرف اشارے ہیں، کوئی حتمی فیصلہ نہیں۔',
+    'about_user_guide_btn': 'صارف گائیڈ اور محفوظ مشق',
+    'about_language_btn': 'زبان / Language',
+    'about_feedback_btn': 'گمنام رائے شیئر کریں',
+
+    // Input & Review
+    'input_text_heading': 'جائزہ لینے کے لیے پیغام ٹائپ یا چسپاں کریں۔',
+    'input_text_sub':
+        'ایس ایم ایس، ای میل یا چیٹ سے کاپی کیے گئے پیغامات کے لیے۔',
+    'input_text_banner': 'متن کی تیاری اور مقامی جانچ دستیاب ہے۔ نتائج صرف اشارے ہیں، حتمی فیصلہ نہیں۔',
+    'input_text_label': 'پیغام',
+    'input_text_hint': 'مشتبہ پیغام کا متن یہاں چسپاں کریں یا لکھیں',
+    'input_text_helper':
+        'کبھی بھی پاس ورڈ، پن یا ون ٹائم تصدیقی کوڈ شامل نہ کریں۔',
+    'input_text_prepared': 'متن اس ڈیوائس پر تیار ہو گیا ہے۔ اسے نہ تجزیہ کیا گیا ہے نہ کہیں بھیجا گیا ہے۔',
+    'input_text_review_btn': 'متن کا جائزہ لیں',
+    'input_text_confirmed': 'جائزہ شدہ متن ڈیوائس پر تصدیق ہو گیا۔',
+    'input_text_prepare_btn': 'متن تیار کریں',
+    'input_text_clear_btn': 'متن صاف کریں',
+    'input_safety_title': 'حفاظتی یاددہانی',
+    'input_safety_desc': 'لنکس پر کلک کیے بغیر یا تصدیقی کوڈ شیئر کیے بغیر مشتبہ پیغامات کا جائزہ لیں۔',
+    'review_title': 'متن کا جائزہ',
+    'review_privacy_banner': 'متن کا جائزہ لینے سے اس کا تجزیہ نہیں ہوتا اور نہ ہی اپ لوڈ کی اجازت دی جاتی ہے۔',
+    'review_instructions_text': 'پیغام کی جانچ کریں اور وہ تفصیلات ہٹا دیں جنہیں آپ شامل نہیں کرنا چاہتے۔',
+    'review_instructions_ocr': 'اسکرین شاٹ کے مقابلے میں نکالے گئے متن کی جانچ کریں۔ بعض الفاظ یا اعداد غلط پڑھے جا سکتے ہیں۔',
+    'review_field_label': 'پیغام کا متن',
+    'review_field_hint': 'یہاں پیغام کا متن دیکھیں اور درست کریں...',
+    'review_check_sensitive_btn': 'حساس تفصیلات تلاش کریں',
+    'review_redact_selection_btn': 'منتخب حصہ چھپائیں',
+    'review_redact_tooltip':
+        'ایڈیٹر میں منتخب شدہ متن کو [REDACTED] سے تبدیل کریں',
+    'review_sensitive_heading': 'ممکنہ حساس تفصیلات',
+    'review_sensitive_disclaimer': 'یہ جانچ کچھ تفصیلات چھوڑ سکتی ہے یا عام متن کی نشاندہی کر سکتی ہے۔ خود بھی پیغام کا جائزہ لیں۔',
+    'review_sensitive_ocr_note':
+        'تبدیلیاں صرف اس متن پر لاگو ہوتی ہیں، اصل اسکرین شاٹ پر نہیں۔',
+    'review_no_sensitive_found': 'کوئی حساس تفصیل نہیں ملی۔ اس کا مطلب یہ نہیں کہ متن میں نجی معلومات موجود نہیں۔',
+    'review_select_all': 'سب منتخب کریں',
+    'review_clear_all': 'سب صاف کریں',
+    'review_preview_heading': 'حتمی متن کا پیش نظارہ',
+    'review_confirm_btn': 'جائزہ شدہ متن کی تصدیق کریں',
+    'review_confirmed_banner': 'جائزہ شدہ متن اس ڈیوائس پر تیار ہے۔ اسے نہ تجزیہ کیا گیا ہے نہ کہیں بھیجا گیا ہے۔',
+    'review_analyze_btn': 'اس ڈیوائس پر جانچ کریں',
+    'review_analyze_note':
+        'مقامی قواعد کے ذریعے متن کی جانچ کرتا ہے۔ کچھ بھی اپ لوڈ نہیں ہوتا۔',
+    'review_handling_title': 'ٹرسٹ کیو آپ کا متن کیسے سنبھالتا ہے',
+    'review_handling_desc':
+        'تمام تبدیلیاں اور حذف شدہ حصے صرف آپ کے فون کے اسی سیشن میں رہتے ہیں۔',
+
+    // Screenshot & Link Inputs
+    'screenshot_title': 'اسکرین شاٹ',
+    'screenshot_heading': 'مقامی جانچ کے لیے اسکرین شاٹ منتخب کریں۔',
+    'screenshot_pick_btn': 'اسکرین شاٹ منتخب کریں',
+    'screenshot_extract_btn': 'ڈیوائس پر متن نکالیں',
+    'link_title': 'لنک یا کیو آر کوڈ',
+    'link_heading': 'مشتبہ لنک چسپاں کریں یا کیو آر تصویر اسکین کریں۔',
+    'link_inspect_btn': 'آف لائن معائنہ کریں',
+
+    // History
+    'history_count': '@count محفوظ شدہ رپورٹس',
+    'history_clear_filters': 'فلٹرز صاف کریں',
+    'history_storage_title': 'آن ڈیوائس اسٹوریج',
+    'history_storage_desc': 'محفوظ شدہ رپورٹس اسی ڈیوائس پر رہتی ہیں۔ تلاش اور براؤزنگ بغیر انٹرنیٹ کے مقامی طور پر کام کرتی ہے۔',
+    'history_error_title': 'محفوظ رپورٹس لوڈ نہیں ہو سکیں',
+    'history_empty_title': 'ابھی کوئی محفوظ رپورٹ نہیں',
+    'history_empty_filter_title': 'کوئی مماثل رپورٹ نہیں ملی',
+    'history_empty_desc':
+        'تجزیہ مکمل کرنے کے بعد محفوظ کی گئی رپورٹس یہاں نظر آئیں گی۔',
+    'history_empty_filter_desc':
+        'اپنے تلاش کے الفاظ تبدیل کریں یا فعال فلٹرز صاف کریں۔',
+    'history_clear_search_filters': 'تلاش کے فلٹرز صاف کریں',
+    'history_start_new_check': 'نئی جانچ شروع کریں',
+    'history_load_more': 'مزید رپورٹس لوڈ کریں',
+
+    // Account & Auth
+    'account_guest_mode': 'گیسٹ موڈ',
+    'account_guest_desc': 'آپ ٹرسٹ کیو کو بغیر اکاؤنٹ کے آف لائن استعمال کر رہے ہیں۔ تمام مقامی جانچ، او سی آر، لنک معائنہ اور رپورٹس بغیر سائن ان کے کام کرتی ہیں۔',
+    'account_optional_title': 'اختیاری اکاؤنٹ رسائی',
+    'account_optional_desc': 'محفوظ کلاؤڈ AI تجزیہ (روزانہ 15 جانچ) اور اختیاری میٹا ڈیٹا کلاؤڈ بیک اپ استعمال کرنے کے لیے سائن ان کریں یا نیا اکاؤنٹ بنائیں۔',
+    'account_sign_in': 'سائن ان کریں',
+    'account_create_account': 'اکاؤنٹ بنائیں',
+    'account_privacy_retention': 'رازداری اور ڈیٹا برقرار رکھنے کی مدت',
+    'account_privacy_retention_desc': 'ڈیوائس پر ڈیٹا برقرار رکھنے کے اصول مرتب کریں، کیش تصاویر صاف کریں، اور گیسٹ رپورٹس حذف کریں۔',
+    'account_open_privacy': 'پرائیویسی سینٹر کھولیں',
+    'account_your_account': 'آپ کا اکاؤنٹ',
+    'account_edit_profile': 'پروفائل میں ترمیم کریں',
+    'account_display_name': 'ظاہری نام',
+    'account_edit': 'ترمیم',
+    'account_user_id': 'صارف آئی ڈی',
+    'account_member_since': 'رکنیت کی تاریخ',
+    'account_quota_title': 'محفوظ کلاؤڈ AI کوٹہ',
+    'account_quota_reset': 'کوٹہ روزانہ آدھی رات UTC پر ری سیٹ ہوتا ہے۔',
+    'account_backup_title': 'کلاؤڈ رپورٹ بیک اپ',
+    'account_backup_enabled': 'فعال (صرف خلاصہ بیک اپ)',
+    'account_backup_disabled': 'غیر فعال (صرف مقامی)',
+    'account_sign_out': 'سائن آؤٹ کریں',
+    'account_delete_account': 'اکاؤنٹ حذف کریں',
+
+    // Privacy Center
+    'privacy_header_title': 'رازداری اور ڈیٹا کی شفافیت',
+    'privacy_header_desc': 'ٹرسٹ کیو سخت رازداری کے اصولوں پر کام کرتا ہے۔ جانیں کہ آپ کا ڈیٹا کہاں محفوظ رہتا ہے اور اسے مستقل طور پر کیسے حذف کیا جا سکتا ہے۔',
+    'privacy_boundaries_title': 'ڈیٹا اسٹوریج اور پروسیسنگ کی حدود',
+    'privacy_retention_title': 'مقامی رپورٹ برقرار رکھنے کی مدت',
+    'privacy_retention_desc': 'خودکار مقامی صفائی مرتب کریں۔ منتخب مدت سے پرانی رپورٹس ایپ کھلنے پر اس ڈیوائس سے حذف ہو جائیں گی۔',
+    'analysis_results_title': 'تجزیہ کے نتائج',
+    'history_search_hint': 'جائزہ شدہ متن یا نتائج تلاش کریں...',
     'guide_topic6_sec6_title': 'ڈیٹا ری سیٹ کرنا',
     'guide_topic6_sec6_body': 'آپ پرائیویسی سیٹنگز سے کسی بھی وقت محفوظ رپورٹس صاف کر سکتے ہیں یا رہنمائی کو ری سیٹ کر سکتے ہیں۔',
   };

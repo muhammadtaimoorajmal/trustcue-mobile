@@ -17,6 +17,7 @@ import 'package:trustcue_mobile/features/export/presentation/controllers/export_
 import 'package:trustcue_mobile/features/export/presentation/widgets/export_report_sheet.dart';
 import 'package:trustcue_mobile/features/feedback/domain/models/app_feedback.dart';
 import 'package:trustcue_mobile/features/feedback/presentation/widgets/feedback_dialog.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 
 /// Screen displaying deterministic on-device analysis results, scope limitations,
 /// factual evidence trail, prioritized protective actions, and optional protected
@@ -40,7 +41,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Analysis results'),
+        title: Text(trOr('analysis_results_title', 'Analysis results')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           tooltip: 'Return to review',

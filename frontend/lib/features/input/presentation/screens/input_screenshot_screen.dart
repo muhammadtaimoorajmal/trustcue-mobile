@@ -8,6 +8,8 @@ import 'package:trustcue_mobile/core/widgets/app_button.dart';
 import 'package:trustcue_mobile/core/widgets/app_card.dart';
 import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
 
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import '../controllers/input_screenshot_controller.dart';
 import '../../domain/models/selected_image_descriptor.dart';
 
@@ -35,7 +37,7 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
         },
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Screenshot'),
+            title: Text(trOr('screenshot_title', 'Screenshot')),
             leading: BackButton(
               onPressed: () => controller.handleBack(context),
             ),

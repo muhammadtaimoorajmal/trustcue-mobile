@@ -12,16 +12,35 @@ import 'package:trustcue_mobile/features/auth/data/services/avatar_image_service
 import 'package:trustcue_mobile/features/auth/domain/models/auth_state.dart';
 import 'package:trustcue_mobile/features/auth/domain/models/user_profile.dart';
 import 'package:trustcue_mobile/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+import 'package:trustcue_mobile/features/localization/presentation/widgets/language_selector_dialog.dart';
+
+/// Picks raw avatar image bytes; returns `null` when the user cancels.
+typedef AvatarBytesPicker = Future<Uint8List?> Function();
 
 class AccountScreen extends GetView<AuthController> {
   const AccountScreen({super.key});
+
+  /// Test seam replacing the platform gallery picker in widget tests.
+  @visibleForTesting
+  static AvatarBytesPicker? debugAvatarPicker;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Account')),
+      appBar: AppBar(
+        title: Text(trOr('account', 'Account')),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.translate),
+            tooltip: trOr('language', 'Language'),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            onPressed: () => LanguageSelectorDialog.show(context),
+          ),
+        ],
+      ),
       body: AppPageBody(
         child: Obx(() {
           final status = controller.status.value;
@@ -92,13 +111,19 @@ class AccountScreen extends GetView<AuthController> {
       children: [
         Semantics(
           header: true,
-          child: Text('Guest Mode', style: theme.textTheme.headlineSmall),
+          child: Text(
+            trOr('account_guest_mode', 'Guest Mode'),
+            style: theme.textTheme.headlineSmall,
+          ),
         ),
         const SizedBox(height: 8),
         Text(
-          'You are currently using TrustCue locally without an account. '
-          'Local scam checks, OCR text extraction, and safety rules work '
-          'entirely on your device.',
+          trOr(
+            'account_guest_desc',
+            'You are currently using TrustCue locally without an account. '
+                'Local scam checks, OCR text extraction, and safety rules work '
+                'entirely on your device.',
+          ),
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: AppSpacing.pagePaddingLarge),
@@ -107,26 +132,29 @@ class AccountScreen extends GetView<AuthController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Optional Account Access',
+                trOr('account_optional_title', 'Optional Account Access'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'An account allows managing your session and preparing for '
-                'optional features in upcoming modules. Signing in is never '
-                'required for local analysis.',
+                trOr(
+                  'account_optional_desc',
+                  'An account allows managing your session and preparing for '
+                      'optional features in upcoming modules. Signing in is never '
+                      'required for local analysis.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: 16),
               AppButton.primary(
-                label: 'Sign in',
+                label: trOr('account_sign_in', 'Sign in'),
                 onPressed: () => Get.toNamed(AppRoutes.authLogin),
               ),
               const SizedBox(height: 8),
               AppButton.secondary(
-                label: 'Create an account',
+                label: trOr('account_create_account', 'Create an account'),
                 onPressed: () => Get.toNamed(AppRoutes.authRegister),
               ),
             ],
@@ -147,7 +175,7 @@ class AccountScreen extends GetView<AuthController> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Privacy & Retention',
+                      trOr('account_privacy_retention', 'Privacy & Retention'),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -157,12 +185,15 @@ class AccountScreen extends GetView<AuthController> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Manage local data retention policies, clear cached images, and delete guest reports stored on this device.',
+                trOr(
+                  'account_privacy_retention_desc',
+                  'Manage local data retention policies, clear cached images, and delete guest reports stored on this device.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: 16),
               AppButton.secondary(
-                label: 'Open Privacy Center',
+                label: trOr('account_open_privacy', 'Open Privacy Center'),
                 icon: Icons.privacy_tip_outlined,
                 onPressed: () => Get.toNamed(AppRoutes.privacy),
               ),
@@ -190,7 +221,10 @@ class AccountScreen extends GetView<AuthController> {
         children: [
           Semantics(
             header: true,
-            child: Text('Your Account', style: theme.textTheme.headlineSmall),
+            child: Text(
+              trOr('account_your_account', 'Your Account'),
+              style: theme.textTheme.headlineSmall,
+            ),
           ),
           const SizedBox(height: AppSpacing.pagePaddingMedium),
 
@@ -207,10 +241,13 @@ class AccountScreen extends GetView<AuthController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            user.email,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
+                          Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: Text(
+                              user.email,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -252,7 +289,7 @@ class AccountScreen extends GetView<AuthController> {
                   child: OutlinedButton.icon(
                     onPressed: () => _showEditProfileDialog(context),
                     icon: const Icon(Icons.edit_outlined, size: 16),
-                    label: const Text('Edit Profile'),
+                    label: Text(trOr('account_edit_profile', 'Edit Profile')),
                   ),
                 ),
                 const Divider(height: 24),
@@ -268,7 +305,7 @@ class AccountScreen extends GetView<AuthController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Display Name',
+                          trOr('account_display_name', 'Display Name'),
                           style: theme.textTheme.labelMedium?.copyWith(
                             color: theme.hintColor,
                           ),
@@ -288,7 +325,7 @@ class AccountScreen extends GetView<AuthController> {
                         profile?.displayName,
                       ),
                       icon: const Icon(Icons.edit_outlined, size: 16),
-                      label: const Text('Edit'),
+                      label: Text(trOr('account_edit', 'Edit')),
                     ),
                   ],
                 ),
@@ -296,23 +333,26 @@ class AccountScreen extends GetView<AuthController> {
 
                 // User ID
                 Text(
-                  'User ID',
+                  trOr('account_user_id', 'User ID'),
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: theme.hintColor,
                   ),
                 ),
                 const SizedBox(height: 2),
-                SelectableText(
-                  user.id,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontFamily: 'monospace',
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: SelectableText(
+                    user.id,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontFamily: 'monospace',
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
 
                 // Account Created Timestamp
                 Text(
-                  'Member since',
+                  trOr('account_member_since', 'Member since'),
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: theme.hintColor,
                   ),
@@ -330,7 +370,7 @@ class AccountScreen extends GetView<AuthController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Protected Cloud AI Quota',
+                  trOr('account_quota_title', 'Protected Cloud AI Quota'),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -356,7 +396,10 @@ class AccountScreen extends GetView<AuthController> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Quotas reset daily at midnight UTC.',
+                  trOr(
+                    'account_quota_reset',
+                    'Quotas reset daily at midnight UTC.',
+                  ),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.hintColor,
                   ),
@@ -379,7 +422,7 @@ class AccountScreen extends GetView<AuthController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Cloud Report Backup',
+                            trOr('account_backup_title', 'Cloud Report Backup'),
                             style: theme.textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -387,8 +430,14 @@ class AccountScreen extends GetView<AuthController> {
                           const SizedBox(height: 2),
                           Text(
                             syncEnabled
-                                ? 'Enabled (Summary backup)'
-                                : 'Disabled (Local only)',
+                                ? trOr(
+                                    'account_backup_enabled',
+                                    'Enabled (Summary backup)',
+                                  )
+                                : trOr(
+                                    'account_backup_disabled',
+                                    'Disabled (Local only)',
+                                  ),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: syncEnabled
                                   ? Colors.green
@@ -694,7 +743,7 @@ class AccountScreen extends GetView<AuthController> {
 
           // Sign out Button
           AppButton.secondary(
-            label: 'Sign out',
+            label: trOr('account_sign_out', 'Sign out'),
             icon: Icons.logout,
             onPressed: () => _confirmSignOut(theme),
           ),
@@ -710,7 +759,7 @@ class AccountScreen extends GetView<AuthController> {
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             icon: const Icon(Icons.delete_forever_outlined),
-            label: const Text('Delete Account'),
+            label: Text(trOr('account_delete_account', 'Delete Account')),
             onPressed: () => _showAccountDeletionDialog(context),
           ),
           const SizedBox(height: AppSpacing.pagePaddingLarge),
@@ -731,9 +780,13 @@ class AccountScreen extends GetView<AuthController> {
             borderRadius: BorderRadius.circular(size / 2),
             child: Image.network(
               avatarUrl,
+              key: ValueKey<String>(avatarUrl),
               width: size,
               height: size,
               fit: BoxFit.cover,
+              loadingBuilder: (context, child, progress) => progress == null
+                  ? child
+                  : _AvatarLoadingIndicator(size: size),
               errorBuilder: (_, _, _) =>
                   _buildFallbackAvatar(theme, profile, user, size),
             ),
@@ -796,211 +849,15 @@ class AccountScreen extends GetView<AuthController> {
   }
 
   void _showEditProfileDialog(BuildContext context) {
-    final profile = controller.profile.value;
-    final textController = TextEditingController(
-      text: profile?.displayName ?? '',
-    );
-    final formKey = GlobalKey<FormState>();
-    final pickedBytes = Rxn<Uint8List>();
-    final clearAvatarRx = false.obs;
-    final avatarErrorRx = RxnString();
-    final isSavingRx = false.obs;
-
     Get.dialog<void>(
-      AlertDialog(
-        title: const Text('Edit Profile'),
-        content: Form(
-          key: formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Obx(() {
-                    final bytes = pickedBytes.value;
-                    final isCleared = clearAvatarRx.value;
-                    final currentUrl = profile?.avatarUrl;
-
-                    Widget imageWidget;
-                    if (bytes != null) {
-                      imageWidget = Image.memory(
-                        bytes,
-                        width: 90,
-                        height: 90,
-                        fit: BoxFit.cover,
-                      );
-                    } else if (currentUrl != null &&
-                        !isCleared &&
-                        currentUrl.isNotEmpty) {
-                      imageWidget = Image.network(
-                        currentUrl,
-                        width: 90,
-                        height: 90,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => _buildFallbackAvatar(
-                          Theme.of(context),
-                          profile,
-                          controller.user.value,
-                          90,
-                        ),
-                      );
-                    } else {
-                      imageWidget = _buildFallbackAvatar(
-                        Theme.of(context),
-                        profile,
-                        controller.user.value,
-                        90,
-                      );
-                    }
-
-                    return ClipOval(
-                      child: SizedBox(
-                        width: 90,
-                        height: 90,
-                        child: imageWidget,
-                      ),
-                    );
-                  }),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    TextButton.icon(
-                      onPressed: () async {
-                        try {
-                          final picker = ImagePicker();
-                          final xFile = await picker.pickImage(
-                            source: ImageSource.gallery,
-                          );
-                          if (xFile != null) {
-                            final bytes = await xFile.readAsBytes();
-                            final validation = AvatarImageService.validate(
-                              bytes,
-                            );
-                            if (validation.isFailure) {
-                              avatarErrorRx.value =
-                                  validation.failureOrNull?.message;
-                            } else {
-                              avatarErrorRx.value = null;
-                              pickedBytes.value = bytes;
-                              clearAvatarRx.value = false;
-                            }
-                          }
-                        } catch (e) {
-                          avatarErrorRx.value = 'Failed to select image: $e';
-                        }
-                      },
-                      icon: const Icon(Icons.photo_camera_outlined, size: 18),
-                      label: const Text('Choose Photo'),
-                    ),
-                    Obx(() {
-                      final hasAvatar =
-                          pickedBytes.value != null ||
-                          (profile?.avatarPath != null && !clearAvatarRx.value);
-                      if (!hasAvatar) return const SizedBox.shrink();
-                      return TextButton.icon(
-                        style: TextButton.styleFrom(
-                          foregroundColor: Theme.of(context).colorScheme.error,
-                        ),
-                        onPressed: () {
-                          pickedBytes.value = null;
-                          clearAvatarRx.value = true;
-                          avatarErrorRx.value = null;
-                        },
-                        icon: const Icon(Icons.delete_outline, size: 18),
-                        label: const Text('Remove'),
-                      );
-                    }),
-                  ],
-                ),
-                Obx(() {
-                  final err = avatarErrorRx.value;
-                  if (err == null) return const SizedBox.shrink();
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Text(
-                      err,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                        fontSize: 12,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  );
-                }),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: textController,
-                  maxLength: 64,
-                  decoration: const InputDecoration(
-                    labelText: 'Display Name',
-                    hintText: 'Enter your preferred name',
-                    counterText: '',
-                  ),
-                  validator: (val) {
-                    if (val != null && val.trim().length > 64) {
-                      return 'Cannot exceed 64 characters';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Privacy Note: Your avatar is stored in a private, encrypted storage bucket and is only accessible to your authenticated account.',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).hintColor,
-                    fontSize: 11,
-                  ),
-                ),
-              ],
-            ),
-          ),
+      _EditProfileDialog(
+        controller: controller,
+        fallbackBuilder: (dialogContext, size) => _buildFallbackAvatar(
+          Theme.of(dialogContext),
+          controller.profile.value,
+          controller.user.value,
+          size,
         ),
-        actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
-          Obx(() {
-            final isSaving = isSavingRx.value;
-            return FilledButton(
-              onPressed: isSaving
-                  ? null
-                  : () async {
-                      if (formKey.currentState?.validate() ?? false) {
-                        isSavingRx.value = true;
-                        final success = await controller.updateProfileData(
-                          displayName: textController.text,
-                          newAvatarBytes: pickedBytes.value,
-                          clearAvatar: clearAvatarRx.value,
-                        );
-                        isSavingRx.value = false;
-                        if (success) {
-                          Get.back();
-                          Get.snackbar(
-                            'Profile Updated',
-                            'Your profile details have been saved.',
-                            snackPosition: SnackPosition.BOTTOM,
-                          );
-                        } else {
-                          avatarErrorRx.value =
-                              controller.profileError.value ??
-                              'Failed to save profile. Please retry.';
-                        }
-                      }
-                    },
-              child: isSaving
-                  ? const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
-                  : const Text('Save'),
-            );
-          }),
-        ],
       ),
     );
   }
@@ -1538,6 +1395,310 @@ class AccountScreen extends GetView<AuthController> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Bounded spinner shown while a remote avatar image is loading.
+class _AvatarLoadingIndicator extends StatelessWidget {
+  const _AvatarLoadingIndicator({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Center(
+        child: SizedBox(
+          width: size * 0.4,
+          height: size * 0.4,
+          child: const CircularProgressIndicator(strokeWidth: 2),
+        ),
+      ),
+    );
+  }
+}
+
+/// Edit Profile dialog owning its own text controller and avatar draft state.
+///
+/// Draft changes (picked photo, pending removal) stay local until Save; the
+/// avatar preview reflects them immediately and never shows a stale image.
+class _EditProfileDialog extends StatefulWidget {
+  const _EditProfileDialog({
+    required this.controller,
+    required this.fallbackBuilder,
+  });
+
+  final AuthController controller;
+  final Widget Function(BuildContext context, double size) fallbackBuilder;
+
+  @override
+  State<_EditProfileDialog> createState() => _EditProfileDialogState();
+}
+
+class _EditProfileDialogState extends State<_EditProfileDialog> {
+  static const double _previewSize = 90;
+
+  late final TextEditingController _nameController;
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  Uint8List? _pickedBytes;
+  bool _clearAvatar = false;
+  bool _isPicking = false;
+  bool _isSaving = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(
+      text: widget.controller.profile.value?.displayName ?? '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  bool get _hasAvatar =>
+      _pickedBytes != null ||
+      (widget.controller.profile.value?.avatarPath != null && !_clearAvatar);
+
+  Future<Uint8List?> _pickFromGallery() async {
+    final xFile = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 90,
+    );
+    return xFile?.readAsBytes();
+  }
+
+  Future<void> _choosePhoto() async {
+    setState(() => _isPicking = true);
+    try {
+      final picker = AccountScreen.debugAvatarPicker ?? _pickFromGallery;
+      final bytes = await picker();
+      if (!mounted || bytes == null) return;
+      final validation = AvatarImageService.validate(bytes);
+      setState(() {
+        if (validation.isFailure) {
+          _error = validation.failureOrNull?.message;
+        } else {
+          _error = null;
+          _pickedBytes = bytes;
+          _clearAvatar = false;
+        }
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(
+          () => _error = trOr(
+            'avatar_pick_failed',
+            'Could not open the selected image. Please try another photo.',
+          ),
+        );
+      }
+      debugPrint('Avatar picker notice: $e');
+    } finally {
+      if (mounted) setState(() => _isPicking = false);
+    }
+  }
+
+  void _removePhoto() {
+    setState(() {
+      _pickedBytes = null;
+      _clearAvatar = true;
+      _error = null;
+    });
+  }
+
+  Future<void> _save() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() => _isSaving = true);
+    final success = await widget.controller.updateProfileData(
+      displayName: _nameController.text,
+      newAvatarBytes: _pickedBytes,
+      clearAvatar: _clearAvatar,
+    );
+    if (!mounted) return;
+    setState(() => _isSaving = false);
+    if (success) {
+      Get.back<void>();
+      Get.snackbar(
+        trOr('profile_updated_title', 'Profile Updated'),
+        trOr('profile_updated_desc', 'Your profile details have been saved.'),
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } else {
+      setState(
+        () => _error =
+            widget.controller.profileError.value ??
+            trOr(
+              'profile_save_failed',
+              'Failed to save profile. Please retry.',
+            ),
+      );
+    }
+  }
+
+  Widget _buildPreview(BuildContext context) {
+    final currentUrl = widget.controller.profile.value?.avatarUrl;
+    Widget image;
+    if (_isPicking) {
+      image = const _AvatarLoadingIndicator(size: _previewSize);
+    } else if (_pickedBytes != null) {
+      image = Image.memory(
+        _pickedBytes!,
+        width: _previewSize,
+        height: _previewSize,
+        fit: BoxFit.cover,
+        errorBuilder: (ctx, _, _) => widget.fallbackBuilder(ctx, _previewSize),
+      );
+    } else if (!_clearAvatar && currentUrl != null && currentUrl.isNotEmpty) {
+      image = Image.network(
+        currentUrl,
+        key: ValueKey<String>(currentUrl),
+        width: _previewSize,
+        height: _previewSize,
+        fit: BoxFit.cover,
+        loadingBuilder: (ctx, child, progress) => progress == null
+            ? child
+            : const _AvatarLoadingIndicator(size: _previewSize),
+        errorBuilder: (ctx, _, _) => widget.fallbackBuilder(ctx, _previewSize),
+      );
+    } else {
+      image = widget.fallbackBuilder(context, _previewSize);
+    }
+    return Semantics(
+      key: const ValueKey<String>('edit_profile_avatar_preview'),
+      label: trOr('profile_avatar_preview', 'Profile photo preview'),
+      image: true,
+      child: ClipOval(
+        child: SizedBox(
+          width: _previewSize,
+          height: _previewSize,
+          child: image,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final contentWidth = (screenWidth - 96).clamp(200.0, 400.0);
+
+    return AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      title: Text(trOr('account_edit_profile', 'Edit Profile')),
+      content: SizedBox(
+        width: contentWidth,
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(child: _buildPreview(context)),
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    TextButton.icon(
+                      key: const ValueKey<String>('avatar_choose_photo'),
+                      onPressed: _isPicking || _isSaving ? null : _choosePhoto,
+                      icon: const Icon(Icons.photo_camera_outlined, size: 18),
+                      label: Text(trOr('avatar_choose_photo', 'Choose Photo')),
+                    ),
+                    if (_hasAvatar)
+                      TextButton.icon(
+                        key: const ValueKey<String>('avatar_remove'),
+                        style: TextButton.styleFrom(
+                          foregroundColor: theme.colorScheme.error,
+                        ),
+                        onPressed: _isSaving ? null : _removePhoto,
+                        icon: const Icon(Icons.delete_outline, size: 18),
+                        label: Text(trOr('avatar_remove', 'Remove')),
+                      ),
+                  ],
+                ),
+                if (_error != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Text(
+                      _error!,
+                      style: TextStyle(
+                        color: theme.colorScheme.error,
+                        fontSize: 12,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _nameController,
+                  maxLength: 64,
+                  decoration: InputDecoration(
+                    labelText: trOr('account_display_name', 'Display Name'),
+                    hintText: trOr(
+                      'display_name_hint',
+                      'Enter your preferred name',
+                    ),
+                    counterText: '',
+                  ),
+                  validator: (val) {
+                    if (val != null && val.trim().length > 64) {
+                      return trOr(
+                        'display_name_too_long',
+                        'Cannot exceed 64 characters',
+                      );
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  trOr(
+                    'avatar_privacy_note',
+                    'Privacy Note: Your avatar is stored in a private, encrypted storage bucket and is only accessible to your authenticated account.',
+                  ),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.hintColor,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _isSaving ? null : () => Get.back<void>(),
+          child: Text(trOr('cancel', 'Cancel')),
+        ),
+        FilledButton(
+          onPressed: _isSaving || _isPicking ? null : _save,
+          child: _isSaving
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                )
+              : Text(trOr('save', 'Save')),
+        ),
+      ],
     );
   }
 }

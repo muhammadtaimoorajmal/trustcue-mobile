@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -56,8 +57,83 @@ class _FakeAvatarImageService extends AvatarImageService {
   }
 }
 
+/// Minimal valid 1x1 PNG used to drive the picker seam in widget tests.
+final Uint8List _onePixelPng = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+);
+
+Future<Uint8List> _renderPng(int width, int height) async {
+  final recorder = ui.PictureRecorder();
+  final canvas = ui.Canvas(recorder);
+  canvas.drawRect(
+    ui.Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble()),
+    ui.Paint()..color = const ui.Color(0xFF3366CC),
+  );
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(width, height);
+  final data = await image.toByteData(format: ui.ImageByteFormat.png);
+  image.dispose();
+  picture.dispose();
+  return data!.buffer.asUint8List();
+}
+
+Future<(int, int)> _decodeSize(Uint8List bytes) async {
+  final codec = await ui.instantiateImageCodec(bytes);
+  final frame = await codec.getNextFrame();
+  final size = (frame.image.width, frame.image.height);
+  frame.image.dispose();
+  codec.dispose();
+  return size;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('AvatarImageService sanitization', () {
+    test('targetSizeFor constrains only the longest axis', () {
+      expect(AvatarImageService.targetSizeFor(4000, 3000), (
+        width: 512,
+        height: null,
+      ));
+      expect(AvatarImageService.targetSizeFor(1080, 1920), (
+        width: null,
+        height: 512,
+      ));
+      expect(AvatarImageService.targetSizeFor(300, 200), (
+        width: null,
+        height: null,
+      ));
+    });
+
+    test(
+      'sanitizeImage preserves aspect ratio and releases native handles',
+      () async {
+        final service = AvatarImageService();
+        final landscape = await _renderPng(1000, 500);
+        final out = await service.sanitizeImage(landscape);
+        expect(await _decodeSize(out), (512, 256));
+        expect(AvatarImageService.debugActiveDecodes, 0);
+
+        final portrait = await _renderPng(300, 900);
+        final outPortrait = await service.sanitizeImage(portrait);
+        expect(await _decodeSize(outPortrait), (171, 512));
+        expect(AvatarImageService.debugActiveDecodes, 0);
+      },
+    );
+
+    test('sanitizeImage disposes resources when decoding fails', () async {
+      final service = AvatarImageService();
+      // Valid PNG signature followed by garbage passes validation but cannot
+      // be decoded; the original bytes are returned and nothing leaks.
+      final corrupt = Uint8List.fromList([
+        0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, //
+        0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
+      ]);
+      final out = await service.sanitizeImage(corrupt);
+      expect(out, same(corrupt));
+      expect(AvatarImageService.debugActiveDecodes, 0);
+    });
+  });
 
   group('Profile & Avatar Editing Integration Tests', () {
     late FakeAuthRepository fakeAuth;
@@ -152,6 +228,7 @@ void main() {
     });
 
     tearDown(() {
+      AccountScreen.debugAvatarPicker = null;
       Get.reset();
     });
 
@@ -324,5 +401,123 @@ void main() {
         expect(authController.profile.value?.avatarUrl, isNull);
       },
     );
+
+    testWidgets(
+      'choosing a photo shows Remove and Save uploads the sanitized avatar',
+      (tester) async {
+        AccountScreen.debugAvatarPicker = () async => _onePixelPng;
+        fakeAuth.setStatus(AuthStatus.authenticated, user: testUser);
+        await authController.fetchProfile();
+
+        await tester.pumpWidget(createTestApp());
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Edit Profile'));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('avatar_remove')), findsNothing);
+
+        await tester.tap(find.byKey(const ValueKey('avatar_choose_photo')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('avatar_remove')), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('edit_profile_avatar_preview')),
+            matching: find.byType(Image),
+          ),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text('Save'));
+        await tester.pumpAndSettle();
+        expect(
+          fakeAvatarService.lastUploadedPath,
+          equals('user-uuid-9999/avatar_mock.png'),
+        );
+        expect(currentAvatarPath, equals('user-uuid-9999/avatar_mock.png'));
+        expect(find.text('Choose Photo'), findsNothing);
+
+        await tester.pump(const Duration(seconds: 6));
+        await tester.pumpAndSettle();
+      },
+    );
+
+    testWidgets(
+      'tapping Remove clears the preview immediately and Save deletes it',
+      (tester) async {
+        currentAvatarPath = 'user-uuid-9999/old_avatar.png';
+        fakeAuth.setStatus(AuthStatus.authenticated, user: testUser);
+        await authController.fetchProfile();
+
+        await tester.pumpWidget(createTestApp());
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Edit Profile'));
+        await tester.pumpAndSettle();
+
+        final preview = find.byKey(
+          const ValueKey('edit_profile_avatar_preview'),
+        );
+        expect(
+          find.descendant(of: preview, matching: find.byType(Image)),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.byKey(const ValueKey('avatar_remove')));
+        await tester.pump();
+        expect(find.byKey(const ValueKey('avatar_remove')), findsNothing);
+        expect(
+          find.descendant(of: preview, matching: find.byType(Image)),
+          findsNothing,
+        );
+        expect(
+          find.descendant(of: preview, matching: find.text('IG')),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text('Save'));
+        await tester.pumpAndSettle();
+        expect(
+          fakeAvatarService.lastDeletedPath,
+          equals('user-uuid-9999/old_avatar.png'),
+        );
+        expect(currentAvatarPath, isNull);
+        expect(authController.profile.value?.avatarUrl, isNull);
+
+        await tester.pump(const Duration(seconds: 6));
+        await tester.pumpAndSettle();
+      },
+    );
+
+    testWidgets('avatar actions wrap without overflow on a narrow phone', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      currentAvatarPath = 'user-uuid-9999/old_avatar.png';
+      fakeAuth.setStatus(AuthStatus.authenticated, user: testUser);
+      await authController.fetchProfile();
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(
+            size: Size(320, 640),
+            textScaler: TextScaler.linear(2.0),
+          ),
+          child: createTestApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final editBtn = find.text('Edit Profile');
+      await tester.ensureVisible(editBtn);
+      await tester.tap(editBtn);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Wrap), findsWidgets);
+      expect(find.byKey(const ValueKey('avatar_choose_photo')), findsOneWidget);
+      expect(find.byKey(const ValueKey('avatar_remove')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

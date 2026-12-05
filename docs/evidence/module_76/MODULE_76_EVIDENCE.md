@@ -15,7 +15,7 @@
 - **`input_text_screen.dart`, `input_screenshot_screen.dart`, `input_review_screen.dart`:** Placed `Semantics(liveRegion: true)` directly on dynamic text confirmation, validation error, and sensitive-detail alerts (`Text prepared on this device...`, `Reviewed text confirmed on device.`, `Reviewed text is ready on this device...`, screenshot validation error) so TalkBack announces state changes automatically.
 - **`analysis_results_screen.dart`:** Added `Semantics(liveRegion: true)` to the on-device analysis progress state (`_buildRunningState`) and dynamic Cloud AI submission/completion/failure header transitions, plus `Semantics(header: true)` on outcome headings.
 - **`history_screen.dart` & `history_report_card.dart`:** Added `Semantics(liveRegion: true)` to live result counts (`N saved report(s)`) and active multi-select counters (`N selected`), and wrapped report selection checkboxes with `MergeSemantics` + `Semantics(label: 'Select report saved <timestamp>')`.
-- **`account_screen.dart`:** Wrapped `Profile avatar` in `Semantics(label: 'Profile avatar', image: true, excludeSemantics: true)` so initials fallbacks do not disrupt screen readers, marked `Your Account` / `Guest Mode` with `Semantics(header: true)`, and restructured the Identity Card header so `Edit Profile` moves cleanly below the avatar/email row—eliminating mid-word email wrapping (`reposampler@gmail.com`).
+- **`account_screen.dart`:** Wrapped `Profile avatar` in `Semantics(label: 'Profile avatar', image: true, excludeSemantics: true)` so initials fallbacks do not disrupt screen readers, marked `Your Account` / `Guest Mode` with `Semantics(header: true)`, and restructured the Identity Card header so `Edit Profile` moves cleanly below the avatar/email row—eliminating mid-word email wrapping (`test-user@example.com`).
 
 ---
 
@@ -32,5 +32,5 @@
 - **Live Google TalkBack Activation & Safe Teardown:**
   - Verified `com.google.android.marvin.talkback/.TalkBackService` registered active in `dumpsys accessibility` during cold-launch Home audit (`TalkBack mode on`), captured screenshot [talkback_home.png](file:///d:/ALL%20DATA/PROJECTS/TrustCue/trustcue-mobile/docs/evidence/module_76/talkback_home.png), and cleanly restored device accessibility flags (`enabled_accessibility_services=null`, `accessibility_enabled=0`).
 - **Fixed Account Layout & History Verification on Device:**
-  - [talkback_account.png](file:///d:/ALL%20DATA/PROJECTS/TrustCue/trustcue-mobile/docs/evidence/module_76/talkback_account.png) (`reposampler@gmail.com` cleanly on one line with `Edit Profile` neatly aligned below)
+  - [talkback_account.png](file:///d:/ALL%20DATA/PROJECTS/TrustCue/trustcue-mobile/docs/evidence/module_76/talkback_account.png) (`test-user@example.com` cleanly on one line with `Edit Profile` neatly aligned below)
   - [talkback_history.png](file:///d:/ALL%20DATA/PROJECTS/TrustCue/trustcue-mobile/docs/evidence/module_76/talkback_history.png) (`1 saved report(s)`, filter chips, 48dp selection/delete controls)

@@ -5,6 +5,7 @@ import 'package:trustcue_mobile/core/theme/app_spacing.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
 import 'package:trustcue_mobile/core/widgets/app_card.dart';
 import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:trustcue_mobile/features/privacy/presentation/controllers/privacy_controller.dart';
 import 'package:trustcue_mobile/features/reports/domain/models/retention_policy.dart';
 
@@ -19,7 +20,7 @@ class PrivacyScreen extends GetView<PrivacyController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Privacy & Data'),
+        title: Text(trOr('privacy_and_data', 'Privacy & Data')),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -69,7 +70,7 @@ class PrivacyScreen extends GetView<PrivacyController> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Privacy & Data Transparency',
+                  trOr('privacy_header_title', 'Privacy & Data Transparency'),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -79,7 +80,10 @@ class PrivacyScreen extends GetView<PrivacyController> {
           ),
           const SizedBox(height: 8),
           Text(
-            'TrustCue operates with strict privacy boundaries. Understand where your data resides, what is shared, and how to permanently delete it.',
+            trOr(
+              'privacy_header_desc',
+              'TrustCue operates with strict privacy boundaries. Understand where your data resides, what is shared, and how to permanently delete it.',
+            ),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),

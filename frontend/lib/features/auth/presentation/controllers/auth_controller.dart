@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/painting.dart' show NetworkImage;
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
 import 'package:trustcue_mobile/features/auth/data/services/account_api_client.dart';
@@ -173,6 +174,7 @@ class AuthController extends GetxController {
     }
 
     final oldAvatarPath = profile.value?.avatarPath;
+    final oldAvatarUrl = profile.value?.avatarUrl;
 
     final result = await accountApiClient.updateProfile(
       displayName: trimmed,
@@ -204,9 +206,22 @@ class AuthController extends GetxController {
       );
       updatedProfile = updatedProfile.copyWith(avatarUrl: signedUrl);
     }
+    if (oldAvatarUrl != null && oldAvatarUrl != updatedProfile?.avatarUrl) {
+      _evictAvatarCache(oldAvatarUrl);
+    }
     profile.value = updatedProfile;
     isUpdatingProfile.value = false;
     return true;
+  }
+
+  /// Drops a superseded signed avatar URL from the in-memory image cache so a
+  /// replaced or removed photo never flashes back from a stale entry.
+  void _evictAvatarCache(String url) {
+    try {
+      unawaited(NetworkImage(url).evict());
+    } catch (_) {
+      // Image cache unavailable (no binding); nothing to evict.
+    }
   }
 
   /// Updates the user's display name with client-side trimming and validation.

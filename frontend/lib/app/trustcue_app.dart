@@ -41,6 +41,8 @@ class _TrustCueAppState extends State<TrustCueApp> {
     requestedRoute: widget.initialRoute,
   );
 
+  late final LocalizationController _localizationController;
+
   @override
   void initState() {
     super.initState();
@@ -55,45 +57,47 @@ class _TrustCueAppState extends State<TrustCueApp> {
         permanent: true,
       );
     }
-    if (!Get.isRegistered<LocalizationController>()) {
-      Get.put<LocalizationController>(
-        LocalizationController(),
-        permanent: true,
-      );
-    }
+    _localizationController = Get.isRegistered<LocalizationController>()
+        ? Get.find<LocalizationController>()
+        : Get.put<LocalizationController>(
+            LocalizationController(),
+            permanent: true,
+          );
     AuthBinding.ensureInitialized(authRepository: widget.authRepository);
   }
 
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return GetMaterialApp(
-      title: 'TrustCue',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      highContrastTheme: AppTheme.highContrastLightTheme,
-      highContrastDarkTheme: AppTheme.highContrastDarkTheme,
-      themeMode: ThemeMode.system,
-      defaultTransition: reduceMotion
-          ? Transition.noTransition
-          : Transition.cupertino,
-      transitionDuration: reduceMotion
-          ? Duration.zero
-          : const Duration(milliseconds: 220),
-      translations: AppTranslations(),
-      locale: const Locale('en', 'US'),
-      fallbackLocale: const Locale('en', 'US'),
-      supportedLocales: const [Locale('en', 'US'), Locale('ur', 'PK')],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      initialRoute: AppRoutes.startup,
-      // Supplying getPages would override these factories in GetX 4.7.3.
-      onGenerateRoute: _pages.resolve,
-      onGenerateInitialRoutes: _pages.initialRoutes,
-      navigatorObservers: widget.navigatorObservers,
+    return Obx(
+      () => GetMaterialApp(
+        title: 'TrustCue',
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        highContrastTheme: AppTheme.highContrastLightTheme,
+        highContrastDarkTheme: AppTheme.highContrastDarkTheme,
+        themeMode: ThemeMode.system,
+        defaultTransition: reduceMotion
+            ? Transition.noTransition
+            : Transition.cupertino,
+        transitionDuration: reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 220),
+        translations: AppTranslations(),
+        locale: _localizationController.activeLocale,
+        fallbackLocale: const Locale('en', 'US'),
+        supportedLocales: const [Locale('en', 'US'), Locale('ur', 'PK')],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        initialRoute: AppRoutes.startup,
+        // Supplying getPages would override these factories in GetX 4.7.3.
+        onGenerateRoute: _pages.resolve,
+        onGenerateInitialRoutes: _pages.initialRoutes,
+        navigatorObservers: widget.navigatorObservers,
+      ),
     );
   }
 }

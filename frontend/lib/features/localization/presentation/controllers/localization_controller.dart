@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/features/localization/data/services/localization_service.dart';
 import 'package:trustcue_mobile/features/localization/domain/models/app_language.dart';
@@ -9,8 +10,17 @@ class LocalizationController extends GetxController {
   LocalizationController({LocalizationService? service})
     : _service = service ?? LocalizationService();
 
-  final Rx<AppLanguage> currentLanguage = AppLanguage.system.obs;
+  final Rx<AppLanguage> currentLanguage = AppLanguage.english.obs;
   final RxBool isRtl = false.obs;
+
+  /// Concrete active language (`english` or `urdu`).
+  AppLanguage get activeLanguage =>
+      currentLanguage.value.resolveConcrete(systemLocale: Get.deviceLocale);
+
+  /// Active Flutter locale matching [activeLanguage].
+  Locale get activeLocale => activeLanguage.toLocale();
+
+  bool get isUrdu => activeLanguage == AppLanguage.urdu;
 
   @override
   void onInit() {
@@ -20,16 +30,31 @@ class LocalizationController extends GetxController {
 
   Future<void> _loadLanguagePreference() async {
     final saved = await _service.getSavedLanguage();
-    currentLanguage.value = saved;
-    isRtl.value = saved.isRtl;
+    final resolved = saved.resolveConcrete(systemLocale: Get.deviceLocale);
+    final targetLocale = resolved.toLocale();
+    Get.locale = targetLocale;
+    currentLanguage.value = resolved;
+    isRtl.value = resolved.isRtl;
+    if (WidgetsBinding.instance.rootElement != null) {
+      Get.appUpdate();
+    }
   }
 
   /// Changes the application language and updates the global GetX locale.
   Future<void> changeLanguage(AppLanguage language) async {
-    currentLanguage.value = language;
-    isRtl.value = language.isRtl;
-    await _service.saveLanguage(language);
-    final targetLocale = language.toLocale(systemLocale: Get.deviceLocale);
-    await Get.updateLocale(targetLocale);
+    final resolved = language.resolveConcrete(systemLocale: Get.deviceLocale);
+    final targetLocale = resolved.toLocale();
+    Get.locale = targetLocale;
+    currentLanguage.value = resolved;
+    isRtl.value = resolved.isRtl;
+    await _service.saveLanguage(resolved);
+    if (WidgetsBinding.instance.rootElement != null) {
+      Get.appUpdate();
+    }
+  }
+
+  /// Toggles cleanly between English and Urdu.
+  Future<void> toggleLanguage() {
+    return changeLanguage(isUrdu ? AppLanguage.english : AppLanguage.urdu);
   }
 }

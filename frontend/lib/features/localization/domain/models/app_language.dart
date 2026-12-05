@@ -15,9 +15,25 @@ enum AppLanguage {
 
   const AppLanguage(this.code, this.englishLabel, this.nativeLabel);
 
+  /// User-selectable interface languages exposed in the UI switcher.
+  static const List<AppLanguage> selectableLanguages = <AppLanguage>[
+    AppLanguage.english,
+    AppLanguage.urdu,
+  ];
+
   final String code;
   final String englishLabel;
   final String nativeLabel;
+
+  /// Resolves [AppLanguage.system] to a concrete UI language ([english] or [urdu]).
+  AppLanguage resolveConcrete({Locale? systemLocale}) {
+    if (this == AppLanguage.urdu) return AppLanguage.urdu;
+    if (this == AppLanguage.english) return AppLanguage.english;
+    if (systemLocale != null && systemLocale.languageCode == 'ur') {
+      return AppLanguage.urdu;
+    }
+    return AppLanguage.english;
+  }
 
   /// Whether this language utilizes Right-To-Left (RTL) text directionality.
   bool get isRtl => this == AppLanguage.urdu;

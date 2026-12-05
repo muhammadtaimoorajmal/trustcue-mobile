@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
 import 'package:trustcue_mobile/core/theme/app_spacing.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:trustcue_mobile/features/reports/presentation/controllers/history_controller.dart';
 import 'package:trustcue_mobile/features/reports/presentation/widgets/history_filter_bar.dart';
 import 'package:trustcue_mobile/features/reports/presentation/widgets/history_report_card.dart';
@@ -69,7 +70,7 @@ class HistoryScreen extends GetView<HistoryController> {
           }
 
           return AppBar(
-            title: const Text('Saved Reports'),
+            title: Text(trOr('saved_reports', 'Saved Reports')),
             actions: [
               if (controller.summaries.isNotEmpty)
                 IconButton(
@@ -151,7 +152,14 @@ class HistoryScreen extends GetView<HistoryController> {
                                   Semantics(
                                     liveRegion: true,
                                     child: Text(
-                                      '${controller.totalCount.value} saved report(s)',
+                                      trOr(
+                                        'history_count',
+                                        '${controller.totalCount.value} saved report(s)',
+                                        {
+                                          'count':
+                                              '${controller.totalCount.value}',
+                                        },
+                                      ),
                                       style: theme.textTheme.labelMedium
                                           ?.copyWith(
                                             color: theme.hintColor,
@@ -176,7 +184,12 @@ class HistoryScreen extends GetView<HistoryController> {
                                         Icons.filter_alt_off,
                                         size: 16,
                                       ),
-                                      label: const Text('Clear filters'),
+                                      label: Text(
+                                        trOr(
+                                          'history_clear_filters',
+                                          'Clear filters',
+                                        ),
+                                      ),
                                       style: TextButton.styleFrom(
                                         visualDensity: VisualDensity.compact,
                                       ),
@@ -243,7 +256,7 @@ class HistoryScreen extends GetView<HistoryController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'On-device storage',
+                  trOr('history_storage_title', 'On-device storage'),
                   style: theme.textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: theme.colorScheme.primary,
@@ -251,7 +264,10 @@ class HistoryScreen extends GetView<HistoryController> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Saved reports stay on this device. Searching and browsing evaluate locally without network calls.',
+                  trOr(
+                    'history_storage_desc',
+                    'Saved reports stay on this device. Searching and browsing evaluate locally without network calls.',
+                  ),
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -272,7 +288,7 @@ class HistoryScreen extends GetView<HistoryController> {
             Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
             const SizedBox(height: 12),
             Text(
-              'Could not load saved reports',
+              trOr('history_error_title', 'Could not load saved reports'),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -287,7 +303,7 @@ class HistoryScreen extends GetView<HistoryController> {
             ),
             const SizedBox(height: 16),
             AppButton.primary(
-              label: 'Retry',
+              label: trOr('retry', 'Retry'),
               icon: Icons.refresh,
               onPressed: controller.loadInitial,
             ),
@@ -316,7 +332,12 @@ class HistoryScreen extends GetView<HistoryController> {
             ),
             const SizedBox(height: 16),
             Text(
-              hasFilter ? 'No matching reports found' : 'No saved reports yet',
+              hasFilter
+                  ? trOr(
+                      'history_empty_filter_title',
+                      'No matching reports found',
+                    )
+                  : trOr('history_empty_title', 'No saved reports yet'),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -325,8 +346,14 @@ class HistoryScreen extends GetView<HistoryController> {
             const SizedBox(height: 8),
             Text(
               hasFilter
-                  ? 'Try adjusting your search keywords or clear your active filters.'
-                  : 'Reports saved after running an analysis check will appear here.',
+                  ? trOr(
+                      'history_empty_filter_desc',
+                      'Try adjusting your search keywords or clear your active filters.',
+                    )
+                  : trOr(
+                      'history_empty_desc',
+                      'Reports saved after running an analysis check will appear here.',
+                    ),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.hintColor,
               ),
@@ -335,7 +362,10 @@ class HistoryScreen extends GetView<HistoryController> {
             const SizedBox(height: 20),
             if (hasFilter)
               AppButton.secondary(
-                label: 'Clear search filters',
+                label: trOr(
+                  'history_clear_search_filters',
+                  'Clear search filters',
+                ),
                 icon: Icons.clear,
                 onPressed: () {
                   controller.selectedInputSource.value = null;
@@ -345,7 +375,7 @@ class HistoryScreen extends GetView<HistoryController> {
               )
             else
               AppButton.primary(
-                label: 'Start new check',
+                label: trOr('history_start_new_check', 'Start new check'),
                 icon: Icons.add,
                 onPressed: () {
                   Get.offNamed(AppRoutes.home);
@@ -371,7 +401,7 @@ class HistoryScreen extends GetView<HistoryController> {
               child: controller.isLoadingMore.value
                   ? const CircularProgressIndicator()
                   : AppButton.secondary(
-                      label: 'Load more reports',
+                      label: trOr('history_load_more', 'Load more reports'),
                       onPressed: controller.loadMore,
                     ),
             ),
