@@ -1,82 +1,119 @@
 # TrustCue
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Backend Health](https://img.shields.io/badge/Cloud%20API-Live%20on%20Render-brightgreen)](https://trustcue-backend.onrender.com/health)
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="TrustCue · Offline-First Scam Awareness" width="100%">
+</p>
 
-**TrustCue** is an open-source, offline-first, privacy-conscious Android application engineered to help anyone inspect suspicious messages, screenshots, links, and QR codes for scam indicators—without surrendering private conversations or images to automatic cloud uploads.
+<p align="center">
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/frontend-ci.yml"><img alt="Frontend CI" src="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/frontend-ci.yml/badge.svg?branch=frontend"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/backend-ci.yml"><img alt="Backend CI" src="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/backend-ci.yml/badge.svg?branch=backend"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml"><img alt="Database CI" src="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml/badge.svg?branch=database"></a>
+  <a href="https://trustcue-backend.onrender.com/health"><img alt="Live API" src="https://img.shields.io/badge/Live%20API-Render%20%2Fhealth-2ea44f?logo=render&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
+  <img alt="English · اردو" src="https://img.shields.io/badge/UI-English%20%C2%B7%20%D8%A7%D8%B1%D8%AF%D9%88%20RTL-00695C">
+  <img alt="Platform: Android" src="https://img.shields.io/badge/Platform-Android%2024%2B-3DDC84?logo=android&logoColor=white">
+</p>
 
----
-
-## Core Architecture & Live Cloud Services
-
-- **100% Offline-First Core Engine (Flutter / Dart / SQLite):** Runs deterministic local scam heuristics, on-device ML Kit Latin OCR, offline QR/URL inspection, interactive evidence-span highlighting, PII redaction (`LocalSensitiveDataDetector`), bilingual English/Urdu RTL/BiDi UI, and privacy-reviewed `.txt` / `.pdf` report exports with zero required account or network access.
-- **Live Cloud Backend (FastAPI on Render):** [`https://trustcue-backend.onrender.com`](https://trustcue-backend.onrender.com) — serves optional Groq Cloud AI analysis with strict XML untrusted-input framing, UTF-16 exact evidence grounding, `/health` and `/ready` readiness probes, and structured privacy-safe telemetry.
-- **Live Cloud Database & Auth (Supabase PostgreSQL 17.11):** Handles verified GoTrue accounts, password recovery, private `avatars` storage RLS, durable daily AI quota reservations (`ai_quota_reservations`), and opt-in metadata-only cross-device sync (strictly bounded to a 6-key summary allowlist—never raw SMS text or screenshots).
-
----
-
-## Project Progress (Modules 01–78 Verified; Phase 9 Active)
-
-TrustCue follows a bounded 100-module engineering roadmap across three active development branches (`frontend`, `backend`, `database`):
-
-- **Phase 1–6 — Core Client, Local Analysis & PII Redaction (Modules 01–58):**
-  - First-run onboarding (`SharedPreferencesAsync`), 10,000-rune / 40,000-byte text validation, Android Photo Picker preview (20MP / 10MB bounds), offline ML Kit OCR, URL/IP & QR inspection, and `ACTION_SEND` single-item Sharesheet intake.
-  - Strict client-side PII redaction (`LocalSensitiveDataDetector` for Luhn card numbers, OTPs, phone numbers, and emails) enforced prior to any optional upload.
-  - Deterministic 10-rule pure-Dart heuristics engine with uncertainty-preserving synthesis and interactive evidence-span highlighting.
-  - Local SQLite persistence (`trustcue_local.db`), full-text search/filtering, batch ACID deletion, Privacy Center retention automation, bilingual English/Urdu localization, `.txt` / `.pdf` exports, and WCAG 2.1 AA contrast & touch targets.
-- **Release Engineering & Distribution Setup (Modules 47–50):**
-  - R8 code/resource shrinking, 4096-bit RSA APK/AAB release signing (`frontend/scripts/build_release.ps1`), icons, feature graphics, and standalone Privacy Policy & Account Deletion assets.
-- **Phase 7 — Live Cloud Auth, Protected AI & Metadata Sync (Modules 59–69):**
-  - Deployed FastAPI backend on Render (`/health`, `/ready`), privacy-safe telemetry, and durable Supabase quota lifecycle (`00009` & `00010` schema/policies/RPCs live).
-  - Live Supabase Auth signup, deep-link callback verification, password recovery, profile editing, and avatar storage.
-  - Opt-in metadata-only cloud sync (`sync_push_reports`, 6-key JSONB allowlist, deterministic conflict resolution, tombstone precedence, post-purge resurrection fencing, cross-account cursor isolation, and fail-closed DB error handling).
-- **Phase 8 — History Stress, Rule Precision & Data Controls (Modules 70–75, Complete):**
-  - **Module 70:** 1,000+ report SQLite indexing stress tests, History multi-select batch deletion (`isDeleting` mutex), and local XAMPP MariaDB/phpMyAdmin mirror (`trustcue_local`).
-  - **Module 71:** Hardened lexical/structural rule precision (`RewardClaimRule`, `InvestmentReturnRule`, `UrgencyRule` closing `IMG-03`, `IMG-07`, `IMG-10`, and `IMG-15` gaps) and verified privacy-preserving `.txt` / `.pdf` export leasing & sharing.
-  - **Module 72:** Hardened PDF layout wrapping, monospace excerpt typography, and BiDi/extended-Latin normalization across multi-page A4 exports (`PdfExportBuilder`).
-  - **Module 73:** Verified Privacy Center retention automation (`days30`/`days60`/`days90`), guest-scoped startup pruning (`account_id IS NULL`), cache cleanup, and isolated guest wipes.
-  - **Module 74:** Verified permanent account deletion end-to-end across PostgreSQL 16 cascade tests (`profiles`, `ai_usage_quotas`, `ai_quota_reservations`, `synced_reports`), strict post-Admin-delete backend `AppState` cleanup, local SQLite guest preservation & fail-closed abort on upstream `401`/`500`, live `Vivo V2207` modal flow, and `docs/privacy/account_deletion.html` fallback.
-  - **Module 75 (Phase 8 Sign-Off):** Locked down `AndroidManifest.xml` (`allowBackup="false"`, `usesCleartextTraffic="false"`, `backup_rules.xml`, `data_extraction_rules.xml`), wired startup stale-export pruning, and verified non-debuggable `/data/data/` & backup exclusion on `Vivo V2207`.
-- **Phase 9 — Accessibility, Usability, Localization & Design Polish (Modules 76–82, Active):**
-  - **Module 76:** Completed Google TalkBack & widget semantics audit across Home, Input, Analysis, History, Account, and Privacy Center (`Semantics(header: true)`, `Semantics(liveRegion: true)`, labeled selection checkboxes, `Profile avatar` exclusion, non-wrapping Account email layout).
-- **Module 77:** Upgraded `StartupScreen` with a `520 ms` Fade+Scale reveal + reduce-motion-aware `Cupertino` route transitions (`220 ms`) and eliminated all `200%` (`2.0x`) font-scale layout overflows across Education, History, Account, and Privacy screens (`1,170/1,170` tests green; verified on `Vivo V2207`).
-- **Module 78:** Added WCAG AAA (`>= 7.0:1`) light/dark high-contrast themes on `TrustCueApp`, enforced global `48x48dp` minimum button touch targets, and built a Visual Redaction Span Tool (`Redact selection` + highlighted `SelectableText.rich` tokens & span badges; `1,174/1,174` tests green; verified on `Vivo V2207`).
+**TrustCue** is an open-source, offline-first Android app that helps anyone inspect suspicious messages, screenshots, links, and QR codes for scam indicators — without uploading private conversations or images. Every core check runs on the device, no account is required, and results are presented as *indicators, not verdicts*.
 
 ---
 
-## Repository & Four-Branch Structure
+## Screenshots
 
-Development cleanly isolates concerns across four branches on [`muhammadtaimoorajmal/trustcue-mobile`](https://github.com/muhammadtaimoorajmal/trustcue-mobile):
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/home_en.png" width="200" alt="Home screen in English"><br><sub>Home · English</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/home_ur.png" width="200" alt="Home screen in Urdu, right-to-left"><br><sub>Home · اردو RTL</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/language_selector_ur.png" width="200" alt="Language selector in Urdu"><br><sub>Language selector</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/analysis_result_en.png" width="200" alt="Local analysis results"><br><sub>On-device analysis</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/store_assets/screenshots/screen1_home_dashboard.png" width="200" alt="Home dashboard"><br><sub>Home dashboard</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen2_privacy_review.png" width="200" alt="Privacy review before analysis"><br><sub>PII review gate</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen3_analysis_results.png" width="200" alt="Analysis results with evidence"><br><sub>Evidence trail</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen4_evidence_export.png" width="200" alt="Privacy-reviewed export"><br><sub>Report export</sub></td>
+  </tr>
+</table>
 
-| Branch | Directory / Scope | Automated CI |
+---
+
+## Quality at a Glance
+
+| Metric | Result |
+| :--- | :--- |
+| Flutter tests (unit, widget, integration) | **1,191** passing · `flutter analyze` 0 issues · `dart format` clean |
+| Backend tests (FastAPI) | **193** Pytest passing · Ruff clean · OpenAPI 3.1 valid |
+| Database tests | **16** static schema/policy checks + **10** PostgreSQL RLS SQL suites |
+| On-device OCR accuracy | **98.96%** character accuracy (19-image real-world corpus, ML Kit Latin) |
+| Release cold launch | **1,414 ms** (signed release APK on a physical Android phone) |
+| Release artifact | R8-shrunk, v2-signed APK / AAB via `frontend/scripts/build_release.ps1` |
+
+---
+
+## Architecture
+
+| Layer | Technology | Responsibility |
 | :--- | :--- | :--- |
-| **`frontend`** *(active)* | `frontend/`: Flutter client, native Android bridge, local SQLite, widget/unit suites, shared `docs/` | `.github/workflows/frontend-ci.yml` (`dart format`, `flutter analyze`, 1,140+ tests, debug APK) |
-| **`backend`** | `backend/`: FastAPI service, Groq AI grounding, persistent quota store, sync APIs, Render deploy | `.github/workflows/backend-ci.yml` (`ruff check`, OpenAPI 3.1 validation, 192 pytest tests) |
-| **`database`** | `database/`: PostgreSQL migrations (`00001`–`00010`), RLS policies, SQL tests `01`–`10`, MariaDB mirror | `.github/workflows/database-ci.yml` (16 static schema checks + live `postgres:16-alpine` RLS suite) |
-| **`main`** | Reserved pre-integration baseline (`a785db8`) | Unified merge target upon Module 100 completion |
+| **Mobile client** | Flutter · Dart · GetX · SQLite | Text, screenshot (ML Kit OCR), link and QR intake; PII redaction gate; 10-rule local engine; evidence highlighting; history, search and exports; English · اردو RTL UI |
+| **Cloud API** *(optional)* | FastAPI · Python 3.13 · Docker on Render | Consent-gated Cloud AI analysis with exact evidence grounding, daily quotas, profile/avatar, metadata-only sync, account deletion |
+| **Cloud data & auth** *(optional)* | Supabase PostgreSQL 17.11 · GoTrue · Storage | Accounts, RLS-isolated tables, private `avatars` bucket, durable quota reservations, 6-key sync allowlist |
+| **Local mirror** | XAMPP MariaDB · phpMyAdmin | Offline inspection mirror of the cloud schema with synthetic seeds |
+
+```text
+ Android phone (offline-first)                     Optional, consent-gated cloud
+┌──────────────────────────────────┐   HTTPS   ┌───────────────────────┐   ┌────────────────────────────┐
+│ Flutter UI ─► Redaction gate     │ ────────► │ FastAPI on Render     │──►│ Supabase PostgreSQL + Auth │
+│   ─► 10-rule engine ─► Evidence  │  (opt-in) │ /health · /ready · AI │   │ RLS · Storage · Quotas     │
+│   ─► SQLite history & exports    │           └───────────────────────┘   └────────────────────────────┘
+└──────────────────────────────────┘
+```
 
 ---
 
-## Quick Start: Build, Run & Contribute
+## Branches
 
-Anyone can clone, run offline checks, or connect to the cloud backend:
-- **Cloud API Health:** [`https://trustcue-backend.onrender.com/health`](https://trustcue-backend.onrender.com/health) &middot; [`/ready`](https://trustcue-backend.onrender.com/ready)
-- **Android Build (Offline Mode or Cloud Mode):**
-  ```bash
-  git clone -b frontend https://github.com/muhammadtaimoorajmal/trustcue-mobile.git
-  cd trustcue-mobile/frontend
-  flutter pub get
-  flutter run          # Runs 100% locally offline (or pass --dart-define-from-file for Cloud AI/Sync)
-  ```
-- **Build Signed Release APK (Windows PowerShell):**
-  ```powershell
-  cd frontend
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_release.ps1 -Install
-  ```
+| Branch | Contents | CI |
+| :--- | :--- | :--- |
+| [`main`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main) | Integrated release: `frontend/`, `backend/`, `database/`, `docs/` | All three workflows |
+| [`frontend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/frontend) | Flutter client, Android bridge, project docs and evidence | `frontend-ci.yml` — format, analyze, tests, debug APK |
+| [`backend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/backend) | FastAPI service, Dockerfile, `render.yaml` (Render auto-deploy) | `backend-ci.yml` — Ruff, OpenAPI, Pytest |
+| [`database`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/database) | PostgreSQL migrations `00001`–`00010`, RLS policies, SQL suites, MariaDB mirror | `database-ci.yml` — static checks + `postgres:16-alpine` RLS suite |
+
+---
+
+## Quick Start
+
+```bash
+git clone -b frontend https://github.com/muhammadtaimoorajmal/trustcue-mobile.git
+cd trustcue-mobile/frontend
+flutter pub get
+flutter run        # fully offline; pass --dart-define-from-file to enable optional Cloud AI / sync
+```
+
+Signed release build and install (Windows PowerShell):
+
+```powershell
+cd frontend
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_release.ps1 -Install
+```
+
+Cloud API health: [`/health`](https://trustcue-backend.onrender.com/health) · [`/ready`](https://trustcue-backend.onrender.com/ready)
+
+---
+
+## Roadmap Progress (Modules 01–80 verified)
+
+- **Phases 1–6 — Core client, local analysis & PII redaction (01–58):** onboarding, text/screenshot/link/QR intake, ML Kit OCR, 10-rule engine, evidence highlighting, redaction gate, SQLite history, exports.
+- **Phase 7 — Live cloud services (59–69):** Render FastAPI, Supabase Auth/Storage, Cloud AI with grounding, durable quotas, metadata-only sync, purge and account deletion.
+- **Phase 8 — Data controls (70–75):** stress-tested history, rule precision, PDF typography, retention automation, cascade deletion, manifest lockdown.
+- **Phase 9 — Accessibility & polish (76–80, active):** TalkBack, 200% font scale, WCAG AAA high contrast, redaction span tool, English · اردو RTL, profile/avatar reliability and splash polish.
+
+See [CHANGELOG.md](CHANGELOG.md) and the [Completion Register](docs/COMPLETION_REGISTER.md) for module-level evidence.
 
 ---
 
 ## Project Documentation
+- [Changelog](CHANGELOG.md)
 - [Completion Register (Modules 01–100)](docs/COMPLETION_REGISTER.md)
 - [Whole-Project Status Review](docs/reports/PROJECT_STATUS_AFTER_MODULE_65.md)
 - [Module 70 Evidence & Review Gate](docs/evidence/module_70/MODULE_70_EVIDENCE.md)
