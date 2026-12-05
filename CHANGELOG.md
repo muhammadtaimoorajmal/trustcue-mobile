@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 9 closeout: responsive tablet/landscape layouts, native share verification, and an accessibility acceptance matrix.
 - Phase 10: client-side security, KeyStore token resistance, and abuse-resistance audits.
 
+## [1.0.1] - 2026-12-05
+
+### Fixed
+- Version metadata now matches the published release: the Android app reports `1.0.1` (version code 2), and the backend `/health` probe and database tooling package report `1.0.1` instead of the pre-release `0.1.0`.
+
+### Changed
+- Neutral wording for an archived documentation entry in the completion register.
+
 ## [1.0.0] - 2026-12-05
 
 First public release of TrustCue, an open-source, offline-first Android app that helps people inspect suspicious messages, screenshots, links, and QR codes for scam indicators. Results are presented as indicators, never as verdicts.
@@ -60,5 +68,6 @@ First public release of TrustCue, an open-source, offline-first Android app that
 - 16 static database schema/policy tests, plus 10 PostgreSQL RLS SQL suites against a live `postgres:16-alpine` service.
 - Signed release APK cold-launched on a physical Android device in 1,414 ms.
 
-[Unreleased]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/tag/v1.0.0
