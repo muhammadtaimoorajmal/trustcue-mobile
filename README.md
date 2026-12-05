@@ -151,6 +151,7 @@ See the [Privacy Policy](docs/privacy/PRIVACY_POLICY.md) and [Account Deletion](
 
 ## Documentation
 
+- [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Changelog](CHANGELOG.md) · [Completion Register](docs/COMPLETION_REGISTER.md) · [Roadmap](docs/ROADMAP.md)
 - [Architecture](docs/ARCHITECTURE.md) · [Data Contracts](docs/DATA_CONTRACTS.md) · [Design Specification](docs/DESIGN_SPEC.md)
 - [Backend Guide](backend/README.md) · [OpenAPI Contract](backend/contracts/openapi.yaml) · [Database Architecture](database/docs/ARCHITECTURE.md)
