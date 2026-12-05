@@ -122,7 +122,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_release.ps1 -I
 ### 2. FastAPI backend (optional Cloud AI and sync)
 
 ```bash
-python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scriptsctivate
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r backend/requirements-dev.txt
 pytest backend/tests
 uvicorn backend.src.trustcue_backend.main:app --host 127.0.0.1 --port 8000
