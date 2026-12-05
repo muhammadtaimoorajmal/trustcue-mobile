@@ -113,7 +113,7 @@ See [CHANGELOG.md](CHANGELOG.md) and the [Completion Register](docs/COMPLETION_R
 ---
 
 ## Project Documentation
-- [Changelog](CHANGELOG.md)
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Completion Register (Modules 01–100)](docs/COMPLETION_REGISTER.md)
 - [Whole-Project Status Review](docs/reports/PROJECT_STATUS_AFTER_MODULE_65.md)
 - [Module 70 Evidence & Review Gate](docs/evidence/module_70/MODULE_70_EVIDENCE.md)
