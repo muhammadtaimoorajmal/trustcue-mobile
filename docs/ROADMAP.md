@@ -1,5 +1,13 @@
 # TrustCue Revised Roadmap (50 Modules)
 
+> [!NOTE]
+> **Project status: complete — TrustCue v1.0.1 (December 2026).**
+> Development closed after Module 80. Every shipped feature is verified, all four branches are green,
+> `frontend`, `backend` and `database` are merged into `main`, and releases `v1.0.0` and `v1.0.1` are tagged.
+> Modules 81–100 below are kept as the record of the original plan: the integration, release, documentation
+> and quality-gate items were delivered by the v1.0.x release, and the remaining hardening ideas are tracked
+> as optional future work in [ROADMAP.md](ROADMAP.md#future-work-after-v10). No further modules are scheduled.
+
 This roadmap outlines the complete 50-module development plan for TrustCue, replacing the earlier 95-module breakdown. It consolidates closely related tasks while preserving rigorous privacy, deterministic rule, evidence-trail, testing, and Google Play preparation requirements.
 
 ## Overview & Branching Architecture
@@ -207,14 +215,14 @@ To prevent divergent or conflicting project roadmaps across branches:
 
 ### Module 45: Accessibility and Usability Verification
 - **Primary Branch:** `frontend`
-- **Deliverables:** TalkBack / VoiceOver screen-reader audit and semantic hierarchy optimizations, WCAG 2.1 AA mathematical color contrast validation across light and dark themes, 48x48 dp minimum touch target enforcement on all interactive icon buttons (`HistoryFilterBar`, `HistoryReportCard`, `ExportReportSheet`, `AnalysisResultsScreen`), 200% font scaling resilience without overflow (`DeleteConfirmationDialog`, `ExportReportSheet`, `AnalysisResultsScreen`, `SavedReportDetailScreen`, `AccountScreen`), bidirectional token isolation wrapping exact evidence excerpts in `Directionality(textDirection: TextDirection.ltr)`, dedicated accessibility automated regression test suite (`accessibility_review_test.dart`), and comprehensive audit report (`docs/ACCESSIBILITY_REVIEW_MODULE_45.md`).
+- **Deliverables:** TalkBack / VoiceOver screen-reader audit and semantic hierarchy optimizations, WCAG 2.1 AA mathematical color contrast validation across light and dark themes, 48x48 dp minimum touch target enforcement on all interactive icon buttons (`HistoryFilterBar`, `HistoryReportCard`, `ExportReportSheet`, `AnalysisResultsScreen`), 200% font scaling resilience without overflow (`DeleteConfirmationDialog`, `ExportReportSheet`, `AnalysisResultsScreen`, `SavedReportDetailScreen`, `AccountScreen`), bidirectional token isolation wrapping exact evidence excerpts in `Directionality(textDirection: TextDirection.ltr)`, dedicated accessibility automated regression test suite (`accessibility_review_test.dart`), and comprehensive audit report (`docs/reviews/ACCESSIBILITY_REVIEW_MODULE_45.md`).
 - **Dependencies:** Modules 09, 10, 11, 26, 31, 37.
 - **Acceptance Criteria:** WCAG 2.1 AA contrast verified for light and dark themes; 0 semantic clipping or overflow at 200% text scale; 859 automated tests passing with 0 regressions; `flutter analyze --no-pub` clean (0 issues); debug APK built successfully.
 - **Necessary Human Actions:** Manual TalkBack gesture and spoken output walkthrough on physical Android phone.
 
 ### Module 46: End-to-End, Real-Device, Performance, and Storage Verification
 - **Primary Branch:** `frontend` / `backend`
-- **Deliverables:** End-to-end integration and performance verification executed on real physical device (Vivo V2207, `10AC9R1ABF0013A`, Android 14 API 34), dedicated test suite (`module46_e2e_performance_test.dart`), empirical performance benchmarks (app launch: 4,070ms debug JIT; E2E analysis: 933ms; plain text export: 24ms; PDF generation: 666ms; 1,000-report batch insert: 794ms; paginated query: 21ms; substring search: 27ms; 10-rule analysis on 3,800-char text: 28ms), 6 demonstrated defect remediations (dynamic RTL evidence excerpt directionality, startup screen async synchronization, atomic SQLite set-based orphan snapshot pruning, bounded ExportReportSheet layout, ExportController constructor initialization, and PDF script blocking message alignment), comprehensive documentation in `docs/E2E_AND_PERFORMANCE_MODULE_46.md`, 0 unhandled native crashes.
+- **Deliverables:** End-to-end integration and performance verification executed on real physical device (Vivo V2207, `10AC9R1ABF0013A`, Android 14 API 34), dedicated test suite (`module46_e2e_performance_test.dart`), empirical performance benchmarks (app launch: 4,070ms debug JIT; E2E analysis: 933ms; plain text export: 24ms; PDF generation: 666ms; 1,000-report batch insert: 794ms; paginated query: 21ms; substring search: 27ms; 10-rule analysis on 3,800-char text: 28ms), 6 demonstrated defect remediations (dynamic RTL evidence excerpt directionality, startup screen async synchronization, atomic SQLite set-based orphan snapshot pruning, bounded ExportReportSheet layout, ExportController constructor initialization, and PDF script blocking message alignment), comprehensive documentation in `docs/reviews/E2E_AND_PERFORMANCE_MODULE_46.md`, 0 unhandled native crashes.
 - **Dependencies:** Modules 43, 44, 45.
 - **Acceptance Criteria:** App launches under 2.0s on physical device (AOT target); database remains fast with 1,000+ reports (21ms paginated query); 0 unhandled native crashes; 860/860 tests passing with 0 analyzer issues.
 - **Necessary Human Actions:** None (physical device test automated and verified).
@@ -235,14 +243,14 @@ To prevent divergent or conflicting project roadmaps across branches:
 
 ### Module 49: Play Console Listing, Disclosures, and Testing Tracks
 - **Primary Branch:** `frontend`
-- **Deliverables:** Complete Google Play Store listing metadata (`docs/PLAY_STORE_LISTING_MODULE_49.md`), 512x512 app icon, 1024x500 feature graphic, 4 authentic device screenshots (`docs/store_assets/`), code-backed Data Safety matrix (`docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`), standalone responsive HTML Privacy Policy and Account Deletion resource (`docs/privacy/`), and reviewer credentials guide with closed testing plan (`docs/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`).
+- **Deliverables:** Complete Google Play Store listing metadata (`docs/release/PLAY_STORE_LISTING_MODULE_49.md`), 512x512 app icon, 1024x500 feature graphic, 4 authentic device screenshots (`docs/store_assets/`), code-backed Data Safety matrix (`docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`), standalone responsive HTML Privacy Policy and Account Deletion resource (`docs/privacy/`), and reviewer credentials guide with closed testing plan (`docs/release/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`).
 - **Dependencies:** Modules 47, 48.
 - **Acceptance Criteria:** Data safety declarations align strictly with zero-upload local checks, explicit Groq AI transit consent, and opt-in Supabase sync boundaries; store assets meet official 2026 Google Play guidelines; testing track plan and reviewer access structured; human Play Console submission tasks centralized in Owner-Only Action Register.
 - **Necessary Human Actions:** Complete Play Console account registration ($25 fee) and upload assets/AAB (Tasks OWN-01 to OWN-09).
 
 ### Module 50: Final Audit, Approved Main Integration, Release, and Handover
 - **Primary Branch:** `frontend` / `backend` / `database` / `integration` -> `main` (gated)
-- **Deliverable:** Comprehensive final audit report (`docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`), 12-question technical review dossier, unified reviewable candidate monorepo (`integration/candidate-v0.1.0` in `trustcue-integration`), multi-environment test verification (1,015 passing tests), physical device and live hosted probe verifications, release artifact manifest, and Owner-Only Action Register (OWN-00 to OWN-10).
+- **Deliverable:** Comprehensive final audit report (`docs/reviews/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`), 12-question technical review dossier, unified reviewable candidate monorepo (`integration/candidate-v0.1.0` in `trustcue-integration`), multi-environment test verification (1,015 passing tests), physical device and live hosted probe verifications, release artifact manifest, and Owner-Only Action Register (OWN-00 to OWN-10).
 - **Dependencies:** Modules 1–49.
 - **Acceptance Criteria:** All 50 modules audited and reconciled against code and empirical evidence; multi-worktree test suites pass 100% (860 Flutter, 142 backend, 13 database); review candidate monorepo cleanly staged without regressions; release requirements for TrustCue fulfilled; `main` branch merge and Play Store submission held pending human evaluation.
 - **Necessary Human Actions:** Final project presentation and Play Store submission (OWN-00 to OWN-10).
@@ -256,3 +264,15 @@ To prevent divergent or conflicting project roadmaps across branches:
 3. **Explicit Data Boundaries:** Onboarding acknowledgement only confirms understanding of guidance. Remote AI processing requires explicit, per-request informed consent showing what will be sent.
 4. **Evidence Trail:** Every finding links to verifiable excerpt(s) in the original message.
 5. **No Secret Leakage:** Secrets belong solely on the backend; never bundle API keys or sensitive credentials in Flutter client code or Git history.
+
+
+---
+
+## Future work after v1.0
+
+TrustCue is feature-complete at v1.0.1. The following ideas are optional and are not scheduled:
+
+- Tablet, landscape and split-screen layout verification, and single-image share-intent checks on more devices.
+- Extra security exercises: rate-limit stress tests, adversarial prompt-injection fixtures, TLS review and RLS concurrency audits.
+- Per-ABI split APKs and Google Play Console publication using the prepared listing in `docs/release/`.
+- An iOS build (the iOS scaffold exists but is not configured or verified).

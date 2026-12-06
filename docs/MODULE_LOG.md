@@ -1499,7 +1499,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
     - `frontend/test/features/analysis/presentation/controllers/analysis_results_controller_test.dart`: Session boundary save rejection tests.
     - `frontend/test/features/export/data/export_storage_service_test.dart`: Active lease and grace duration tests.
     - `frontend/test/features/export/data/pdf_export_builder_test.dart`: Non-Latin script rejection tests.
-    - `docs/SECURITY_REVIEW_MODULE_44.md`: Dedicated comprehensive report.
+    - `docs/reviews/SECURITY_REVIEW_MODULE_44.md`: Dedicated comprehensive report.
     - `docs/ROADMAP.md`, `docs/PROJECT_STATE.md`, `docs/MODULE_LOG.md`.
 - **Checks Performed:**
   - Database: 13/13 static schema tests PASS (`python database/tests/test_static_schema.py`).
@@ -1552,7 +1552,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - `frontend/lib/features/auth/presentation/controllers/auth_controller.dart`: sync generation propagation and post-purge increment.
   - `frontend/test/features/reports/data/services/report_sync_service_test.dart`: Tombstone generation test.
   - `frontend/test/features/accessibility/accessibility_review_test.dart`: Dedicated unit and widget tests for Module 45.
-  - `docs/ACCESSIBILITY_REVIEW_MODULE_45.md`: Review report.
+  - `docs/reviews/ACCESSIBILITY_REVIEW_MODULE_45.md`: Review report.
   - `docs/ROADMAP.md`, `docs/PROJECT_STATE.md`, `docs/MODULE_LOG.md`.
 - **Checks Performed:**
   - Mobile Automated Tests: 859/859 PASS (`flutter test`), 0 failures, 0 regressions across entire app.
@@ -1598,7 +1598,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - `frontend/lib/features/export/presentation/controllers/export_controller.dart`: Constructor initialization for `reportData`.
   - `frontend/lib/features/export/presentation/widgets/export_report_sheet.dart`: Bounded height `SizedBox(height: maxSheetHeight)` layout.
   - `frontend/test/features/accessibility/accessibility_review_test.dart`: Dynamic excerpt directionality unit and widget tests.
-  - `docs/E2E_AND_PERFORMANCE_MODULE_46.md`: Comprehensive empirical verification report.
+  - `docs/reviews/E2E_AND_PERFORMANCE_MODULE_46.md`: Comprehensive empirical verification report.
   - `docs/ROADMAP.md`, `docs/PROJECT_STATE.md`, `docs/MODULE_LOG.md`.
 - **Checks Performed:**
   - Mobile Automated Tests: 860/860 PASS (`flutter test`), 0 failures, 0 regressions across entire app.
@@ -1621,7 +1621,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   4. Backend Cloud Deployment Configuration: Authored `render.yaml` (Render Blueprint), `Dockerfile` (multi-architecture Debian slim container with non-root `appuser`, urllib `/health` healthcheck, and dynamic `$PORT` binding), `Procfile` (`uvicorn trustcue_backend.main:app --host 0.0.0.0 --port $PORT`), and `.python-version` (`3.13.2`).
   5. Free Tier Constraints & Topology Documentation: Explicitly documented Render 15-minute inactivity spin-down and 50–70s cold start behavior; mobile client `AnalysisApiClient` enforces 20s timeout and non-fatal retryable card while preserving local heuristic results intact; process-local sliding window rate limiting (10 req/min) and single-request user concurrency locks in single-instance free-tier deployment.
   6. Database Migration Manifest (00001–00008): Cataloged SHA-256 checksums, applied status, and preflight/postflight verification queries for sequential rollout of `00007_enforce_sync_opt_in.sql` (`C5B1F4D6...`) and `00008_harden_sync_purge_and_allowlist.sql` (`1835ACC1...`). Verified in PostgreSQL 16 CI (Run `39127268819`). Documented automatic transaction rollback safeguards on execution error and strict forward-repair policy over live reverse-DDL.
-  7. Disaster Recovery & Operations Guide (`docs/DEPLOYMENT_AND_RECOVERY_MODULE_47.md`): Detailed runbooks for cold starts (`AnalysisApiClient` 20s timeout and non-blocking retry preserving local 10-rule heuristics), migration failure recovery, Groq AI provider degradation handling, emergency secret key rotation (Service Role Key, JWT Secret session revocation disclosures, Groq API Key), and redeploy-based feature killswitches (`ENABLE_CLOUD_AI`, `ENABLE_CLOUD_SYNC`).
+  7. Disaster Recovery & Operations Guide (`docs/release/DEPLOYMENT_AND_RECOVERY_MODULE_47.md`): Detailed runbooks for cold starts (`AnalysisApiClient` 20s timeout and non-blocking retry preserving local 10-rule heuristics), migration failure recovery, Groq AI provider degradation handling, emergency secret key rotation (Service Role Key, JWT Secret session revocation disclosures, Groq API Key), and redeploy-based feature killswitches (`ENABLE_CLOUD_AI`, `ENABLE_CLOUD_SYNC`).
 - **Components Created / Updated:**
   - `trustcue-mobile/.github/workflows/frontend-ci.yml`: Flutter GitHub Actions CI workflow (repaired with Java 21 LTS and lockfile pub get).
   - `trustcue-backend/render.yaml`: Render Blueprint service configuration.
@@ -1631,8 +1631,8 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - `trustcue-backend/.github/workflows/backend-ci.yml`: Hardened backend CI pipeline.
   - `trustcue-backend/backend/README.md`: API endpoints status table update.
   - `trustcue-database/.github/workflows/database-ci.yml`: Hardened database CI pipeline.
-  - `trustcue-mobile/docs/DEPLOYMENT_AND_RECOVERY_MODULE_47.md`: Comprehensive deployment, CI, migrations, and disaster recovery runbook.
-  - `trustcue-mobile/docs/E2E_AND_PERFORMANCE_MODULE_46.md`: Reconciled verification register, debug latency labels, and native memory profiling disclosures.
+  - `trustcue-mobile/docs/release/DEPLOYMENT_AND_RECOVERY_MODULE_47.md`: Comprehensive deployment, CI, migrations, and disaster recovery runbook.
+  - `trustcue-mobile/docs/reviews/E2E_AND_PERFORMANCE_MODULE_46.md`: Reconciled verification register, debug latency labels, and native memory profiling disclosures.
   - `trustcue-mobile/README.md`, `trustcue-mobile/docs/ROADMAP.md`, `trustcue-mobile/docs/PROJECT_STATE.md`, `trustcue-mobile/docs/MODULE_LOG.md`.
 - **Checks Performed:**
   - Mobile Automated Tests: 860/860 PASS (`flutter test --no-pub`), 0 failures, 0 regressions across entire app.
@@ -1692,7 +1692,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - `frontend/android/app/src/main/res/drawable/launch_background.xml` & `res/drawable-v21/launch_background.xml`: Branded splash screen drawables.
   - `frontend/android/app/src/main/res/mipmap-{m,h,xh,xxh,xxxh}dpi/ic_launcher.png` & `ic_launcher_round.png`: Raster legacy mipmaps.
   - `.gitignore`, `frontend/.gitignore`: Keystore and key.properties exclusion rules.
-  - `docs/RELEASE_CONFIGURATION_MODULE_48.md`: Comprehensive release engineering and verification report.
+  - `docs/release/RELEASE_CONFIGURATION_MODULE_48.md`: Comprehensive release engineering and verification report.
   - `docs/ROADMAP.md`, `docs/PROJECT_STATE.md`, `docs/MODULE_LOG.md`.
 - **Checks Performed:**
   - Mobile Automated Tests: 860/860 PASS (`flutter test --no-pub`), 0 failures, 0 regressions across entire app.
@@ -1714,29 +1714,29 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - Author a standalone, responsive HTML Privacy Policy and an in-app + web URL compliant Account Deletion resource (`docs/privacy/`).
   - Establish a comprehensive App Access and Testing Track Strategy separating guest access (zero credentials needed) from authenticated reviewer test account instructions, designing a 12–20 tester / 14-day Closed Testing plan, and compiling a centralized Owner-Only Action Register (OWN-01 to OWN-09).
 - **Deliverables & Remediations:**
-  1. Store Listing Specification (`docs/PLAY_STORE_LISTING_MODULE_49.md`): Title: `TrustCue - Scam Awareness` (26/30 chars); Short Description: `Explain scam indicators and verify digital messages with private local checks.` (78/80 chars); Full Description: 2,940/4,000 chars; Category & tags (`Tools` / `Education`); Release notes; and official 2026 Google Play Policy citations.
+  1. Store Listing Specification (`docs/release/PLAY_STORE_LISTING_MODULE_49.md`): Title: `TrustCue - Scam Awareness` (26/30 chars); Short Description: `Explain scam indicators and verify digital messages with private local checks.` (78/80 chars); Full Description: 2,940/4,000 chars; Category & tags (`Tools` / `Education`); Release notes; and official 2026 Google Play Policy citations.
   2. Store Graphic Assets (`docs/store_assets/`):
      - `icon_512.png`: 512x512 32-bit RGBA PNG, brand Deep Navy, Dark Teal shield, Light Teal accents, verification cue, Caution Amber dot.
      - `feature_graphic_1024x500.png`: 1024x500 24-bit RGB PNG (no alpha), centered within 800x400 safe area, zero promotional or pricing terms.
      - `screenshots/`: 4 authentic 1080x1920 (9:16 portrait) PNG screenshots captured on physical Vivo V2207 Android 14 running release build with synthetic data (Home Dashboard, Sensitive Data Redaction, Grounded Evidence Spans, Privacy-Reviewed Export).
-  3. Data Safety Section & Code-Backed Matrix (`docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`): Detailed data practices distinguishing pure-local processing (zero collection in guest mode) from consented Groq AI transit (ephemeral transit collection for scam analysis, up to 30-day provider diagnostic retention) and opt-in Supabase sync (metadata-only, zero message text or evidence spans). Formatted exact Play Console questionnaire declarations.
+  3. Data Safety Section & Code-Backed Matrix (`docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`): Detailed data practices distinguishing pure-local processing (zero collection in guest mode) from consented Groq AI transit (ephemeral transit collection for scam analysis, up to 30-day provider diagnostic retention) and opt-in Supabase sync (metadata-only, zero message text or evidence spans). Formatted exact Play Console questionnaire declarations.
   4. Privacy Policy & Web Resources (`docs/privacy/`):
      - `PRIVACY_POLICY.md` & `privacy_policy.html`: Complete, formal responsive HTML page detailing data collection, on-device heuristics, user rights, Groq AI processing, Supabase sync boundaries, and security measures.
      - `ACCOUNT_DELETION.md` & `account_deletion.html`: Satisfies Google Play required in-app direct deletion and external web deletion request pathway.
-  5. App Access & Testing Plan (`docs/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`): Reviewer app access instructions clarifying that all core features operate without credentials in guest mode; pre-configured test account setup instructions (`play-reviewer@trustcue.internal`); 12–20 tester / 14-day Closed Testing track plan; and Centralized Owner-Only Action Register (OWN-01 to OWN-09) explicitly identifying human tasks.
+  5. App Access & Testing Plan (`docs/release/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`): Reviewer app access instructions clarifying that all core features operate without credentials in guest mode; pre-configured test account setup instructions (`play-reviewer@trustcue.internal`); 12–20 tester / 14-day Closed Testing track plan; and Centralized Owner-Only Action Register (OWN-01 to OWN-09) explicitly identifying human tasks.
 - **Components Created / Updated:**
-  - `docs/PLAY_STORE_LISTING_MODULE_49.md`: Complete store listing specification.
-  - `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`: Code-backed Data Safety matrix and Play Console questionnaire mapping.
+  - `docs/release/PLAY_STORE_LISTING_MODULE_49.md`: Complete store listing specification.
+  - `docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`: Code-backed Data Safety matrix and Play Console questionnaire mapping.
   - `docs/privacy/PRIVACY_POLICY.md` & `docs/privacy/privacy_policy.html`: Responsive HTML and Markdown Privacy Policy.
   - `docs/privacy/ACCOUNT_DELETION.md` & `docs/privacy/account_deletion.html`: Compliant two-pathway Account Deletion resource.
-  - `docs/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`: App access guide, closed testing strategy, and owner action register.
+  - `docs/release/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`: App access guide, closed testing strategy, and owner action register.
   - `docs/store_assets/icon_512.png`: 512x512 high-resolution store icon.
   - `docs/store_assets/feature_graphic_1024x500.png`: 1024x500 store feature graphic.
   - `docs/store_assets/screenshots/screen1_home_dashboard.png`: Home dashboard authentic screenshot.
   - `docs/store_assets/screenshots/screen2_privacy_review.png`: PII redaction authentic screenshot.
   - `docs/store_assets/screenshots/screen3_analysis_results.png`: Evidence trail authentic screenshot.
   - `docs/store_assets/screenshots/screen4_evidence_export.png`: Privacy export sheet authentic screenshot.
-  - `docs/RELEASE_CONFIGURATION_MODULE_48.md`: Reconciled apksigner v2 scheme, fresh install finding, and on-device functional test evidence.
+  - `docs/release/RELEASE_CONFIGURATION_MODULE_48.md`: Reconciled apksigner v2 scheme, fresh install finding, and on-device functional test evidence.
   - `README.md`, `docs/PROJECT_STATE.md`, `docs/ROADMAP.md`, `docs/MODULE_LOG.md`.
 - **Checks Performed:**
   - Mobile Automated Tests: 860/860 PASS (`flutter test --no-pub`), 0 failures, 0 regressions.
@@ -1762,7 +1762,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - Author a defense dossier featuring 12 in-depth technical review questions and answers with code citations.
   - Maintain release engineering boundaries: DO NOT merge into `main`, publish a public release tag, or submit to Google Play Console prior to owner review and final evaluation.
 - **Deliverables & Remediations:**
-  1. Authoritative Audit & Handover Dossier (`docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`):
+  1. Authoritative Audit & Handover Dossier (`docs/reviews/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`):
      - Complete 50-Module Granular Acceptance Register.
      - Empirical audit resolutions (character counts, TLS 1.3, KeyStore vs SQLite, deletion form, auto-confirm reviewer, OpenSSL PBKDF2).
      - End-to-end Mermaid architectural and data flow diagrams.
@@ -1781,7 +1781,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
      - Updated `PRIVACY_POLICY.md` and `account_deletion.html` with interactive deletion request form and 7-day fulfillment SLA.
      - Updated `APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md` with auto-confirm reviewer account instructions.
      - Updated `RELEASE_CONFIGURATION_MODULE_48.md` with verified OpenSSL PBKDF2 keystore backup command.
-     - Authored `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` detailing comprehensive fixture acceptance across 26 text scenarios, 6 benign counterexamples, 57 links, 19 screenshots, and 9 QR codes.
+     - Authored `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` detailing comprehensive fixture acceptance across 26 text scenarios, 6 benign counterexamples, 57 links, 19 screenshots, and 9 QR codes.
      - Enhanced 5 local warning rules (`UrgencyRule`, `AccountThreatRule`, `PaymentRequestRule`, `RewardClaimRule`, `JobOfferRule`) with generalized patterns, verified by `frontend/test/fixtures/acceptance_fixtures_test.dart`.
 - **Verification & Test Results:**
   - Integrated Codebase Test Total: **1,025 automated tests passing with 100% pass rate**.
@@ -1832,7 +1832,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
 
 ## Module 52: Physical Screenshot Intake, OCR Fidelity, and Evidence Reconciliation
 - **Scope & Objectives:**
-  - Reconcile contradictory historical claims in `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` and `docs/COMPLETION_REGISTER.md`.
+  - Reconcile contradictory historical claims in `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` and `docs/COMPLETION_REGISTER.md`.
   - Disclose that historical Module 50 Section 7 table used placeholder filenames and that only `IMG-02` (340ms) was executed live on physical device in Module 50.
   - Reclassify unexecuted QR rows (`QR-02` through `QR-09`) as UNVERIFIED / NOT TESTED (assigned to Module 53).
   - Clarify client binary secret-check scope (public Supabase anon key/URL intentionally bundled; privileged service-role keys, Groq API keys, and keystore passwords verified absent).
@@ -1866,7 +1866,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
 - **Deliverables:**
   - Automated test suite `frontend/test/fixtures/screenshot_ocr_acceptance_test.dart` (24 tests).
   - Evidence dossier `docs/evidence/module_52/OCR_FIDELITY_AND_EVIDENCE_RECONCILIATION.md`.
-  - Reconciled `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` (Sections 7, 7A, 7B, 8, 11).
+  - Reconciled `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` (Sections 7, 7A, 7B, 8, 11).
   - Updated `docs/COMPLETION_REGISTER.md` (Table 2 statuses, secret scope, carried-forward cloud errors).
   - Updated `docs/MODULE_LOG.md`.
 - **Status:** Complete on `frontend`. Four branches strictly preserved; `main` untouched at `a785db8`. Prepared for owner review. Ready for Module 53 (QR Corpus Verification).
@@ -1881,7 +1881,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
   - Enforce and verify the zero auto-open invariant (no destination is visited or opened automatically without explicit two-step user confirmation).
   - Execute supplementary check set: photo picker cancellation, non-QR image, unreadable/damaged QR, ordinary non-URL text, dangerous URI schemes (`javascript:`, `data:`, `file:`, `intent:`, `upi:`, `bitcoin:`, `wifi:`, `vcard:`), and selecting a second image after the first.
   - Implement Layer 1 automated acceptance test suite `frontend/test/fixtures/qr_acceptance_test.dart` (15 tests).
-  - Update `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` (Section 8) and `docs/COMPLETION_REGISTER.md` (F-10 status and Phase 6/7 continuation roadmap prioritizing Module 54 live Cloud AI verification).
+  - Update `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` (Section 8) and `docs/COMPLETION_REGISTER.md` (F-10 status and Phase 6/7 continuation roadmap prioritizing Module 54 live Cloud AI verification).
 - **Branch:** `frontend`
 - **Checks Performed:**
   - `dart format frontend/test/fixtures/qr_acceptance_test.dart` (Clean).
@@ -1903,7 +1903,7 @@ This log tracks the progress of TrustCue's implementation across approximately 1
 - **Deliverables:**
   - Automated test suite `frontend/test/fixtures/qr_acceptance_test.dart` (15 tests).
   - Evidence dossier `docs/evidence/module_53/QR_INTAKE_AND_DECODING_EVIDENCE.md`.
-  - Reconciled `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` (Section 8).
+  - Reconciled `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` (Section 8).
   - Updated `docs/COMPLETION_REGISTER.md` (F-10 status updated to PASS / PARTIALLY VERIFIED, Continuation Roadmap updated to prioritize Module 54 Live Cloud AI).
   - Updated `docs/MODULE_LOG.md`.
 - **Status:** Complete on `frontend`. Four branches strictly preserved; `main` untouched at `a785db8`. Prepared for owner review. Ready for Module 54 (Live Cloud AI End-to-End Verification).
@@ -2032,7 +2032,7 @@ eturn,
   - docs/evidence/module_56/dump_case1_ordinary.xml through dump_case8_offline.xml (8 XMLs)
   - Updated docs/COMPLETION_REGISTER.md
   - Updated docs/MODULE_LOG.md
-  - Updated docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md
+  - Updated docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md
 - **Status:** Complete on rontend. Four branches strictly preserved; main untouched at 785db8. Prepared for owner review. Ready for Module 57 (Edge-Case Text Intake & Native Hardware Intake Testing).
 ## Module 57: Edge-Case Text Intake and Native Hardware Intake Verification
 - **Scope & Objectives:**
@@ -2067,7 +2067,7 @@ eturn,
   - 82 hardware screenshots and UI hierarchy dumps in `docs/evidence/module_57/`
   - Updated `docs/COMPLETION_REGISTER.md`
   - Updated `docs/MODULE_LOG.md`
-  - Updated `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`
+  - Updated `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`
 - **Status:** Complete on `frontend`. Four branches strictly preserved; `main` untouched at `a785db8`. Prepared for owner review. Ready for Module 58 (PII Redaction Pipeline Hardening & Phase 6 Sign-Off).
 
 ## Module 58: PII Redaction Pipeline Hardening and Phase 6 Closeout

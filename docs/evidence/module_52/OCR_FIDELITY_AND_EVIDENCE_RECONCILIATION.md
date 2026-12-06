@@ -21,7 +21,7 @@ Module 52 establishes empirical verification for TrustCue's on-device screenshot
 
 ### 1.1 Specific Evidence Corrections Reconciled
 1. **Module 50 Placeholder Matrix Reconciled:**
-   - The original Section 7 of `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` listed placeholder filenames (`images (1).jpg` through `images (18).jpg`) and generic bank/courier scenarios.
+   - The original Section 7 of `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md` listed placeholder filenames (`images (1).jpg` through `images (18).jpg`) and generic bank/courier scenarios.
    - Historical audit confirms that in Module 50, only `IMG-02` (340ms latency) had live UI execution evidence on the physical device. The remaining rows had been staged to device storage but not systematically run through the vision engine.
    - In Module 52, the true 19-fixture corpus in `Testing Data\Scam Messages Images\` was inventoried and systematically verified across both automated CER test suites and physical UI execution on the Vivo V2207.
 2. **QR Code Verification Scope Clarification:**
