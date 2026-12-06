@@ -1,4 +1,8 @@
-# TrustCue Database Schema & Migration Repository
+<p align="center"><img src="https://raw.githubusercontent.com/muhammadtaimoorajmal/trustcue-mobile/main/docs/assets/banner.svg" alt="TrustCue · Offline-First Scam Awareness" width="100%"></p>
+
+# TrustCue Database
+
+<p align="center"><b>PostgreSQL migrations, row-level security policies and SQL test suites for TrustCue.</b><br><a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main">Overview</a> · <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/frontend">Android app</a> · <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/backend">Backend API</a> · <b>Database</b></p>
 
 [![Database CI](https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml/badge.svg?branch=database)](https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml)
 [![PostgreSQL 16/17 RLS](https://img.shields.io/badge/PostgreSQL%2016%2F17-RLS%20enforced-336791?logo=postgresql&logoColor=white)](database/docs/ARCHITECTURE.md)
