@@ -5,7 +5,12 @@ All notable changes to TrustCue are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.2] - 2026-12-06
+
+### Fixed
+- Urdu now covers every screen: 347 previously hard-coded labels on the results, link and QR, screenshot, privacy, history, export, sharing and account screens are translated.
+- Removed the duplicate Language entry from the Home overflow menu; the app bar Language button remains.
+- The link inspector no longer shows a green check for openable links. It now says the link was inspected, not opened, and should only be opened if the sender is trusted.
 
 ### Changed
 - Project documentation reorganised: review documents moved to `docs/reviews/`, release documents to `docs/release/`, and developer checks to `docs/DEVELOPMENT.md`.

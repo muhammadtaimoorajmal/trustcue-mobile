@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:trustcue_mobile/core/theme/app_spacing.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
@@ -79,14 +80,20 @@ class UploadConsentDialog extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Upload text for AI review',
+                          trOr(
+                            'ui_upload_text_for_ai_review_f8d1e0',
+                            'Upload text for AI review',
+                          ),
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Optional cloud-assisted evaluation',
+                          trOr(
+                            'ui_optional_cloud_assisted_evaluation_72307d',
+                            'Optional cloud-assisted evaluation',
+                          ),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.hintColor,
                           ),
@@ -118,21 +125,30 @@ class UploadConsentDialog extends StatelessWidget {
                             _buildDisclosureRow(
                               theme,
                               icon: Icons.lock_outline,
-                              title: 'Destination & Transit',
+                              title: trOr(
+                                'ui_destination_transit_d10254',
+                                'Destination & Transit',
+                              ),
                               description: 'Text is sent over HTTPS to the TrustCue backend, which forwards it to Groq Cloud LPUs.',
                             ),
                             const SizedBox(height: 8),
                             _buildDisclosureRow(
                               theme,
                               icon: Icons.memory_outlined,
-                              title: 'Ephemeral Processing',
+                              title: trOr(
+                                'ui_ephemeral_processing_8795b2',
+                                'Ephemeral Processing',
+                              ),
                               description: 'Processed solely to analyze indicators. Not used for AI training; transient diagnostic logs may be held up to 30 days by Groq for reliability.',
                             ),
                             const SizedBox(height: 8),
                             _buildDisclosureRow(
                               theme,
                               icon: Icons.privacy_tip_outlined,
-                              title: 'No Images Uploaded',
+                              title: trOr(
+                                'ui_no_images_uploaded_de1818',
+                                'No Images Uploaded',
+                              ),
                               description: 'Only the text shown below is uploaded. Screenshots, images, and device details stay on your phone.',
                             ),
                           ],
@@ -145,7 +161,10 @@ class UploadConsentDialog extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              'Text to be transmitted:',
+                              trOr(
+                                'ui_text_to_be_transmitted_775689',
+                                'Text to be transmitted:',
+                              ),
                               style: theme.textTheme.labelMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -197,14 +216,17 @@ class UploadConsentDialog extends StatelessWidget {
                 children: [
                   Expanded(
                     child: AppButton.secondary(
-                      label: 'Keep on-device only',
+                      label: trOr(
+                        'ui_keep_on_device_only_4737ce',
+                        'Keep on-device only',
+                      ),
                       onPressed: () => Navigator.of(context).pop(null),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: AppButton.primary(
-                      label: 'Agree & send',
+                      label: trOr('ui_agree_send_c2b4fe', 'Agree & send'),
                       icon: Icons.arrow_forward,
                       onPressed: () {
                         final consent = UploadConsent.affirmative(

@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
@@ -16,7 +17,9 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Update password')),
+      appBar: AppBar(
+        title: Text(trOr('ui_update_password_350c35', 'Update password')),
+      ),
       body: AppPageBody(
         child: SingleChildScrollView(
           child: Obx(() {
@@ -43,20 +46,23 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
         ),
         const SizedBox(height: 16),
         Text(
-          'Password updated',
+          trOr('ui_password_updated_1de6d0', 'Password updated'),
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall,
         ),
         const SizedBox(height: 12),
         AppCard(
           child: Text(
-            'Your password has been changed successfully. You can now use your new credentials to sign in.',
+            trOr(
+              'ui_your_password_has_been_changed_successfu_f4ac67',
+              'Your password has been changed successfully. You can now use your new credentials to sign in.',
+            ),
             style: theme.textTheme.bodyMedium,
           ),
         ),
         const SizedBox(height: AppSpacing.pagePaddingLarge),
         AppButton.primary(
-          label: 'Continue to sign in',
+          label: trOr('ui_continue_to_sign_in_c02a5a', 'Continue to sign in'),
           onPressed: () => Get.offAllNamed(AppRoutes.authLogin),
         ),
       ],
@@ -67,10 +73,16 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Choose a new password', style: theme.textTheme.headlineSmall),
+        Text(
+          trOr('ui_choose_a_new_password_3f657f', 'Choose a new password'),
+          style: theme.textTheme.headlineSmall,
+        ),
         const SizedBox(height: 8),
         Text(
-          'Enter a new password for your account.',
+          trOr(
+            'ui_enter_a_new_password_for_your_c7aff1',
+            'Enter a new password for your account.',
+          ),
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.pagePaddingLarge),
@@ -99,9 +111,12 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
         }),
         Obx(
           () => AppTextField(
-            label: 'New password',
+            label: trOr('ui_new_password_d850ee', 'New password'),
             hint: 'At least 6 characters',
-            helperText: 'Minimum 6 characters',
+            helperText: trOr(
+              'ui_minimum_6_characters_925c18',
+              'Minimum 6 characters',
+            ),
             controller: controller.newPasswordController,
             obscureText: !controller.isPasswordVisible.value,
             autofillHints: const [AutofillHints.newPassword],
@@ -122,7 +137,10 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
         const SizedBox(height: AppSpacing.pagePaddingMedium),
         Obx(
           () => AppTextField(
-            label: 'Confirm new password',
+            label: trOr(
+              'ui_confirm_new_password_f85039',
+              'Confirm new password',
+            ),
             controller: controller.confirmPasswordController,
             obscureText: !controller.isConfirmVisible.value,
             autofillHints: const [AutofillHints.newPassword],
@@ -144,7 +162,7 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
         const SizedBox(height: AppSpacing.pagePaddingLarge),
         Obx(
           () => AppButton.primary(
-            label: 'Save new password',
+            label: trOr('ui_save_new_password_2a76cb', 'Save new password'),
             isLoading: controller.isSubmitting.value,
             onPressed: controller.isSubmitting.value
                 ? null
@@ -155,7 +173,12 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
         Center(
           child: TextButton(
             onPressed: () => Get.offAllNamed(AppRoutes.home),
-            child: const Text('Cancel and return to home'),
+            child: Text(
+              trOr(
+                'ui_cancel_and_return_to_home_43e0d8',
+                'Cancel and return to home',
+              ),
+            ),
           ),
         ),
       ],

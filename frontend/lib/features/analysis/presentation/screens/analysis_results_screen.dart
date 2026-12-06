@@ -44,7 +44,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
         title: Text(trOr('analysis_results_title', 'Analysis results')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          tooltip: 'Return to review',
+          tooltip: trOr('ui_return_to_review_b40dd8', 'Return to review'),
           onPressed: controller.returnToReview,
         ),
         actions: [
@@ -100,19 +100,28 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Semantics(
-                label: 'Running local scam indicator checks on this device',
+                label: trOr(
+                  'ui_running_local_scam_indicator_checks_on_ed5809',
+                  'Running local scam indicator checks on this device',
+                ),
                 child: const CircularProgressIndicator(),
               ),
               const SizedBox(height: AppSpacing.pagePaddingSmall),
               Text(
-                'Analyzing on this device...',
+                trOr(
+                  'ui_analyzing_on_this_device_3f9d8a',
+                  'Analyzing on this device...',
+                ),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Evaluating text using on-device rules.\nNothing is being uploaded to any server or network.',
+                trOr(
+                  'ui_evaluating_text_using_on_device_rules_591075',
+                  'Evaluating text using on-device rules.\nNothing is being uploaded to any server or network.',
+                ),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.hintColor,
@@ -144,7 +153,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'We couldn’t complete this check',
+                      trOr(
+                        'ui_we_couldn_t_complete_this_check_6ad95d',
+                        'We couldn’t complete this check',
+                      ),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: theme.colorScheme.error,
@@ -163,7 +175,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                 children: [
                   Expanded(
                     child: AppButton.secondary(
-                      label: 'Return to review',
+                      label: trOr(
+                        'ui_return_to_review_b40dd8',
+                        'Return to review',
+                      ),
                       onPressed: controller.returnToReview,
                     ),
                   ),
@@ -171,7 +186,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: AppButton.primary(
-                        label: 'Retry',
+                        label: trOr('ui_retry_9f5cd8', 'Retry'),
                         onPressed: controller.retryAnalysis,
                       ),
                     ),
@@ -375,7 +390,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'These checks found no matching warning signs. This does not verify the sender or guarantee that the message or link is safe.',
+                        trOr(
+                          'ui_these_checks_found_no_matching_warning_688939',
+                          'These checks found no matching warning signs. This does not verify the sender or guarantee that the message or link is safe.',
+                        ),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.hintColor,
                           height: 1.35,
@@ -412,7 +430,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'What was checked & scope',
+                  trOr(
+                    'ui_what_was_checked_scope_c80c19',
+                    'What was checked & scope',
+                  ),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -426,22 +447,37 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
           _buildCheckItem(
             theme: theme,
             icon: Icons.phonelink_lock_outlined,
-            title: 'On-device checks',
-            subtitle: 'Evaluated 10 local heuristic rules entirely on this device without sending data anywhere.',
+            title: trOr('ui_on_device_checks_4b89c9', 'On-device checks'),
+            subtitle: trOr(
+              'ui_evaluated_10_local_heuristic_rules_entir_3bd719',
+              'Evaluated 10 local heuristic rules entirely on this device without sending data anywhere.',
+            ),
           ),
           const SizedBox(height: 6),
           _buildCheckItem(
             theme: theme,
             icon: Icons.link_outlined,
-            title: 'Offline URL inspection',
-            subtitle: 'Analyzed web address structure offline; the destination website was not visited or verified.',
+            title: trOr(
+              'ui_offline_url_inspection_f5123e',
+              'Offline URL inspection',
+            ),
+            subtitle: trOr(
+              'ui_analyzed_web_address_structure_offline_t_f8866c',
+              'Analyzed web address structure offline; the destination website was not visited or verified.',
+            ),
           ),
           const SizedBox(height: 6),
           _buildCheckItem(
             theme: theme,
             icon: Icons.translate_outlined,
-            title: 'Language & text boundaries',
-            subtitle: 'Rules evaluate English message patterns; text extraction covers Latin script.',
+            title: trOr(
+              'ui_language_text_boundaries_3666c0',
+              'Language & text boundaries',
+            ),
+            subtitle: trOr(
+              'ui_rules_evaluate_english_message_patterns__ec6237',
+              'Rules evaluate English message patterns; text extraction covers Latin script.',
+            ),
           ),
           const SizedBox(height: 6),
           Obx(() {
@@ -605,7 +641,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'No scam indicator findings were generated for this text.',
+                trOr(
+                  'ui_no_scam_indicator_findings_were_generate_7d106a',
+                  'No scam indicator findings were generated for this text.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
             ),
@@ -627,7 +666,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Evidence trail',
+                trOr('ui_evidence_trail_56fb17', 'Evidence trail'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -703,7 +742,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'What was observed:',
+                    trOr('ui_what_was_observed_e4267e', 'What was observed:'),
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -711,7 +750,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                   Text(edu.whatObserved, style: theme.textTheme.bodySmall),
                   const SizedBox(height: 6),
                   Text(
-                    'Why it deserves attention:',
+                    trOr(
+                      'ui_why_it_deserves_attention_275eaf',
+                      'Why it deserves attention:',
+                    ),
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -719,7 +761,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                   Text(edu.whyAttention, style: theme.textTheme.bodySmall),
                   const SizedBox(height: 6),
                   Text(
-                    'What this check cannot establish:',
+                    trOr(
+                      'ui_what_this_check_cannot_establish_3af42d',
+                      'What this check cannot establish:',
+                    ),
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -730,7 +775,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Independent verification step:',
+                    trOr(
+                      'ui_independent_verification_step_248b5e',
+                      'Independent verification step:',
+                    ),
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -750,7 +798,12 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
               children: [
                 TextButton.icon(
                   icon: const Icon(Icons.school_outlined, size: 16),
-                  label: const Text('Learn more & practice'),
+                  label: Text(
+                    trOr(
+                      'ui_learn_more_practice_d35dad',
+                      'Learn more & practice',
+                    ),
+                  ),
                   onPressed: () {
                     Get.toNamed(
                       AppRoutes.educationTopic,
@@ -760,7 +813,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.thumb_up_alt_outlined, size: 16),
-                  tooltip: 'Was this explanation helpful?',
+                  tooltip: trOr(
+                    'ui_was_this_explanation_helpful_2b08e5',
+                    'Was this explanation helpful?',
+                  ),
                   constraints: const BoxConstraints(
                     minWidth: 40,
                     minHeight: 40,
@@ -807,7 +863,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Suggested next steps',
+                trOr('ui_suggested_next_steps_f3f01b', 'Suggested next steps'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -884,7 +940,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
-                      'If already acted',
+                      trOr('ui_if_already_acted_6ad91d', 'If already acted'),
                       style: theme.textTheme.labelSmall?.copyWith(
                         fontStyle: FontStyle.italic,
                       ),
@@ -962,14 +1018,20 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Optional Cloud AI analysis',
+                      trOr(
+                        'ui_optional_cloud_ai_analysis_435517',
+                        'Optional Cloud AI analysis',
+                      ),
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Secondary pattern evaluation via Groq Cloud',
+                      trOr(
+                        'ui_secondary_pattern_evaluation_via_groq_cl_44e527',
+                        'Secondary pattern evaluation via Groq Cloud',
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.hintColor,
                       ),
@@ -981,7 +1043,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
           ),
           const SizedBox(height: 12),
           Text(
-            'Request an AI-assisted evaluation powered by high-speed Groq LPUs. Groq checks for subtle linguistic indicators, pretexting, and social engineering cues.',
+            trOr(
+              'ui_request_an_ai_assisted_evaluation_powere_db4e90',
+              'Request an AI-assisted evaluation powered by high-speed Groq LPUs. Groq checks for subtle linguistic indicators, pretexting, and social engineering cues.',
+            ),
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 8),
@@ -1002,7 +1067,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Requires explicit affirmative upload consent. Only your reviewed text is sent over TLS; original images and device data are never uploaded.',
+                    trOr(
+                      'ui_requires_explicit_affirmative_upload_con_d6fa61',
+                      'Requires explicit affirmative upload consent. Only your reviewed text is sent over TLS; original images and device data are never uploaded.',
+                    ),
                     style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
                   ),
                 ),
@@ -1011,7 +1079,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
           ),
           const SizedBox(height: 12),
           AppButton.primary(
-            label: 'Ask Cloud AI',
+            label: trOr('ui_ask_cloud_ai_75c3d6', 'Ask Cloud AI'),
             icon: Icons.auto_awesome,
             onPressed: () => controller.requestAiAnalysis(context),
           ),
@@ -1027,19 +1095,28 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
         child: Column(
           children: [
             Semantics(
-              label: 'Requesting cloud AI analysis from TrustCue backend',
+              label: trOr(
+                'ui_requesting_cloud_ai_analysis_from_trustc_653fdb',
+                'Requesting cloud AI analysis from TrustCue backend',
+              ),
               child: const CircularProgressIndicator(),
             ),
             const SizedBox(height: 12),
             Text(
-              'Analyzing with Cloud AI...',
+              trOr(
+                'ui_analyzing_with_cloud_ai_e49219',
+                'Analyzing with Cloud AI...',
+              ),
               style: theme.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 6),
             Text(
-              'Securely transmitting reviewed text to Groq Cloud LPUs.\nYour on-device local results above remain active.',
+              trOr(
+                'ui_securely_transmitting_reviewed_text_to_g_b93e28',
+                'Securely transmitting reviewed text to Groq Cloud LPUs.\nYour on-device local results above remain active.',
+              ),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.hintColor,
@@ -1066,7 +1143,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Cloud AI analysis unavailable',
+                  trOr(
+                    'ui_cloud_ai_analysis_unavailable_249a4c',
+                    'Cloud AI analysis unavailable',
+                  ),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: theme.colorScheme.error,
@@ -1107,7 +1187,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Your local on-device analysis above is complete and unaffected.',
+                    trOr(
+                      'ui_your_local_on_device_analysis_above_1f8190',
+                      'Your local on-device analysis above is complete and unaffected.',
+                    ),
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -1121,14 +1204,14 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
             children: [
               Expanded(
                 child: AppButton.secondary(
-                  label: 'Dismiss',
+                  label: trOr('ui_dismiss_70afe9', 'Dismiss'),
                   onPressed: controller.invalidateConsent,
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: AppButton.primary(
-                  label: 'Retry AI review',
+                  label: trOr('ui_retry_ai_review_7aeeab', 'Retry AI review'),
                   onPressed: () => controller.retryAiAnalysis(context),
                 ),
               ),
@@ -1170,7 +1253,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
-                      '[AI-Assisted: Groq]',
+                      trOr('ui_ai_assisted_groq_29a989', '[AI-Assisted: Groq]'),
                       style: theme.textTheme.labelSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: theme.colorScheme.onTertiaryContainer,
@@ -1191,7 +1274,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Non-guarantee disclosure: AI assistance identifies potential patterns and explanations. It does not provide absolute fraud scores, guarantee safety, or verify sender legitimacy.',
+                trOr(
+                  'ui_non_guarantee_disclosure_ai_assistance_i_d45867',
+                  'Non-guarantee disclosure: AI assistance identifies potential patterns and explanations. It does not provide absolute fraud scores, guarantee safety, or verify sender legitimacy.',
+                ),
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontStyle: FontStyle.italic,
                   color: theme.hintColor,
@@ -1217,7 +1303,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'AI pattern summary',
+                      trOr(
+                        'ui_ai_pattern_summary_3faa7a',
+                        'AI pattern summary',
+                      ),
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -1230,7 +1319,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
               if (report.uncertaintyNotes.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Text(
-                  'Model uncertainty & limitations:',
+                  trOr(
+                    'ui_model_uncertainty_limitations_056103',
+                    'Model uncertainty & limitations:',
+                  ),
                   style: theme.textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -1301,7 +1393,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'No additional scam indicators were identified by cloud AI. (Not proof of safety).',
+                    trOr(
+                      'ui_no_additional_scam_indicators_were_ident_4d0452',
+                      'No additional scam indicators were identified by cloud AI. (Not proof of safety).',
+                    ),
                     style: theme.textTheme.bodyMedium,
                   ),
                 ),
@@ -1323,7 +1418,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'AI-recommended verification steps',
+                  trOr(
+                    'ui_ai_recommended_verification_steps_99db86',
+                    'AI-recommended verification steps',
+                  ),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -1358,12 +1456,18 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
         const SizedBox(height: 8),
 
         AppButton.secondary(
-          label: 'Return to review and edit text',
+          label: trOr(
+            'ui_return_to_review_and_edit_text_934236',
+            'Return to review and edit text',
+          ),
           onPressed: controller.returnToReview,
         ),
         const SizedBox(height: 8),
         AppButton.secondary(
-          label: 'Review safe-use guidance',
+          label: trOr(
+            'ui_review_safe_use_guidance_bff38e',
+            'Review safe-use guidance',
+          ),
           onPressed: controller.openSafeUseGuidance,
         ),
       ],
@@ -1431,7 +1535,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Saved on this device',
+                            trOr(
+                              'ui_saved_on_this_device_87222e',
+                              'Saved on this device',
+                            ),
                             style: theme.textTheme.labelMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: theme.colorScheme.primary,
@@ -1439,7 +1546,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Only reviewed text and findings are stored locally on your device.',
+                            trOr(
+                              'ui_only_reviewed_text_and_findings_are_ce8116',
+                              'Only reviewed text and findings are stored locally on your device.',
+                            ),
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
@@ -1449,7 +1559,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
                 ),
                 const SizedBox(height: 10),
                 AppButton.secondary(
-                  label: 'View in History',
+                  label: trOr('ui_view_in_history_576d99', 'View in History'),
                   icon: Icons.history,
                   onPressed: () {
                     Get.toNamed(AppRoutes.history);
@@ -1460,8 +1570,8 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
           );
 
         case ReportSaveStatus.saving:
-          return const AppButton.primary(
-            label: 'Saving to device...',
+          return AppButton.primary(
+            label: trOr('ui_saving_to_device_cf6480', 'Saving to device...'),
             isLoading: true,
             onPressed: null,
           );
@@ -1501,7 +1611,10 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
               ),
               const SizedBox(height: 8),
               AppButton.primary(
-                label: 'Retry saving to device',
+                label: trOr(
+                  'ui_retry_saving_to_device_8b0ea7',
+                  'Retry saving to device',
+                ),
                 icon: Icons.refresh,
                 onPressed: controller.saveReportOnDevice,
               ),
@@ -1510,7 +1623,7 @@ class AnalysisResultsScreen extends GetView<AnalysisResultsController> {
 
         case ReportSaveStatus.notSaved:
           return AppButton.primary(
-            label: 'Save on this device',
+            label: trOr('ui_save_on_this_device_a91052', 'Save on this device'),
             icon: Icons.save_alt_outlined,
             onPressed: controller.saveReportOnDevice,
           );

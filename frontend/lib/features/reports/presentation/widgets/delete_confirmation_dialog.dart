@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 
 /// User choice for deleting reports.
@@ -79,7 +80,7 @@ class DeleteConfirmationDialog extends StatelessWidget {
               OutlinedButton(
                 onPressed: () =>
                     Navigator.of(context).pop(DeleteReportChoice.deviceOnly),
-                child: const Text('Device only'),
+                child: Text(trOr('ui_device_only_4d9344', 'Device only')),
               ),
               FilledButton(
                 style: FilledButton.styleFrom(
@@ -89,7 +90,7 @@ class DeleteConfirmationDialog extends StatelessWidget {
                 onPressed: () =>
                     Navigator.of(context)
                         .pop(DeleteReportChoice.deviceAndCloud),
-                child: const Text('Device & Cloud'),
+                child: Text(trOr('ui_device_cloud_c896c3', 'Device & Cloud')),
               ),
             ]
           : [
@@ -105,7 +106,9 @@ class DeleteConfirmationDialog extends StatelessWidget {
                 ),
                 onPressed: () =>
                     Navigator.of(context).pop(DeleteReportChoice.deviceOnly),
-                child: const Text('Delete from device'),
+                child: Text(
+                  trOr('ui_delete_from_device_aaaaec', 'Delete from device'),
+                ),
               ),
             ],
     );

@@ -1,3 +1,5 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -212,10 +214,12 @@ class InputLinkController extends GetxController {
 
       final sourceFile = File(pickedXFile.path);
       if (!await sourceFile.exists()) {
-        imageValidationError.value = const ImageValidationError(
+        imageValidationError.value = ImageValidationError(
           reason: ImageValidationReason.corruptOrUnreadable,
-          message:
-              'Could not access the selected image. Please choose another.',
+          message: trOr(
+            'ui_could_not_access_the_selected_image_03ef0d',
+            'Could not access the selected image. Please choose another.',
+          ),
         );
         return false;
       }
@@ -254,9 +258,12 @@ class InputLinkController extends GetxController {
       reviewedResult.value = null;
       return true;
     } catch (_) {
-      imageValidationError.value = const ImageValidationError(
+      imageValidationError.value = ImageValidationError(
         reason: ImageValidationReason.corruptOrUnreadable,
-        message: 'Failed to process selected image. Please try again.',
+        message: trOr(
+          'ui_failed_to_process_selected_image_please_b3d397',
+          'Failed to process selected image. Please try again.',
+        ),
       );
       return false;
     } finally {

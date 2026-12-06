@@ -54,7 +54,7 @@ class HistoryFilterBar extends StatelessWidget {
             suffixIcon: searchController.text.isNotEmpty
                 ? IconButton(
                     icon: const Icon(Icons.clear, size: 18),
-                    tooltip: 'Clear search',
+                    tooltip: trOr('ui_clear_search_67300d', 'Clear search'),
                     constraints: const BoxConstraints(
                       minWidth: 48,
                       minHeight: 48,
@@ -89,13 +89,13 @@ class HistoryFilterBar extends StatelessWidget {
             children: [
               // Source filter chips
               FilterChip(
-                label: const Text('All Sources'),
+                label: Text(trOr('ui_all_sources_b1b610', 'All Sources')),
                 selected: selectedSource == null,
                 onSelected: (_) => onSourceChanged(null),
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Text'),
+                label: Text(trOr('ui_text_c3328c', 'Text')),
                 avatar: const Icon(Icons.chat_bubble_outline, size: 14),
                 selected: selectedSource == InputSource.messageText,
                 onSelected: (selected) {
@@ -104,7 +104,7 @@ class HistoryFilterBar extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Screenshot'),
+                label: Text(trOr('ui_screenshot_60c152', 'Screenshot')),
                 avatar: const Icon(Icons.image_outlined, size: 14),
                 selected: selectedSource == InputSource.screenshot,
                 onSelected: (selected) {
@@ -113,7 +113,7 @@ class HistoryFilterBar extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Link / QR'),
+                label: Text(trOr('ui_link_qr_a39660', 'Link / QR')),
                 avatar: const Icon(Icons.link_outlined, size: 14),
                 selected: selectedSource == InputSource.link,
                 onSelected: (selected) {
@@ -126,13 +126,13 @@ class HistoryFilterBar extends StatelessWidget {
 
               // Provenance chips
               FilterChip(
-                label: const Text('All Checks'),
+                label: Text(trOr('ui_all_checks_81f70a', 'All Checks')),
                 selected: selectedProvenance == null,
                 onSelected: (_) => onProvenanceChanged(null),
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Local Only'),
+                label: Text(trOr('ui_local_only_05ed05', 'Local Only')),
                 selected: selectedProvenance == false,
                 onSelected: (selected) {
                   onProvenanceChanged(selected ? false : null);
@@ -140,7 +140,7 @@ class HistoryFilterBar extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('AI-Assisted'),
+                label: Text(trOr('ui_ai_assisted_00647b', 'AI-Assisted')),
                 selected: selectedProvenance == true,
                 onSelected: (selected) {
                   onProvenanceChanged(selected ? true : null);

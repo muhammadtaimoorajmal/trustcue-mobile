@@ -28,7 +28,10 @@ class HistoryScreen extends GetView<HistoryController> {
             return AppBar(
               leading: IconButton(
                 icon: const Icon(Icons.close),
-                tooltip: 'Exit selection mode',
+                tooltip: trOr(
+                  'ui_exit_selection_mode_249b29',
+                  'Exit selection mode',
+                ),
                 constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 onPressed: isDeleting ? null : controller.exitSelectionMode,
               ),
@@ -39,7 +42,10 @@ class HistoryScreen extends GetView<HistoryController> {
               actions: [
                 IconButton(
                   icon: const Icon(Icons.select_all),
-                  tooltip: 'Select or deselect all visible reports',
+                  tooltip: trOr(
+                    'ui_select_or_deselect_all_visible_reports_c68688',
+                    'Select or deselect all visible reports',
+                  ),
                   constraints: const BoxConstraints(
                     minWidth: 48,
                     minHeight: 48,
@@ -55,7 +61,10 @@ class HistoryScreen extends GetView<HistoryController> {
                         ? theme.colorScheme.error
                         : null,
                   ),
-                  tooltip: 'Delete selected reports',
+                  tooltip: trOr(
+                    'ui_delete_selected_reports_480610',
+                    'Delete selected reports',
+                  ),
                   constraints: const BoxConstraints(
                     minWidth: 48,
                     minHeight: 48,
@@ -75,7 +84,10 @@ class HistoryScreen extends GetView<HistoryController> {
               if (controller.summaries.isNotEmpty)
                 IconButton(
                   icon: const Icon(Icons.checklist),
-                  tooltip: 'Select multiple reports',
+                  tooltip: trOr(
+                    'ui_select_multiple_reports_63c5dc',
+                    'Select multiple reports',
+                  ),
                   constraints: const BoxConstraints(
                     minWidth: 48,
                     minHeight: 48,
@@ -84,7 +96,7 @@ class HistoryScreen extends GetView<HistoryController> {
                 ),
               IconButton(
                 icon: const Icon(Icons.refresh),
-                tooltip: 'Refresh reports',
+                tooltip: trOr('ui_refresh_reports_2acff9', 'Refresh reports'),
                 constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 onPressed: controller.loadInitial,
               ),

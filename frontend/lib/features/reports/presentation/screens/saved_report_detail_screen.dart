@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/core/theme/app_spacing.dart';
@@ -25,7 +26,9 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Saved Report Details'),
+        title: Text(
+          trOr('ui_saved_report_details_9b6131', 'Saved Report Details'),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.help_outline),
@@ -55,7 +58,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
                     Icons.delete_outline,
                     color: theme.colorScheme.error,
                   ),
-                  tooltip: 'Delete report from device',
+                  tooltip: trOr(
+                    'ui_delete_report_from_device_474d4c',
+                    'Delete report from device',
+                  ),
                   constraints: const BoxConstraints(
                     minWidth: 48,
                     minHeight: 48,
@@ -81,7 +87,11 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
 
           final report = controller.report.value;
           if (report == null) {
-            return const Center(child: Text('Report not found.'));
+            return Center(
+              child: Text(
+                trOr('ui_report_not_found_2d125e', 'Report not found.'),
+              ),
+            );
           }
 
           return _buildReportDetailContent(theme, report, context);
@@ -100,7 +110,7 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
             Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
             const SizedBox(height: 12),
             Text(
-              'Could not open report',
+              trOr('ui_could_not_open_report_5bd930', 'Could not open report'),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -115,13 +125,16 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
             ),
             const SizedBox(height: 16),
             AppButton.primary(
-              label: 'Retry',
+              label: trOr('ui_retry_9f5cd8', 'Retry'),
               icon: Icons.refresh,
               onPressed: controller.loadReport,
             ),
             const SizedBox(height: 8),
             AppButton.secondary(
-              label: 'Back to saved reports',
+              label: trOr(
+                'ui_back_to_saved_reports_d3520e',
+                'Back to saved reports',
+              ),
               onPressed: () => Get.back(),
             ),
           ],
@@ -153,7 +166,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
         // 4. Local Rule Indicator Findings
         _buildFindingsSection(
           theme,
-          title: 'Local on-device findings',
+          title: trOr(
+            'ui_local_on_device_findings_5fdc14',
+            'Local on-device findings',
+          ),
           findings: report.localReport.findings,
           context: context,
           isAi: false,
@@ -193,7 +209,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
         ),
         const SizedBox(height: 8),
         AppButton.secondary(
-          label: 'Delete report from this device',
+          label: trOr(
+            'ui_delete_report_from_this_device_be5458',
+            'Delete report from this device',
+          ),
           icon: Icons.delete_outline,
           onPressed: () => controller.deleteCurrentReport(context),
         ),
@@ -276,7 +295,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    '[On-device heuristic]',
+                    trOr(
+                      'ui_on_device_heuristic_d5bb66',
+                      '[On-device heuristic]',
+                    ),
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: theme.colorScheme.onPrimaryContainer,
@@ -341,7 +363,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Results reflect the state of checks at the time of evaluation.',
+                      trOr(
+                        'ui_results_reflect_the_state_of_checks_a1b8a4',
+                        'Results reflect the state of checks at the time of evaluation.',
+                      ),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -368,7 +393,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'These checks found no matching warning signs. This does not verify the sender or guarantee that the message or link is safe.',
+                      trOr(
+                        'ui_these_checks_found_no_matching_warning_688939',
+                        'These checks found no matching warning signs. This does not verify the sender or guarantee that the message or link is safe.',
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.hintColor,
                         height: 1.35,
@@ -489,7 +517,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'No indicators recorded in this category.',
+                trOr(
+                  'ui_no_indicators_recorded_in_this_category_c1d01e',
+                  'No indicators recorded in this category.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
             ),
@@ -563,7 +594,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Original limitations and uncertainty notes',
+                  trOr(
+                    'ui_original_limitations_and_uncertainty_not_df93ad',
+                    'Original limitations and uncertainty notes',
+                  ),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -607,7 +641,10 @@ class SavedReportDetailScreen extends GetView<SavedReportDetailController> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Suggested verification actions',
+                  trOr(
+                    'ui_suggested_verification_actions_ace03f',
+                    'Suggested verification actions',
+                  ),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),

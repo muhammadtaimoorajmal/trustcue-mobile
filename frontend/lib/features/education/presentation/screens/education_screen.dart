@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
@@ -74,7 +75,7 @@ class EducationScreen extends GetView<EducationController> {
             // Search Bar
             AppTextField(
               controller: controller.searchController,
-              label: 'Search',
+              label: trOr('ui_search_bce064', 'Search'),
               hint: 'education_search_hint'.tr,
               prefixIcon: const Icon(Icons.search),
             ),
@@ -96,7 +97,10 @@ class EducationScreen extends GetView<EducationController> {
                   padding: const EdgeInsets.symmetric(vertical: 32),
                   child: Center(
                     child: Text(
-                      'No matching indicator topics found.',
+                      trOr(
+                        'ui_no_matching_indicator_topics_found_d3bad5',
+                        'No matching indicator topics found.',
+                      ),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.hintColor,
                       ),
@@ -207,7 +211,10 @@ class _TopicCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'Practice example available',
+                        trOr(
+                          'ui_practice_example_available_18d7f5',
+                          'Practice example available',
+                        ),
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: theme.colorScheme.onSecondaryContainer,
                           fontWeight: FontWeight.bold,
@@ -215,7 +222,7 @@ class _TopicCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Learn more',
+                      trOr('ui_learn_more_824d76', 'Learn more'),
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,

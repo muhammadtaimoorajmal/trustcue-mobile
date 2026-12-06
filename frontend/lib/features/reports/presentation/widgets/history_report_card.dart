@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:trustcue_mobile/core/theme/app_spacing.dart';
 import 'package:trustcue_mobile/core/widgets/app_card.dart';
@@ -99,7 +100,10 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
                         size: 20,
                         color: theme.colorScheme.error,
                       ),
-                      tooltip: 'Delete report from device',
+                      tooltip: trOr(
+                        'ui_delete_report_from_device_474d4c',
+                        'Delete report from device',
+                      ),
                       constraints: const BoxConstraints(
                         minWidth: 48,
                         minHeight: 48,
@@ -173,7 +177,7 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            'Hide snippet',
+                            trOr('ui_hide_snippet_8faac5', 'Hide snippet'),
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: theme.hintColor,
                             ),
@@ -204,7 +208,7 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            'Show snippet',
+                            trOr('ui_show_snippet_1146f3', 'Show snippet'),
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: theme.colorScheme.primary,
                               fontWeight: FontWeight.w600,
@@ -235,7 +239,7 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'View details',
+                        trOr('ui_view_details_badd38', 'View details'),
                         style: theme.textTheme.labelMedium?.copyWith(
                           color: theme.colorScheme.primary,
                           fontWeight: FontWeight.w600,
@@ -328,7 +332,7 @@ class _HistoryReportCardState extends State<HistoryReportCard> {
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
-        '[On-device heuristic]',
+        trOr('ui_on_device_heuristic_d5bb66', '[On-device heuristic]'),
         style: theme.textTheme.labelSmall?.copyWith(
           fontWeight: FontWeight.bold,
           color: theme.colorScheme.onPrimaryContainer,

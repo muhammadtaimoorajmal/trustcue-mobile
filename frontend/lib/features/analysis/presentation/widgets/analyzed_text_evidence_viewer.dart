@@ -1,3 +1,5 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -84,7 +86,10 @@ class AnalyzedTextEvidenceViewer extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Evidence in analyzed text',
+                  trOr(
+                    'ui_evidence_in_analyzed_text_2ffc55',
+                    'Evidence in analyzed text',
+                  ),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -92,7 +97,10 @@ class AnalyzedTextEvidenceViewer extends StatelessWidget {
               ),
               IconButton(
                 icon: const Icon(Icons.close),
-                tooltip: 'Close evidence view',
+                tooltip: trOr(
+                  'ui_close_evidence_view_4841e8',
+                  'Close evidence view',
+                ),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ],
@@ -149,7 +157,10 @@ class AnalyzedTextEvidenceViewer extends StatelessWidget {
 
           // Privacy note
           Text(
-            'Analyzed text is displayed as plain text. Links are not clickable. Redactions applied during review are preserved.',
+            trOr(
+              'ui_analyzed_text_is_displayed_as_plain_d12f95',
+              'Analyzed text is displayed as plain text. Links are not clickable. Redactions applied during review are preserved.',
+            ),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
           ),
           const SizedBox(height: 8),
@@ -167,7 +178,7 @@ class AnalyzedTextEvidenceViewer extends StatelessWidget {
           const SizedBox(height: 8),
 
           AppButton.secondary(
-            label: 'Close',
+            label: trOr('ui_close_bbfa77', 'Close'),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],
@@ -203,7 +214,10 @@ class AnalyzedTextEvidenceViewer extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Evidence highlight unavailable',
+                trOr(
+                  'ui_evidence_highlight_unavailable_460303',
+                  'Evidence highlight unavailable',
+                ),
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: theme.colorScheme.error,
                   fontWeight: FontWeight.bold,
@@ -214,14 +228,17 @@ class AnalyzedTextEvidenceViewer extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'The evidence references could not be verified against the analyzed text snapshot. No replacement excerpt was fabricated.',
+          trOr(
+            'ui_the_evidence_references_could_not_be_f5d788',
+            'The evidence references could not be verified against the analyzed text snapshot. No replacement excerpt was fabricated.',
+          ),
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: 12),
         const Divider(),
         const SizedBox(height: 8),
         Text(
-          'Analyzed text snapshot:',
+          trOr('ui_analyzed_text_snapshot_7d6bb0', 'Analyzed text snapshot:'),
           style: theme.textTheme.labelMedium?.copyWith(
             fontWeight: FontWeight.bold,
           ),
@@ -239,7 +256,10 @@ class AnalyzedTextEvidenceViewer extends StatelessWidget {
     final spans = _buildTextSpans(theme);
 
     return Semantics(
-      label: 'Analyzed plain text with highlighted evidence segments',
+      label: trOr(
+        'ui_analyzed_plain_text_with_highlighted_evi_713c3d',
+        'Analyzed plain text with highlighted evidence segments',
+      ),
       child: SelectableText.rich(
         TextSpan(children: spans),
         style: theme.textTheme.bodyMedium?.copyWith(

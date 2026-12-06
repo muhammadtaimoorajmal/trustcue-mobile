@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
@@ -17,7 +18,7 @@ class LoginScreen extends GetView<LoginController> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sign in')),
+      appBar: AppBar(title: Text(trOr('ui_sign_in_ada2e9', 'Sign in'))),
       body: AppPageBody(
         child: SingleChildScrollView(
           child: Column(
@@ -35,7 +36,7 @@ class LoginScreen extends GetView<LoginController> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Welcome back',
+                      trOr('ui_welcome_back_b80783', 'Welcome back'),
                       style: theme.textTheme.headlineSmall,
                     ),
                   ),
@@ -43,7 +44,10 @@ class LoginScreen extends GetView<LoginController> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Sign in to manage your account session.',
+                trOr(
+                  'ui_sign_in_to_manage_your_account_ee0164',
+                  'Sign in to manage your account session.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: 6),
@@ -57,7 +61,10 @@ class LoginScreen extends GetView<LoginController> {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      'Account is optional. Local scam analysis works completely on your device without signing in.',
+                      trOr(
+                        'ui_account_is_optional_local_scam_analysis_cfe320',
+                        'Account is optional. Local scam analysis works completely on your device without signing in.',
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.primary,
                       ),
@@ -120,7 +127,7 @@ class LoginScreen extends GetView<LoginController> {
                 );
               }),
               AppTextField(
-                label: 'Email address',
+                label: trOr('ui_email_address_c94d31', 'Email address'),
                 hint: 'name@example.com',
                 controller: controller.emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -130,7 +137,7 @@ class LoginScreen extends GetView<LoginController> {
               const SizedBox(height: AppSpacing.pagePaddingMedium),
               Obx(
                 () => AppTextField(
-                  label: 'Password',
+                  label: trOr('ui_password_8be3c9', 'Password'),
                   controller: controller.passwordController,
                   obscureText: !controller.isPasswordVisible.value,
                   autofillHints: const [AutofillHints.password],
@@ -154,13 +161,15 @@ class LoginScreen extends GetView<LoginController> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () => Get.toNamed(AppRoutes.authForgotPassword),
-                  child: const Text('Forgot password?'),
+                  child: Text(
+                    trOr('ui_forgot_password_4c29f7', 'Forgot password?'),
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpacing.pagePaddingMedium),
               Obx(
                 () => AppButton.primary(
-                  label: 'Sign in',
+                  label: trOr('ui_sign_in_ada2e9', 'Sign in'),
                   isLoading: controller.isSubmitting.value,
                   onPressed: controller.isSubmitting.value
                       ? null
@@ -178,7 +187,9 @@ class LoginScreen extends GetView<LoginController> {
                   ),
                   TextButton(
                     onPressed: () => Get.offNamed(AppRoutes.authRegister),
-                    child: const Text('Create account'),
+                    child: Text(
+                      trOr('ui_create_account_aaf374', 'Create account'),
+                    ),
                   ),
                 ],
               ),
@@ -186,7 +197,9 @@ class LoginScreen extends GetView<LoginController> {
               Center(
                 child: TextButton(
                   onPressed: () => Get.offAllNamed(AppRoutes.home),
-                  child: const Text('Continue as guest'),
+                  child: Text(
+                    trOr('ui_continue_as_guest_4baa1b', 'Continue as guest'),
+                  ),
                 ),
               ),
               const SizedBox(height: 16),

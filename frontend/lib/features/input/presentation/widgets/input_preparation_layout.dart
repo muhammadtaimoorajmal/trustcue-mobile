@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
@@ -66,7 +67,7 @@ class InputPreparationLayout extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'Coming soon',
+                          trOr('ui_coming_soon_e4115b', 'Coming soon'),
                           style: theme.textTheme.titleMedium?.copyWith(
                             color: theme.colorScheme.primary,
                             fontWeight: FontWeight.bold,
@@ -87,7 +88,10 @@ class InputPreparationLayout extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Safety reminder', style: theme.textTheme.titleLarge),
+                    Text(
+                      trOr('ui_safety_reminder_6a2153', 'Safety reminder'),
+                      style: theme.textTheme.titleLarge,
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       methodSafetyGuidance,
@@ -98,7 +102,10 @@ class InputPreparationLayout extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.pagePaddingLarge),
               AppButton.secondary(
-                label: 'Review safe-use guidance',
+                label: trOr(
+                  'ui_review_safe_use_guidance_bff38e',
+                  'Review safe-use guidance',
+                ),
                 onPressed: () {
                   if (Get.currentRoute != AppRoutes.guidance) {
                     Get.toNamed(AppRoutes.guidance);

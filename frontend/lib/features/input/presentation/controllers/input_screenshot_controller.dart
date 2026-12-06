@@ -1,3 +1,5 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -247,9 +249,12 @@ class InputScreenshotController extends GetxController {
 
       final sourceFile = File(pickedXFile.path);
       if (!await sourceFile.exists()) {
-        validationError.value = const ImageValidationError(
+        validationError.value = ImageValidationError(
           reason: ImageValidationReason.corruptOrUnreadable,
-          message: 'We couldn’t open this image. Please choose another.',
+          message: trOr(
+            'ui_we_couldn_t_open_this_image_aa10ef',
+            'We couldn’t open this image. Please choose another.',
+          ),
         );
         return false;
       }
@@ -293,9 +298,12 @@ class InputScreenshotController extends GetxController {
 
       return true;
     } catch (_) {
-      validationError.value = const ImageValidationError(
+      validationError.value = ImageValidationError(
         reason: ImageValidationReason.corruptOrUnreadable,
-        message: 'We couldn’t open this image. Please choose another.',
+        message: trOr(
+          'ui_we_couldn_t_open_this_image_aa10ef',
+          'We couldn’t open this image. Please choose another.',
+        ),
       );
       return false;
     } finally {
@@ -334,18 +342,21 @@ class InputScreenshotController extends GetxController {
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Remove screenshot?'),
-        content: const Text(
-          'This removes the preview from TrustCue. The original image remains safely in your gallery.',
+        title: Text(trOr('ui_remove_screenshot_5582fd', 'Remove screenshot?')),
+        content: Text(
+          trOr(
+            'ui_this_removes_the_preview_from_trustcue_89d336',
+            'This removes the preview from TrustCue. The original image remains safely in your gallery.',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Remove'),
+            child: Text(trOr('ui_remove_e96390', 'Remove')),
           ),
         ],
       ),
@@ -358,7 +369,9 @@ class InputScreenshotController extends GetxController {
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Discard screenshot?'),
+        title: Text(
+          trOr('ui_discard_screenshot_b410fc', 'Discard screenshot?'),
+        ),
         content: Text(
           hasExtractedText
               ? 'You have a screenshot with extracted text. If you leave now, the preview and extracted text will be discarded.'
@@ -367,11 +380,11 @@ class InputScreenshotController extends GetxController {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Keep reviewing'),
+            child: Text(trOr('ui_keep_reviewing_140daf', 'Keep reviewing')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Discard'),
+            child: Text(trOr('ui_discard_36fff6', 'Discard')),
           ),
         ],
       ),

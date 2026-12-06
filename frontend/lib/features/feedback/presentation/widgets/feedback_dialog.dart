@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/core/theme/app_spacing.dart';
@@ -125,7 +126,10 @@ class FeedbackDialog extends StatelessWidget {
 
               // Rating Selection
               Text(
-                'How was this explanation?',
+                trOr(
+                  'ui_how_was_this_explanation_5694f6',
+                  'How was this explanation?',
+                ),
                 style: theme.textTheme.titleSmall,
               ),
               const SizedBox(height: 8),

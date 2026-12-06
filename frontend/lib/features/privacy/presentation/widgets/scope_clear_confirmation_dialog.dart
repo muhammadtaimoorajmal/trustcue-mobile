@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 
 /// Explicit confirmation dialog showing exact data deletion scope.
@@ -63,7 +64,7 @@ class ScopeClearConfirmationDialog extends StatelessWidget {
             Text(description, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 12),
             Text(
-              'What WILL be deleted:',
+              trOr('ui_what_will_be_deleted_f2bec1', 'What WILL be deleted:'),
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.error,
@@ -92,7 +93,10 @@ class ScopeClearConfirmationDialog extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'What will NOT be affected:',
+              trOr(
+                'ui_what_will_not_be_affected_b1d6af',
+                'What will NOT be affected:',
+              ),
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -125,7 +129,7 @@ class ScopeClearConfirmationDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
         ),
         FilledButton(
           style: FilledButton.styleFrom(

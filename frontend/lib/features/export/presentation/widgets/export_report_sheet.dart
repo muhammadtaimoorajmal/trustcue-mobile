@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
@@ -186,7 +187,10 @@ class ExportReportSheet extends StatelessWidget {
                                       ExportFormat.plainText,
                                     ),
                                     child: Text(
-                                      'Switch to Plain Text (.txt) ->',
+                                      trOr(
+                                        'ui_switch_to_plain_text_txt_d31445',
+                                        'Switch to Plain Text (.txt) ->',
+                                      ),
                                       style: theme.textTheme.labelSmall
                                           ?.copyWith(
                                             color: colorScheme.error,
