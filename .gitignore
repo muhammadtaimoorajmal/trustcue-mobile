@@ -67,3 +67,6 @@ coverage.xml
 *.log
 tmp/
 node_modules/
+
+# Local assistant notes
+AGENTS.md
