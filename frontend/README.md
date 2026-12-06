@@ -1,17 +1,25 @@
-# trustcue_mobile
+# TrustCue: Flutter client
 
-A new Flutter project.
+This is the Flutter package for the TrustCue Android app. The project overview, screenshots and downloads are in the [repository README](../README.md).
 
-## Getting Started
+## Quick start
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run          # runs offline; no account or backend required
+flutter test         # unit and widget tests
+flutter analyze
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Layout
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Path | Contents |
+| :--- | :--- |
+| `lib/app/` | Routes, bindings, startup and splash |
+| `lib/core/` | Theme, networking, errors and shared widgets |
+| `lib/features/` | Feature modules, each split into `domain`, `data` and `presentation` |
+| `test/` | Unit and widget tests |
+| `integration_test/` | Journeys that run on a device |
+| `scripts/build_release.ps1` | Signed and verified release build |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+For build configuration, signing and device testing, see [docs/DEVELOPMENT.md](../docs/DEVELOPMENT.md).
