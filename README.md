@@ -19,15 +19,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest/download/TrustCue-v1.0.2.apk"><img alt="Download the Android APK" src="https://img.shields.io/badge/Download%20APK-v1.0.2-00695C?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest/download/TrustCue-v1.0.3.apk"><img alt="Download the Android APK" src="https://img.shields.io/badge/Download%20APK-v1.0.3-00695C?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 
 This branch holds the Flutter client for TrustCue. The app checks messages, screenshots, links and QR codes for common scam indicators, entirely on the phone. It works without an account or a network connection, and adds optional cloud features only with the user's consent.
 
 <p align="center">
   <img src="docs/assets/screenshots/home_en.png" width="190" alt="Home">
-  <img src="docs/store_assets/screenshots/screen2_privacy_review.png" width="190" alt="Privacy review">
-  <img src="docs/store_assets/screenshots/screen3_analysis_results.png" width="190" alt="Evidence">
+  <img src="docs/assets/screenshots/privacy_review.png" width="190" alt="Privacy review">
+  <img src="docs/assets/screenshots/evidence_trail.png" width="190" alt="Evidence">
   <img src="docs/assets/screenshots/home_ur.png" width="190" alt="Urdu interface">
 </p>
 

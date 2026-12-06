@@ -5,6 +5,13 @@ All notable changes to TrustCue are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-06
+
+### Changed
+- Refreshed visual design across the app: a cooler neutral palette, deeper dark mode, heavier headline typography, borderless 20 dp cards with hairline outlines, 52 dp rounded buttons, filled text fields, and consistent dialogs, sheets, menus, snackbars and tooltips.
+- Redesigned Home with a gradient introduction panel and colour-coded input cards (message, screenshot, link or QR), with the primary action emphasised.
+- Splash screen now uses a full-bleed brand gradient. High-contrast mode keeps solid surfaces.
+
 ## [1.0.2] - 2026-12-06
 
 ### Fixed
@@ -74,6 +81,8 @@ First public release of TrustCue, an open-source, offline-first Android app that
 - 16 static database schema/policy tests, plus 10 PostgreSQL RLS SQL suites against a live `postgres:16-alpine` service.
 - Signed release APK cold-launched on a physical Android device in 1,414 ms.
 
-[Unreleased]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/tag/v1.0.0
