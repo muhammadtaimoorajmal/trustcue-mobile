@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest/download/TrustCue-v1.0.2.apk"><img alt="Download the Android APK" src="https://img.shields.io/badge/Download%20APK-v1.0.2-00695C?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest/download/TrustCue-v1.0.3.apk"><img alt="Download the Android APK" src="https://img.shields.io/badge/Download%20APK-v1.0.3-00695C?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -81,22 +81,22 @@ You paste the text, share a screenshot or pick a QR code. TrustCue then shows th
 <table>
   <tr>
     <td align="center"><img src="docs/assets/screenshots/home_en.png" width="185" alt="Home"><br><sub>Home</sub></td>
-    <td align="center"><img src="docs/store_assets/screenshots/screen2_privacy_review.png" width="185" alt="Privacy review"><br><sub>Privacy review</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/privacy_review.png" width="185" alt="Privacy review"><br><sub>Privacy review</sub></td>
     <td align="center"><img src="docs/assets/screenshots/analysis_result_en.png" width="185" alt="Result summary"><br><sub>Result summary</sub></td>
-    <td align="center"><img src="docs/store_assets/screenshots/screen3_analysis_results.png" width="185" alt="Evidence"><br><sub>Evidence</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/evidence_trail.png" width="185" alt="Evidence"><br><sub>Evidence</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/screenshots/home_ur.png" width="185" alt="Home in Urdu"><br><sub>Urdu, right to left</sub></td>
     <td align="center"><img src="docs/assets/screenshots/language_selector_ur.png" width="185" alt="Language selector"><br><sub>Language selector</sub></td>
-    <td align="center"><img src="docs/store_assets/screenshots/screen1_home_dashboard.png" width="185" alt="Input options"><br><sub>Input options</sub></td>
-    <td align="center"><img src="docs/store_assets/screenshots/screen4_evidence_export.png" width="185" alt="Report export"><br><sub>Report export</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/input_options.png" width="185" alt="Input options"><br><sub>Input options</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/link_inspection.png" width="185" alt="Link inspection"><br><sub>Link inspection</sub></td>
   </tr>
 </table>
 
 ## Installation
 
 1. On an Android 7.0 or newer phone, open the [latest release](https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest).
-2. Download **`TrustCue-v1.0.2.apk`** and open it. If Android asks, allow installs from your browser or file manager.
+2. Download **`TrustCue-v1.0.3.apk`** and open it. If Android asks, allow installs from your browser or file manager.
 3. Optional: compare the file's SHA-256 hash with the `.sha256` file published alongside it.
 
 The app works fully offline. An account is needed only for the optional Cloud AI and sync features.

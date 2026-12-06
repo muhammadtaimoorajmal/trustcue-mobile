@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:trustcue_mobile/core/theme/app_colors.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
 import 'package:trustcue_mobile/core/network/backend_wake_up.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
-import 'package:trustcue_mobile/core/widgets/app_page_body.dart';
 import 'package:trustcue_mobile/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:trustcue_mobile/features/export/data/services/export_storage_service.dart';
 import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
@@ -274,19 +274,59 @@ class _StartupScreenState extends State<StartupScreen>
     ];
   }
 
+  ThemeData _immersiveTheme(ThemeData base) {
+    const onHero = Colors.white;
+    return base.copyWith(
+      colorScheme: base.colorScheme.copyWith(
+        primary: onHero,
+        tertiary: const Color(0xFF64FFDA),
+        primaryContainer: const Color(0xFF2E7D74),
+        surface: AppColors.heroStart,
+        onSurfaceVariant: onHero.withValues(alpha: 0.82),
+      ),
+      textTheme: base.textTheme.apply(bodyColor: onHero, displayColor: onHero),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: onHero),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final baseTheme = Theme.of(context);
+    final immersive = _loading && !MediaQuery.highContrastOf(context);
+    final theme = immersive ? _immersiveTheme(baseTheme) : baseTheme;
     return Scaffold(
-      body: SafeArea(
-        child: AppPageBody(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: _loading ? _buildSplash(theme) : _buildError(theme),
+      backgroundColor: immersive ? AppColors.heroStart : null,
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: immersive
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.heroStart, Color(0xFF06463F)],
+                )
+              : null,
+        ),
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 400),
+                    child: Theme(
+                      data: theme,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: _loading
+                            ? _buildSplash(theme)
+                            : _buildError(theme),
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),

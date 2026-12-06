@@ -11,27 +11,36 @@ abstract class AppTheme {
       headlineLarge: TextStyle(
         color: primary,
         fontSize: 32,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.8,
+        height: 1.2,
       ),
       headlineMedium: TextStyle(
         color: primary,
         fontSize: 28,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.6,
+        height: 1.2,
       ),
       headlineSmall: TextStyle(
         color: primary,
         fontSize: 24,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.4,
+        height: 1.2,
       ),
       titleLarge: TextStyle(
         color: primary,
         fontSize: 22,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+        height: 1.2,
       ),
       titleMedium: TextStyle(
         color: primary,
         fontSize: 16,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.1,
       ),
       titleSmall: TextStyle(
         color: primary,
@@ -48,7 +57,8 @@ abstract class AppTheme {
       labelLarge: TextStyle(
         color: primary,
         fontSize: 14,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.1,
       ),
       labelMedium: TextStyle(
         color: primary,
@@ -100,54 +110,173 @@ abstract class AppTheme {
           )
         : baseScheme;
 
+    final radius12 = BorderRadius.circular(12);
+    final radius16 = BorderRadius.circular(16);
+    final cardSide = isHighContrast
+        ? BorderSide(color: border, width: 1.5)
+        : BorderSide(color: border);
+    final fieldBorder = OutlineInputBorder(
+      borderRadius: radius12,
+      borderSide: BorderSide(color: border, width: isHighContrast ? 1.5 : 1),
+    );
+    final textTheme = _buildTextTheme(textPrimary, textSecondary);
+
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: surface,
+      splashFactory: InkSparkle.splashFactory,
+      visualDensity: VisualDensity.standard,
       appBarTheme: AppBarTheme(
         backgroundColor: appBarBackground,
         foregroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: false,
+        titleTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.2,
+        ),
       ),
-      textTheme: _buildTextTheme(textPrimary, textSecondary),
+      textTheme: textTheme,
       cardTheme: CardThemeData(
         color: cardSurface,
-        elevation: isHighContrast ? 0 : 1,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
-          side: isHighContrast
-              ? BorderSide(color: border, width: 1.5)
-              : BorderSide.none,
+          borderRadius: const BorderRadius.all(Radius.circular(20)),
+          side: cardSide,
         ),
       ),
       dividerTheme: DividerThemeData(
         color: border,
         thickness: isHighContrast ? 1.5 : 1.0,
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(48, 52),
+          shape: RoundedRectangleBorder(borderRadius: radius12),
+          textStyle: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.1,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48, 52),
+          foregroundColor: primary,
+          shape: RoundedRectangleBorder(borderRadius: radius12),
+          side: BorderSide(
+            color: isHighContrast ? border : primary.withValues(alpha: 0.45),
+            width: isHighContrast ? 1.5 : 1.2,
+          ),
+          textStyle: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.1,
+          ),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          minimumSize: const Size(48, 52),
+          shape: RoundedRectangleBorder(borderRadius: radius12),
+        ),
+      ),
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          shape: RoundedRectangleBorder(borderRadius: radius12),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
       ),
-      inputDecorationTheme: isHighContrast
-          ? InputDecorationTheme(
-              border: OutlineInputBorder(
-                borderSide: BorderSide(color: border, width: 1.5),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: border, width: 1.5),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: primary, width: 2.0),
-              ),
-            )
-          : null,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: cardSurface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
+        border: fieldBorder,
+        enabledBorder: fieldBorder,
+        focusedBorder: fieldBorder.copyWith(
+          borderSide: BorderSide(color: primary, width: 2.0),
+        ),
+        errorBorder: fieldBorder.copyWith(
+          borderSide: BorderSide(color: error, width: 1.5),
+        ),
+        focusedErrorBorder: fieldBorder.copyWith(
+          borderSide: BorderSide(color: error, width: 2.0),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(borderRadius: radius12),
+        side: BorderSide(color: border),
+        labelStyle: textTheme.labelMedium,
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: cardSurface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: isHighContrast ? cardSide : BorderSide.none,
+        ),
+        titleTextStyle: textTheme.titleLarge,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: cardSurface,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: cardSurface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 6,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius16,
+          side: isHighContrast ? cardSide : BorderSide(color: border),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: radius12),
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(borderRadius: radius12),
+        iconColor: primary,
+      ),
+      switchTheme: SwitchThemeData(
+        thumbIcon: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? const Icon(Icons.check, size: 14)
+              : null,
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: primary),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: AppColors.deepNavy.withValues(alpha: 0.94),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        textStyle: const TextStyle(color: Colors.white, fontSize: 13),
+      ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: primary,
         foregroundColor: onPrimary,
+        shape: RoundedRectangleBorder(borderRadius: radius16),
       ),
       extensions: [
         AppSemanticColors(

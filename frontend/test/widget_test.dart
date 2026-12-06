@@ -1,6 +1,7 @@
 import 'support/fake_onboarding_preferences.dart';
 
 import 'package:flutter/material.dart';
+import 'package:trustcue_mobile/core/theme/app_colors.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
@@ -119,7 +120,7 @@ void main() {
     // Verify it's light theme
     BuildContext context = tester.element(find.byType(Scaffold));
     expect(Theme.of(context).brightness, Brightness.light);
-    expect(Theme.of(context).scaffoldBackgroundColor, const Color(0xFFF8F9FA));
+    expect(Theme.of(context).scaffoldBackgroundColor, AppColors.lightSurface);
     expect(find.text('Understand the signals.'), findsOneWidget);
 
     // Switch to dark mode
@@ -129,7 +130,7 @@ void main() {
     // Verify it's dark theme
     context = tester.element(find.byType(Scaffold));
     expect(Theme.of(context).brightness, Brightness.dark);
-    expect(Theme.of(context).scaffoldBackgroundColor, const Color(0xFF121212));
+    expect(Theme.of(context).scaffoldBackgroundColor, AppColors.darkSurface);
 
     // Verify dashboard is preserved
     expect(find.text('Understand the signals.'), findsOneWidget);
