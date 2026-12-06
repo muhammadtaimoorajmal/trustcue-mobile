@@ -1,20 +1,17 @@
-<p align="center"><img src="docs/assets/banner.svg" alt="TrustCue" width="100%"></p>
-
-# TrustCue Android App
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="TrustCue" width="100%">
+</p>
 
 <p align="center">
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main">Overview</a> ·
-  <b>Android app</b> ·
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/backend">Backend API</a> ·
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/database">Database</a>
+  <b>Check suspicious messages, screenshots, links and QR codes for scam indicators, privately, on your own phone.</b>
 </p>
 
 <p align="center">
   <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/muhammadtaimoorajmal/trustcue-mobile?style=flat-square&label=release&color=0A2540"></a>
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/frontend-ci.yml"><img alt="App CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/frontend-ci.yml?branch=frontend&style=flat-square&label=ci"></a>
-  <img alt="Flutter 3.47" src="https://img.shields.io/badge/Flutter-3.47-02569B?style=flat-square&logo=flutter&logoColor=white">
-  <img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-1%2C191%20passing-2ea44f?style=flat-square">
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/frontend-ci.yml"><img alt="App CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/frontend-ci.yml?branch=frontend&style=flat-square&label=app"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/backend-ci.yml"><img alt="Backend CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/backend-ci.yml?branch=backend&style=flat-square&label=backend"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml"><img alt="Database CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/database-ci.yml?branch=database&style=flat-square&label=database"></a>
+  <img alt="Android 7.0+" src="https://img.shields.io/badge/android-7.0%2B-3DDC84?style=flat-square">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 
@@ -22,97 +19,168 @@
   <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest/download/TrustCue-v1.0.2.apk"><img alt="Download the Android APK" src="https://img.shields.io/badge/Download%20APK-v1.0.2-00695C?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 
-This branch holds the Flutter client for TrustCue. The app checks messages, screenshots, links and QR codes for common scam indicators, entirely on the phone. It works without an account or a network connection, and adds optional cloud features only with the user's consent.
-
 <p align="center">
-  <img src="docs/assets/screenshots/home_en.png" width="190" alt="Home">
-  <img src="docs/store_assets/screenshots/screen2_privacy_review.png" width="190" alt="Privacy review">
-  <img src="docs/store_assets/screenshots/screen3_analysis_results.png" width="190" alt="Evidence">
-  <img src="docs/assets/screenshots/home_ur.png" width="190" alt="Urdu interface">
+  <a href="#overview">Overview</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#repository">Repository</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#documentation">Documentation</a>
 </p>
 
-## Capabilities
+---
 
-| Area | Details |
+## Overview
+
+Scam messages imitate banks, couriers, employers and government offices. They create false urgency and ask for one-time codes, passwords or payments. TrustCue gives people a calm, private way to check such a message before they reply, pay or click.
+
+You paste the text, share a screenshot or pick a QR code. TrustCue then shows the exact words that match common scam tactics, explains why each one matters, and suggests a safe way to verify the sender.
+
+| Principle | What it means |
 | :--- | :--- |
-| Input | Pasted text up to 10,000 characters; text and images shared from other apps; screenshots through the Android Photo Picker; web links; QR code images |
-| On-device processing | ML Kit text recognition and barcode decoding; detection and redaction of card numbers, one-time codes, phone numbers and email addresses |
-| Analysis | Ten deterministic rules, evidence stored as exact character ranges, results grouped by category, limits and safe next steps on every result |
-| Storage | SQLite history with search, filters, pagination and batch delete; retention periods of 30, 60 or 90 days |
-| Export | Privacy-reviewed reports as `.txt` or `.pdf`, shared through the Android share sheet |
-| Optional cloud | Account sign-up and recovery, profile photo, Cloud AI second opinion, summary-only sync, permanent account deletion |
-| Accessibility | TalkBack semantics, 200% text without overflow, WCAG AAA high-contrast themes, 48 dp touch targets, reduced motion |
-| Languages | English and Urdu, with right-to-left layout and left-to-right isolation for emails, IDs and links |
+| **Private by default** | Every core check runs on the device. No account and no network connection are required. |
+| **Evidence, not verdicts** | TrustCue never labels a message "safe" or "a scam". It shows indicators and the words behind them, so you decide. |
+| **Accessible to everyone** | English and Urdu with right-to-left layout, TalkBack support, 200% text size and high-contrast themes. |
 
-## Project structure
+<p align="center">
+  <img src="docs/assets/demo/analysis.gif" width="250" alt="Checking a message and reviewing the highlighted evidence">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/assets/demo/urdu.gif" width="250" alt="Switching the interface to Urdu">
+</p>
+<p align="center"><sub>Checking a message on a physical Android phone, and switching the interface to Urdu.</sub></p>
 
-```text
-frontend/
-├── lib/
-│   ├── app/            Routes, bindings, startup and splash
-│   ├── core/           Theme, networking, errors, shared widgets
-│   └── features/       One folder per feature, each split into domain, data and presentation
-│       ├── analysis/       Rule engine, assessment, results and evidence
-│       ├── input/          Text, screenshot (OCR), link and QR intake
-│       ├── privacy/        Review gate, redaction, Privacy Center
-│       ├── reports/        History and report detail
-│       ├── export/         TXT and PDF export
-│       ├── auth/           Optional account, profile and sync
-│       ├── localization/   English and Urdu translations
-│       └── …               Home, onboarding, education, guide, about, feedback
-├── test/               Unit and widget tests
-├── integration_test/   Device journeys
-├── android/            Android host project
-└── scripts/            Signed release build
+## Features
+
+**Input**
+- Paste text, or share text and images directly from any app.
+- Read text from screenshots with on-device OCR (Google ML Kit).
+- Inspect web links and decode QR codes without opening them.
+
+**Analysis**
+- Ten deterministic on-device rules cover these indicators:
+  - urgency
+  - credential and one-time-code requests
+  - impersonation
+  - payment requests
+  - prize claims
+  - job offers that ask for a fee
+  - guaranteed investment returns
+  - account threats
+  - risky link structure
+- An evidence trail highlights the exact words behind every indicator and explains what the check cannot establish.
+- Optional Cloud AI gives a second opinion, only with your consent. Every claim it makes must quote the original message word for word.
+
+**Privacy and data**
+- A review step detects card numbers, one-time codes, phone numbers and email addresses, and redacts them before any optional upload.
+- Local history is searchable and filterable and supports bulk delete. Reports export as `.txt` or `.pdf`.
+- The Privacy Center sets retention periods and wipes data by scope. With an optional account, only a short summary of each report syncs, never the message text, and you can delete the account permanently.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/home_en.png" width="185" alt="Home"><br><sub>Home</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen2_privacy_review.png" width="185" alt="Privacy review"><br><sub>Privacy review</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/analysis_result_en.png" width="185" alt="Result summary"><br><sub>Result summary</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen3_analysis_results.png" width="185" alt="Evidence"><br><sub>Evidence</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/home_ur.png" width="185" alt="Home in Urdu"><br><sub>Urdu, right to left</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/language_selector_ur.png" width="185" alt="Language selector"><br><sub>Language selector</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen1_home_dashboard.png" width="185" alt="Input options"><br><sub>Input options</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen4_evidence_export.png" width="185" alt="Report export"><br><sub>Report export</sub></td>
+  </tr>
+</table>
+
+## Installation
+
+1. On an Android 7.0 or newer phone, open the [latest release](https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest).
+2. Download **`TrustCue-v1.0.2.apk`** and open it. If Android asks, allow installs from your browser or file manager.
+3. Optional: compare the file's SHA-256 hash with the `.sha256` file published alongside it.
+
+The app works fully offline. An account is needed only for the optional Cloud AI and sync features.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Device["Android device (offline-first)"]
+        UI["Flutter UI<br/>English · Urdu"] --> Engine["Local engine<br/>OCR · QR · 10 rules"]
+        Engine --> Store[("SQLite<br/>history")]
+    end
+    subgraph Cloud["Optional cloud services"]
+        API["FastAPI<br/>Render"] --> DB[("PostgreSQL 17<br/>Supabase · RLS")]
+        API --> LLM["LLM provider<br/>grounded output"]
+    end
+    UI -- "HTTPS, with consent" --> API
 ```
 
-State and navigation use GetX. The domain layer is pure Dart with no Flutter imports, so the rules and models can be tested on their own.
+| Component | Technology | Responsibility |
+| :--- | :--- | :--- |
+| Mobile app | Flutter, Dart, GetX, SQLite, ML Kit | Input, OCR, redaction, rule engine, evidence, history, export, localisation |
+| Backend API | FastAPI, Python 3.13, Docker on Render | Consent-gated AI analysis, daily quotas, profiles, sync, account deletion |
+| Database | Supabase PostgreSQL 17, Auth, Storage | Accounts and data isolated by row-level security; private avatar storage |
+| Local mirror | MariaDB with phpMyAdmin | Offline inspection copy of the schema with synthetic data |
 
-## Build and run
+## Repository
 
-Requirements: Flutter 3.47 (Dart 3.13), Android SDK 36 and a device or emulator running Android 7.0 or newer.
+The app, the backend and the database each have their own branch and CI workflow. The `main` branch combines all three for each release.
+
+| Branch | Contents | Continuous integration |
+| :--- | :--- | :--- |
+| [`main`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main) | Integrated release of all components | All workflows |
+| [`frontend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/frontend) | Flutter Android app and project documentation | Format, analyze, tests, APK build |
+| [`backend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/backend) | FastAPI service, OpenAPI contract, Docker and Render configuration | Ruff, OpenAPI validation, Pytest, container image |
+| [`database`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/database) | PostgreSQL migrations, row-level security, SQL test suites, MariaDB mirror | Static checks, PostgreSQL RLS suites |
+
+```text
+trustcue-mobile/
+├── frontend/     Flutter Android app (lib, test, integration_test, android)
+├── backend/      FastAPI service (src, tests, contracts, docs)
+├── database/     Migrations, policies, SQL suites, MariaDB mirror
+├── docs/         Architecture, data contracts, design, privacy, release notes
+└── .github/      CI workflows, issue and pull request templates
+```
+
+## Development
 
 ```bash
-git clone -b frontend https://github.com/muhammadtaimoorajmal/trustcue-mobile.git
+git clone https://github.com/muhammadtaimoorajmal/trustcue-mobile.git
 cd trustcue-mobile/frontend
 flutter pub get
+flutter test
 flutter run
 ```
 
-The app runs fully offline. To use the optional cloud features, supply the public API and Supabase settings at build time, as described in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+The app builds and runs without any backend. To enable the cloud features, see:
 
-## Tests
+- [Backend setup](backend/docs/SETUP_GUIDE.md)
+- [Database setup](database/docs/SETUP_AND_MIGRATION_GUIDE.md)
+- [Development guide](docs/DEVELOPMENT.md), which also covers signed release builds
 
-```bash
-dart format --output=none --set-exit-if-changed lib test integration_test
-flutter analyze
-flutter test
-flutter test integration_test   # requires a connected device
-```
+### Quality
 
-Continuous integration runs formatting, analysis, the full test suite and a debug APK build on every push.
-
-## Release build
-
-```powershell
-powershell -ExecutionPolicy Bypass -File frontend/scripts/build_release.ps1 -Install
-```
-
-The script does the following:
-
-1. Validates the cloud configuration.
-2. Builds an R8-shrunk APK or App Bundle.
-3. Signs it with an upload key that is kept outside Git.
-4. Verifies the signature with `apksigner`.
-5. Optionally installs the build on a connected phone.
-
-Published builds are on the [Releases](https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases) page.
+| Area | Status |
+| :--- | :--- |
+| Mobile app | 1,191 tests passing; `flutter analyze` reports no issues |
+| Backend | 193 tests passing; Ruff clean; OpenAPI 3.1 contract valid |
+| Database | 16 static checks; 10 PostgreSQL row-level-security suites |
+| OCR accuracy | 98.96% of characters read correctly across 19 real screenshots |
+| Startup | 1,414 ms cold launch of the release build |
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md) · [Data contracts](docs/DATA_CONTRACTS.md) · [Design specification](docs/DESIGN_SPEC.md)
-- [Development guide](docs/DEVELOPMENT.md) · [Changelog](CHANGELOG.md)
-- [Privacy policy](docs/privacy/PRIVACY_POLICY.md) · [Accessibility review](docs/reviews/ACCESSIBILITY_REVIEW_MODULE_45.md) · [Security review](docs/reviews/SECURITY_REVIEW_MODULE_44.md)
+| Topic | Documents |
+| :--- | :--- |
+| Design | [Architecture](docs/ARCHITECTURE.md) · [Data contracts](docs/DATA_CONTRACTS.md) · [Design specification](docs/DESIGN_SPEC.md) |
+| Privacy | [Privacy policy](docs/privacy/PRIVACY_POLICY.md) · [Account deletion](docs/privacy/ACCOUNT_DELETION.md) |
+| Reviews | [Security](docs/reviews/SECURITY_REVIEW_MODULE_44.md) · [Accessibility](docs/reviews/ACCESSIBILITY_REVIEW_MODULE_45.md) · [Performance](docs/reviews/E2E_AND_PERFORMANCE_MODULE_46.md) |
+| Releases | [Changelog](CHANGELOG.md) · [Release configuration](docs/release/RELEASE_CONFIGURATION_MODULE_48.md) |
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
