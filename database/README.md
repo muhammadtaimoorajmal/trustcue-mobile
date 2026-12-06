@@ -1,5 +1,4 @@
 # Database
 
-This directory will contain future database definitions, migrations where applicable, synthetic fixtures, and database documentation for TrustCue.
-Implementation has not yet started.
-
+PostgreSQL migrations, RLS policies and SQL test suites live on the [`database`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/database) branch and are integrated on [`main`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main/database).
+This folder on the `frontend` branch is only a pointer.

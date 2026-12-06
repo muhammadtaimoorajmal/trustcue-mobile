@@ -118,7 +118,7 @@ In strict adherence to the project boundary rules (no developer account fees, no
 | **OWN-02** | Identity Verification | Complete Google identity verification (Government ID, legal name, address verification). | Owner Action |
 | **OWN-03** | Web Resource Hosting | Publish `docs/privacy/privacy_policy.html` and `account_deletion.html` to a public URL (e.g. GitHub Pages at `https://<username>.github.io/trustcue-mobile/privacy/...`). | Prepared in repo; pending owner publish |
 | **OWN-04** | Play Console Store Listing | Copy metadata and upload graphic assets from `docs/store_assets/` into Play Console. | Prepared in repo; pending owner submission |
-| **OWN-05** | Data Safety Declarations | Fill out the Play Console Data Safety questionnaire using `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`. | Prepared in repo; pending owner submission |
+| **OWN-05** | Data Safety Declarations | Fill out the Play Console Data Safety questionnaire using `docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`. | Prepared in repo; pending owner submission |
 | **OWN-06** | App Access Setup | Create test reviewer account in Supabase Dashboard and input credentials into Play Console App Access form. | Prepared in repo; pending owner input |
 | **OWN-07** | AAB Upload (Internal Track) | Upload `app-release.aab` to Internal Testing track. | Built & verified; pending owner upload |
 | **OWN-08** | Closed Testing Enrollment | Recruit 15–20 testers, configure Closed Testing track, and maintain for 14 days. | Pending owner activation |

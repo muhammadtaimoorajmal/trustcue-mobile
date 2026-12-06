@@ -94,8 +94,8 @@ The following register details the reconciliation of every individual module in 
 | **46** | Physical Device Performance & Benchmarks | Real device verification on Vivo V2207: cold launch, memory, JIT/AOT. | `test/e2e/module46_e2e_performance_test.dart` | 1,000-report batch insert in 794ms; query in 21ms; 0 native crashes. | **Verified / Complete** | Resolved 6 empirical physical device defects. |
 | **47** | CI/CD, Deployment & Live Recovery | Production Render web service, Supabase migrations 00007–00008, live sync. | `render.yaml`, `database/migrations/00007_enforce_sync_opt_in.sql` | Live probes return 200; concurrent upload/purge tests pass. | **Verified / Complete** | Applied atomic upload/purge protection trigger. |
 | **48** | Android Release Packaging & Signing | Production R8 code shrinking, 4096-bit RSA keystore, APK Signature Scheme v2. | `android/app/build.gradle`, `android/key.properties` | `apksigner` verifies v2 signature; in-place upgrade verified on device. | **Verified / Complete** | Verified OpenSSL PBKDF2 encrypted keystore backup. |
-| **49** | Play Console Listing & Compliance | Play Store listing copy, authentic screenshots, Data Safety disclosures. | `docs/PLAY_STORE_LISTING_MODULE_49.md`, `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md` | Programmatic character counts pass (25/30, 77/80, 3358/4000); live TLS 1.3 verified. | **Verified / Complete** | Added functional account deletion request generator. |
-| **50** | Final Audit, Reconciled Quality Gates & Handover | Complete 50-module audit, four-branch reconciliation, reproducible release build with verified cloud configuration, physical device verification. | `docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`, `frontend/scripts/build_release.ps1` | 1,136 automated tests pass (981 Flutter, 142 backend, 13 database); CI 100% green; release APK signed and cloud-configured; device install verified. | **In Progress** | Modules 50A, 50B, 50C, 50C.1, 50D, and 50E.1 complete; physical device verified on Vivo V2207. |
+| **49** | Play Console Listing & Compliance | Play Store listing copy, authentic screenshots, Data Safety disclosures. | `docs/release/PLAY_STORE_LISTING_MODULE_49.md`, `docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md` | Programmatic character counts pass (25/30, 77/80, 3358/4000); live TLS 1.3 verified. | **Verified / Complete** | Added functional account deletion request generator. |
+| **50** | Final Audit, Reconciled Quality Gates & Handover | Complete 50-module audit, four-branch reconciliation, reproducible release build with verified cloud configuration, physical device verification. | `docs/reviews/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`, `frontend/scripts/build_release.ps1` | 1,136 automated tests pass (981 Flutter, 142 backend, 13 database); CI 100% green; release APK signed and cloud-configured; device install verified. | **In Progress** | Modules 50A, 50B, 50C, 50C.1, 50D, and 50E.1 complete; physical device verified on Vivo V2207. |
 
 ---
 
@@ -112,7 +112,7 @@ During the final Module 50 audit, ten specific architectural, security, and docu
   - `Verified using v3 scheme (APK Signature Scheme v3): false`
   - `Signer #1 certificate DN: CN=TrustCue Release Signer, OU=Mobile Security, O=TrustCue, L=London, ST=Greater London, C=GB`
   - `Signer #1 key algorithm: 4096-bit RSA with SHA-256`
-- **Resolution:** Documentation updated in `docs/RELEASE_CONFIGURATION_MODULE_48.md` with verbatim verification output.
+- **Resolution:** Documentation updated in `docs/release/RELEASE_CONFIGURATION_MODULE_48.md` with verbatim verification output.
 
 ### 3.2 In-Place Reinstall vs. Clean Install Upgrade Proof
 - **Initial Report Claim:** Release APK was installed on hardware, but proof of seamless upgrade persistence without signature collision was absent.
@@ -139,7 +139,7 @@ During the final Module 50 audit, ten specific architectural, security, and docu
   - **Path 1 (AI Analysis):** `analysis_workflow_controller.dart` calls `POST /api/v1/analysis/ai`. This requires explicit user consent via `ai_consent_dialog.dart`. It transmits the redacted message text to the backend, which forwards it to Groq Cloud over TLS 1.3 without saving to disk or database.
   - **Path 2 (Cloud Sync):** `sync_service.dart` calls `POST /api/v1/sync/reports`. The payload schema (`SyncPushRequest`) strictly includes: `id` (UUID), `sync_generation` (int), `category` (string), `confidence` (string), `summary` (sanitized string), and `timestamp` (ISO 8601).
   - **Enforcement:** PostgreSQL migration `00007_enforce_sync_opt_in.sql` enforces table constraints rejecting any payload containing `raw_text`, `original_message`, or `evidence_quotes`.
-- **Resolution:** Code citations and architectural boundary verified in `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`.
+- **Resolution:** Code citations and architectural boundary verified in `docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`.
 
 ### 3.5 Live TLS 1.3 Handshake Verification
 - **Initial Report Claim:** Transport security claimed TLS 1.3 based on cloud platform documentation.
@@ -153,15 +153,15 @@ During the final Module 50 audit, ten specific architectural, security, and docu
 - **Empirical Re-Verification:**
   - **Auth Tokens:** Encrypted at rest using `flutter_secure_storage: 11.2.0`, which utilizes the Android KeyStore provider with AES-256-GCM cipher encryption and RSA master key wrapping.
   - **Report Database (`trustcue_local.db`):** Standard SQLite database stored in the app-private internal storage directory (`/data/user/0/io.github.muhammadtaimoorajmal.trustcue/databases/trustcue_local.db`). It is isolated by the Android Linux kernel UID sandbox and protected against extraction via `android:allowBackup="false"` in `AndroidManifest.xml`.
-- **Resolution:** Disclosures updated in `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md` and `docs/privacy/PRIVACY_POLICY.md` to precisely distinguish cryptographic token encryption from OS sandbox isolation.
+- **Resolution:** Disclosures updated in `docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md` and `docs/privacy/PRIVACY_POLICY.md` to precisely distinguish cryptographic token encryption from OS sandbox isolation.
 
 ### 3.7 Programmatic Play Store Character Count Compliance
 - **Initial Report Claim:** Store listing metadata had not been programmatically validated against Google Play character limits.
-- **Empirical Re-Verification:** Executed Python character counter parsing exact strings from `docs/PLAY_STORE_LISTING_MODULE_49.md`:
+- **Empirical Re-Verification:** Executed Python character counter parsing exact strings from `docs/release/PLAY_STORE_LISTING_MODULE_49.md`:
   - **App Title:** `"TrustCue: Scam Indicators"` -> Exactly 25 / 30 characters (Passed).
   - **Short Description:** `"Understand suspicious messages and links with privacy-first on-device checks."` -> Exactly 77 / 80 characters (Passed).
   - **Full Description:** Structured markdown text -> Exactly 3,358 / 4,000 characters (Passed).
-- **Resolution:** Full metadata adherence documented in `docs/PLAY_STORE_LISTING_MODULE_49.md`.
+- **Resolution:** Full metadata adherence documented in `docs/release/PLAY_STORE_LISTING_MODULE_49.md`.
 
 ### 3.8 Functional External Account Deletion Request Generator
 - **Initial Report Claim:** Account deletion web page had plain text instructions without an active mechanism.
@@ -173,7 +173,7 @@ During the final Module 50 audit, ten specific architectural, security, and docu
 
 ### 3.9 Reviewer Test Account Setup Runbook
 - **Initial Report Claim:** Play Store reviewers would get stuck if test account emails required inbox confirmation.
-- **Empirical Re-Verification:** Authored step-by-step administrator instructions in `docs/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md` to create `play_reviewer@trustcue.internal` directly in the Supabase Auth Dashboard with `Auto Confirm User?` enabled.
+- **Empirical Re-Verification:** Authored step-by-step administrator instructions in `docs/release/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md` to create `play_reviewer@trustcue.internal` directly in the Supabase Auth Dashboard with `Auto Confirm User?` enabled.
 - **Resolution:** Ensures Google Play reviewers have instant access to authenticated features (Settings, Sync, AI analysis) without email deliverability hurdles.
 
 ### 3.10 Verified OpenSSL PBKDF2 Keystore Backup Command
@@ -194,7 +194,7 @@ During the final Module 50 audit, ten specific architectural, security, and docu
     - `build/app/outputs/bundle/release/app-release.aab`: Exact size `82,220,305` bytes (~78.41 MB), SHA-256 `92E3A38F8DD748A924738C8A4D1805AD1E96B7274112500E57A5E097B233D43C`.
     - Streamed to connected Vivo V2207 via `adb install -r`: Verified in-place upgrade (`lastUpdateTime=2026-10-19 14:56:21`, preserving `firstInstallTime=2026-10-18 21:53:59`).
   - `apksigner.bat verify --verbose --print-certs`: Verified with APK Signature Scheme v2. Signer certificate: `CN=TrustCue Release Signer, OU=Mobile Security, O=TrustCue, L=London, ST=Greater London, C=GB`, 4096-bit RSA, SHA-256 digest `66b3fb995dca5ac2ca17bed79c9d746536832129d4ee3d384561f1f609cbcd9f`, SHA-1 digest `9935e0eafeabc7df05f7ad2cff6cbb5d695171d3`.
-- **Resolution:** Full universal multi-ABI binaries with bundled ML Kit models and embedded cloud configuration verified on physical storage. Reconciled in `docs/RELEASE_CONFIGURATION_MODULE_48.md` and `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`.
+- **Resolution:** Full universal multi-ABI binaries with bundled ML Kit models and embedded cloud configuration verified on physical storage. Reconciled in `docs/release/RELEASE_CONFIGURATION_MODULE_48.md` and `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`.
 
 ### 3.12 Comprehensive Supplied Test Fixtures Acceptance & Rule Generalization
 - **Initial Report Claim:** Automated tests passed on synthetic fixtures, but full acceptance testing on user-supplied real-world scam corpora (`Testing Data/`) was required.
@@ -206,7 +206,7 @@ During the final Module 50 audit, ten specific architectural, security, and docu
   - **Full Suite Integrity:** Automated test suite `frontend/test/fixtures/acceptance_fixtures_test.dart` passes cleanly; full frontend test suite remains 100% green (870 / 870 tests).
   - **Physical Device Workflow Verification:** Verified process-restart retention in `trustcue_local.db` across `am force-stop`, detailed evidence citation offset rendering, native ShareSheet TXT and PDF export with Latin typography fallback notice, and reactive SQLite scoped deletion.
   - **Input Fidelity & Escaping Root Cause:** Resolved shell `$1` variable expansion during intent dispatch via single-quoted argument escaping, guaranteeing faithful character-exact input delivery.
-- **Resolution:** Authored authoritative reference register `docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`.
+- **Resolution:** Authored authoritative reference register `docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`.
 
 ### 3.13 Frontend CI Repair & Cross-Platform Fixture Resolution
 - **Defect Identified:** Frontend CI run failed on GitHub Actions runner (`ubuntu-latest`) at formatting check (`Check Code Formatting`) and test fixture resolution.
@@ -523,8 +523,8 @@ The following table centralizes all external, account-level, and financial tasks
 | **OWN-00** | Keystore Disaster Recovery | Execute encrypted backup of `upload-keystore.jks` and `key.properties` to an external USB drive using the verified OpenSSL command. | Ready for Owner Execution |
 | **OWN-01** | Google Play Console | Register Google Play Developer Account ($25 one-time registration fee at `play.google.com/console`). | Awaiting Owner Registration |
 | **OWN-02** | Play Console App Creation | Create new application entry: Name: `"TrustCue"`, Default language: `en-US`, App, Free. | Blocked by OWN-01 |
-| **OWN-03** | Play Console Store Listing | Copy listing copy from `docs/PLAY_STORE_LISTING_MODULE_49.md` and upload graphic assets from `docs/store_assets/`. | Blocked by OWN-02 |
-| **OWN-04** | Data Safety Questionnaire | Fill out Data Safety form in Play Console using the exact answers in `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`. | Blocked by OWN-02 |
+| **OWN-03** | Play Console Store Listing | Copy listing copy from `docs/release/PLAY_STORE_LISTING_MODULE_49.md` and upload graphic assets from `docs/store_assets/`. | Blocked by OWN-02 |
+| **OWN-04** | Data Safety Questionnaire | Fill out Data Safety form in Play Console using the exact answers in `docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`. | Blocked by OWN-02 |
 | **OWN-05** | App Access / Reviewer Credentials | Create `play_reviewer@trustcue.internal` in Supabase Auth (Auto Confirm = True) and enter credentials in Play Console. | Blocked by OWN-02 |
 | **OWN-06** | Privacy Policy & Deletion URLs | Enter public URLs in Play Console: `privacy_policy.html` and `account_deletion.html` once hosted. | Blocked by OWN-02 |
 | **OWN-07** | AAB Upload to Internal Track | Upload `frontend/build/app/outputs/bundle/release/app-release.aab` to Internal Testing track. | Blocked by OWN-02 |

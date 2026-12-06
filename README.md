@@ -1,203 +1,198 @@
-# TrustCue
-
 <p align="center">
   <img src="docs/assets/banner.svg" alt="TrustCue · Offline-First Scam Awareness" width="100%">
 </p>
 
+<h1 align="center">TrustCue</h1>
+
 <p align="center">
+  <b>Spot the signs of a scam before you reply, pay, or click.</b><br>
+  An open-source, offline-first Android app that checks suspicious messages, screenshots, links and QR codes on your phone.
+</p>
+
+<p align="center">
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/muhammadtaimoorajmal/trustcue-mobile?label=Release&color=00695C&logo=android&logoColor=white"></a>
   <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/frontend-ci.yml"><img alt="Frontend CI" src="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/frontend-ci.yml/badge.svg?branch=frontend"></a>
   <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/backend-ci.yml"><img alt="Backend CI" src="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/backend-ci.yml/badge.svg?branch=backend"></a>
   <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml"><img alt="Database CI" src="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml/badge.svg?branch=database"></a>
-  <a href="https://trustcue-backend.onrender.com/health"><img alt="Live API" src="https://img.shields.io/badge/Live%20API-Render%20%2Fhealth-2ea44f?logo=render&logoColor=white"></a>
+  <a href="https://trustcue-backend.onrender.com/health"><img alt="Live API" src="https://img.shields.io/badge/Live%20API-online-2ea44f?logo=render&logoColor=white"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
-  <img alt="English · اردو" src="https://img.shields.io/badge/UI-English%20%C2%B7%20%D8%A7%D8%B1%D8%AF%D9%88%20RTL-00695C">
-  <img alt="Platform: Android" src="https://img.shields.io/badge/Platform-Android%2024%2B-3DDC84?logo=android&logoColor=white">
+  <br>
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-Python%203.13-009688?logo=fastapi&logoColor=white">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-PostgreSQL%2017-3FCF8E?logo=supabase&logoColor=white">
+  <img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white">
+  <img alt="English and Urdu" src="https://img.shields.io/badge/UI-English%20%C2%B7%20%D8%A7%D8%B1%D8%AF%D9%88-00695C">
 </p>
 
-**TrustCue** is an open-source, offline-first Android app that helps anyone inspect suspicious messages, screenshots, links, and QR codes for scam indicators — without uploading private conversations or images. Every core check runs on the device, no account is required, and results are presented as *indicators, not verdicts*.
+<p align="center">
+  <a href="#-demo">Demo</a> ·
+  <a href="#-features">Features</a> ·
+  <a href="#-how-it-works">How it works</a> ·
+  <a href="#-install">Install</a> ·
+  <a href="#-architecture">Architecture</a> ·
+  <a href="#-branches">Branches</a> ·
+  <a href="#-quality">Quality</a> ·
+  <a href="#-documentation">Docs</a>
+</p>
 
 ---
 
-## Screenshots
+TrustCue helps anyone look at a suspicious message calmly. Paste the text, share a screenshot, or scan a QR code, and TrustCue highlights the exact words that look like common scam tactics: urgency, requests for codes or passwords, prize claims, fake job offers, guaranteed returns and risky links.
+
+- **Private by default.** Every core check runs on the phone. Nothing is uploaded, and no account is needed.
+- **Indicators, not verdicts.** TrustCue never says a message is "safe" or "a scam". It shows the evidence and the safe next steps, so you decide.
+- **For everyone.** English and Urdu with full right-to-left layout, TalkBack support, 200% text size and high-contrast themes.
+
+## 🎬 Demo
+
+<p align="center">
+  <img src="docs/assets/demo/splash.gif" width="240" alt="Animated splash screen opening into the home screen">
+  &nbsp;&nbsp;
+  <img src="docs/assets/demo/analysis.gif" width="240" alt="Checking a message and reading the highlighted evidence">
+  &nbsp;&nbsp;
+  <img src="docs/assets/demo/urdu.gif" width="240" alt="Switching the interface to Urdu, right to left">
+</p>
+<p align="center"><sub>Animated splash · checking a message · English and Urdu (right to left). Recorded on a physical Android phone.</sub></p>
+
+## ✨ Features
 
 <table>
   <tr>
-    <td align="center"><img src="docs/assets/screenshots/home_en.png" width="200" alt="Home screen in English"><br><sub>Home · English</sub></td>
-    <td align="center"><img src="docs/assets/screenshots/home_ur.png" width="200" alt="Home screen in Urdu, right-to-left"><br><sub>Home · اردو RTL</sub></td>
-    <td align="center"><img src="docs/assets/screenshots/language_selector_ur.png" width="200" alt="Language selector in Urdu"><br><sub>Language selector</sub></td>
-    <td align="center"><img src="docs/assets/screenshots/analysis_result_en.png" width="200" alt="Local analysis results"><br><sub>On-device analysis</sub></td>
+    <td width="33%" valign="top"><h4>🔍 Four ways to check</h4>Paste text, share from any app, pick a screenshot (on-device OCR), or scan a QR code. Links are inspected offline and never opened.</td>
+    <td width="33%" valign="top"><h4>🧠 10-rule local engine</h4>Deterministic rules for urgency, credential and one-time-code requests, impersonation, payments, prizes, jobs, investments, account threats and risky links.</td>
+    <td width="33%" valign="top"><h4>🖍️ Evidence trail</h4>Each indicator highlights the exact words behind it, with plain-language guidance on what to do next.</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/store_assets/screenshots/screen1_home_dashboard.png" width="200" alt="Home dashboard"><br><sub>Home dashboard</sub></td>
-    <td align="center"><img src="docs/store_assets/screenshots/screen2_privacy_review.png" width="200" alt="Privacy review before analysis"><br><sub>PII review gate</sub></td>
-    <td align="center"><img src="docs/store_assets/screenshots/screen3_analysis_results.png" width="200" alt="Analysis results with evidence"><br><sub>Evidence trail</sub></td>
-    <td align="center"><img src="docs/store_assets/screenshots/screen4_evidence_export.png" width="200" alt="Privacy-reviewed export"><br><sub>Report export</sub></td>
+    <td valign="top"><h4>🛡️ Privacy review gate</h4>Card numbers, one-time codes, phone numbers and emails are detected and redacted before any optional upload.</td>
+    <td valign="top"><h4>☁️ Optional Cloud AI</h4>With your consent, a second opinion from an AI model whose every claim must quote the original message exactly.</td>
+    <td valign="top"><h4>🗂️ History and exports</h4>Searchable local history, filters, bulk delete, and privacy-reviewed <code>.txt</code> / <code>.pdf</code> reports.</td>
+  </tr>
+  <tr>
+    <td valign="top"><h4>🔄 Metadata-only sync</h4>Optional account sync stores only a 6-field summary, never message text or images. Purge or delete your account at any time.</td>
+    <td valign="top"><h4>🌐 English · اردو</h4>A full Urdu interface with right-to-left layout, and safe left-to-right display of emails, IDs and links.</td>
+    <td valign="top"><h4>♿ Accessible</h4>TalkBack labels, 200% font scale without overflow, WCAG AAA high-contrast themes, 48 dp touch targets and reduced motion.</td>
   </tr>
 </table>
 
----
+## 📱 Screenshots
 
-## Quality at a Glance
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/home_en.png" width="190" alt="Home screen in English"><br><sub>Home · English</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/home_ur.png" width="190" alt="Home screen in Urdu, right to left"><br><sub>Home · اردو</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen2_privacy_review.png" width="190" alt="Privacy review before analysis"><br><sub>Privacy review</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen3_analysis_results.png" width="190" alt="Analysis results with highlighted evidence"><br><sub>Evidence trail</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/store_assets/screenshots/screen1_home_dashboard.png" width="190" alt="Home dashboard"><br><sub>Home dashboard</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/language_selector_ur.png" width="190" alt="Language selector in Urdu"><br><sub>Language selector</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/analysis_result_en.png" width="190" alt="On-device analysis result"><br><sub>On-device result</sub></td>
+    <td align="center"><img src="docs/store_assets/screenshots/screen4_evidence_export.png" width="190" alt="Privacy-reviewed report export"><br><sub>Report export</sub></td>
+  </tr>
+</table>
 
-| Metric | Result |
-| :--- | :--- |
-| Flutter tests (unit, widget, integration) | **1,191** passing · `flutter analyze` 0 issues · `dart format` clean |
-| Backend tests (FastAPI) | **193** Pytest passing · Ruff clean · OpenAPI 3.1 valid |
-| Database tests | **16** static schema/policy checks + **10** PostgreSQL RLS SQL suites |
-| On-device OCR accuracy | **98.96%** character accuracy (19-image real-world corpus, ML Kit Latin) |
-| Release cold launch | **1,414 ms** (signed release APK on a physical Android phone) |
-| Release artifact | R8-shrunk, v2-signed APK / AAB via `frontend/scripts/build_release.ps1` |
+## ⚙️ How it works
 
----
+```mermaid
+flowchart LR
+    A["📥 Input<br/>text · share · screenshot · QR"] --> B["🔤 On-device OCR<br/>and QR decoding"]
+    B --> C["🛡️ Privacy review<br/>redact PII"]
+    C --> D["🧠 10-rule engine<br/>on the phone"]
+    D --> E["🖍️ Evidence trail<br/>and safe next steps"]
+    E --> F["🗂️ Local history<br/>and exports"]
+    C -. "optional, with consent" .-> G["☁️ Cloud AI<br/>grounded in the original text"]
+    G -.-> E
+```
 
-## Architecture
+## 📦 Install
+
+1. Open the [latest release](https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest) on an Android 7.0 (API 24) or newer phone.
+2. Download `TrustCue-v1.0.1.apk` and open it. Allow installs from your browser or file manager if Android asks.
+3. Optionally, check the file against the SHA-256 hash published with the release.
+
+The app works fully offline. Signing in is only needed for the optional Cloud AI and sync features.
+
+### Build from source
+
+```bash
+git clone https://github.com/muhammadtaimoorajmal/trustcue-mobile.git
+cd trustcue-mobile/frontend
+flutter pub get
+flutter test        # unit, widget and integration suites
+flutter run         # runs fully offline; no account or backend needed
+```
+
+Optional cloud features need a Supabase project and the FastAPI backend. See the [backend setup guide](https://github.com/muhammadtaimoorajmal/trustcue-mobile/blob/main/backend/docs/SETUP_GUIDE.md), the [database guide](https://github.com/muhammadtaimoorajmal/trustcue-mobile/blob/main/database/docs/SETUP_AND_MIGRATION_GUIDE.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for signed release builds and device testing.
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    subgraph Phone["📱 Android phone (offline-first)"]
+        UI["Flutter UI<br/>GetX · English/Urdu"] --> Engine["Local engine<br/>OCR · QR · 10 rules"]
+        Engine --> SQLite[("SQLite<br/>history")]
+    end
+    subgraph Cloud["☁️ Optional, consent-gated cloud"]
+        API["FastAPI on Render<br/>/health · /ready"] --> DB[("Supabase PostgreSQL 17<br/>RLS · Auth · Storage")]
+        API --> LLM["Groq LLM<br/>grounded output"]
+    end
+    UI -- "HTTPS, opt-in" --> API
+```
 
 | Layer | Technology | Responsibility |
 | :--- | :--- | :--- |
-| **Mobile client** | Flutter · Dart · GetX · SQLite | Text, screenshot (ML Kit OCR), link and QR intake; PII redaction gate; 10-rule local engine; evidence highlighting; history, search and exports; English · اردو RTL UI |
-| **Cloud API** *(optional)* | FastAPI · Python 3.13 · Docker on Render | Consent-gated Cloud AI analysis with exact evidence grounding, daily quotas, profile/avatar, metadata-only sync, account deletion |
-| **Cloud data & auth** *(optional)* | Supabase PostgreSQL 17.11 · GoTrue · Storage | Accounts, RLS-isolated tables, private `avatars` bucket, durable quota reservations, 6-key sync allowlist |
-| **Local mirror** | XAMPP MariaDB · phpMyAdmin | Offline inspection mirror of the cloud schema with synthetic seeds |
+| **Mobile client** | Flutter · Dart · GetX · SQLite · ML Kit | Text, screenshot, link and QR intake; PII redaction; 10-rule engine; evidence highlighting; history and exports; English and Urdu |
+| **Cloud API** *(optional)* | FastAPI · Python 3.13 · Docker on Render | Consent-gated Cloud AI with exact evidence grounding, daily quotas, profile and avatar, metadata-only sync, account deletion |
+| **Data and auth** *(optional)* | Supabase PostgreSQL 17 · Auth · Storage | Accounts, row-level-security tables, private avatars bucket, durable quota reservations |
+| **Local mirror** | XAMPP MariaDB · phpMyAdmin | Offline inspection copy of the cloud schema with synthetic seed data |
 
-```text
- Android phone (offline-first)                     Optional, consent-gated cloud
-┌──────────────────────────────────┐   HTTPS   ┌───────────────────────┐   ┌────────────────────────────┐
-│ Flutter UI ─► Redaction gate     │ ────────► │ FastAPI on Render     │──►│ Supabase PostgreSQL + Auth │
-│   ─► 10-rule engine ─► Evidence  │  (opt-in) │ /health · /ready · AI │   │ RLS · Storage · Quotas     │
-│   ─► SQLite history & exports    │           └───────────────────────┘   └────────────────────────────┘
-└──────────────────────────────────┘
-```
-
----
-
-## Branches
+## 🌿 Branches
 
 | Branch | Contents | CI |
 | :--- | :--- | :--- |
-| [`main`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main) | Integrated release: `frontend/`, `backend/`, `database/`, `docs/` | All three workflows |
-| [`frontend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/frontend) | Flutter client, Android bridge, project docs and evidence | `frontend-ci.yml` — format, analyze, tests, debug APK |
-| [`backend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/backend) | FastAPI service, Dockerfile, `render.yaml` (Render auto-deploy) | `backend-ci.yml` — Ruff, OpenAPI, Pytest |
-| [`database`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/database) | PostgreSQL migrations `00001`–`00010`, RLS policies, SQL suites, MariaDB mirror | `database-ci.yml` — static checks + `postgres:16-alpine` RLS suite |
+| [`main`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main) | Integrated release: `frontend/`, `backend/`, `database/` and `docs/` | All three workflows |
+| [`frontend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/frontend) | Flutter Android client, project documentation and verification evidence | `frontend-ci.yml`: format, analyze, tests, debug APK |
+| [`backend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/backend) | FastAPI service, OpenAPI contract, Dockerfile and `render.yaml` | `backend-ci.yml`: Ruff, OpenAPI, Pytest |
+| [`database`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/database) | PostgreSQL migrations `00001`–`00010`, RLS policies, SQL suites, MariaDB mirror | `database-ci.yml`: static checks and a PostgreSQL 16 RLS suite |
 
----
+Work happens on `frontend`, `backend` and `database`; each is merged into `main` for a release.
 
-## Quick Start
+## ✅ Quality
 
-```bash
-git clone -b frontend https://github.com/muhammadtaimoorajmal/trustcue-mobile.git
-cd trustcue-mobile/frontend
-flutter pub get
-flutter run        # fully offline; pass --dart-define-from-file to enable optional Cloud AI / sync
-```
+| Check | Result |
+| :--- | :--- |
+| Flutter tests (unit, widget, integration) | **1,191** passing · `flutter analyze` 0 issues · `dart format` clean |
+| Backend tests | **193** Pytest passing · Ruff clean · OpenAPI 3.1 valid |
+| Database tests | **16** static schema and policy checks · **10** PostgreSQL RLS suites |
+| On-device OCR accuracy | **98.96%** character accuracy on 19 real-world screenshots |
+| Release cold launch | **1,414 ms** on a physical Android phone |
+| Release build | R8-shrunk, v2-signed APK and AAB |
 
-Signed release build and install (Windows PowerShell):
+## 🔒 Privacy principles
 
-```powershell
-cd frontend
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_release.ps1 -Install
-```
+- Core analysis runs entirely on the device. Nothing leaves the phone unless you ask for Cloud AI or turn on sync.
+- A review gate catches card numbers, one-time codes, phone numbers and emails before any optional upload.
+- Sync stores a 6-field summary only: never message text, excerpts or screenshots.
+- Backups and device-to-device transfer of app data are disabled, and cleartext network traffic is blocked.
 
-Cloud API health: [`/health`](https://trustcue-backend.onrender.com/health) · [`/ready`](https://trustcue-backend.onrender.com/ready)
+Read the [Privacy Policy](docs/privacy/PRIVACY_POLICY.md) and [Account Deletion](docs/privacy/ACCOUNT_DELETION.md) pages.
 
----
+## 📚 Documentation
 
-## Roadmap Progress (Modules 01–80 verified)
+| Topic | Documents |
+| :--- | :--- |
+| Design | [Architecture](docs/ARCHITECTURE.md) · [Data contracts](docs/DATA_CONTRACTS.md) · [Design specification](docs/DESIGN_SPEC.md) · [Brand board](docs/design/brand_board.svg) |
+| Development | [Development and device testing](docs/DEVELOPMENT.md) · [Roadmap](docs/ROADMAP.md) · [Project state](docs/PROJECT_STATE.md) · [Module log](docs/MODULE_LOG.md) |
+| Reviews | [Security](docs/reviews/SECURITY_REVIEW_MODULE_44.md) · [Accessibility](docs/reviews/ACCESSIBILITY_REVIEW_MODULE_45.md) · [Performance](docs/reviews/E2E_AND_PERFORMANCE_MODULE_46.md) · [Completion register](docs/COMPLETION_REGISTER.md) |
+| Release | [Changelog](CHANGELOG.md) · [Release configuration](docs/release/RELEASE_CONFIGURATION_MODULE_48.md) · [Store listing](docs/release/PLAY_STORE_LISTING_MODULE_49.md) · [Data safety](docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md) |
+| Community | [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) |
 
-- **Phases 1–6 — Core client, local analysis & PII redaction (01–58):** onboarding, text/screenshot/link/QR intake, ML Kit OCR, 10-rule engine, evidence highlighting, redaction gate, SQLite history, exports.
-- **Phase 7 — Live cloud services (59–69):** Render FastAPI, Supabase Auth/Storage, Cloud AI with grounding, durable quotas, metadata-only sync, purge and account deletion.
-- **Phase 8 — Data controls (70–75):** stress-tested history, rule precision, PDF typography, retention automation, cascade deletion, manifest lockdown.
-- **Phase 9 — Accessibility & polish (76–80, active):** TalkBack, 200% font scale, WCAG AAA high contrast, redaction span tool, English · اردو RTL, profile/avatar reliability and splash polish.
+## 🤝 Contributing
 
-See [CHANGELOG.md](CHANGELOG.md) and the [Completion Register](docs/COMPLETION_REGISTER.md) for module-level evidence.
+Bug reports and ideas are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and report security problems privately as described in [SECURITY.md](SECURITY.md).
 
----
+## 📄 License
 
-## Project Documentation
-- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Completion Register (Modules 01–100)](docs/COMPLETION_REGISTER.md)
-- [Whole-Project Status Review](docs/reports/PROJECT_STATUS_AFTER_MODULE_65.md)
-- [Module 70 Evidence & Review Gate](docs/evidence/module_70/MODULE_70_EVIDENCE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Data Contracts](docs/DATA_CONTRACTS.md)
-- [Design Specification](docs/DESIGN_SPEC.md)
-- [Design Brand Board](docs/design/brand_board.svg)
-- [Project State](docs/PROJECT_STATE.md) &middot; [Module Log](docs/MODULE_LOG.md)
+TrustCue is open-source software released under the [MIT License](LICENSE).
 
----
-
-## Development & Phone Verification
-To verify the development baseline, navigate to the `frontend/` directory and run the following checks:
-
-```bash
-cd frontend
-dart format --output=none --set-exit-if-changed lib test integration_test
-flutter analyze --no-pub
-flutter test --no-pub
-flutter build apk --debug --no-pub -t lib/main.dart
-```
-
-These commands assume dependencies are already resolved. On a fresh checkout, run `flutter pub get` with the installed compatible SDK and review any manifest/lockfile changes; GetX is pinned exactly to `4.7.3`.
-
-Module 13 adds `shared_preferences: 2.5.6` and uses `SharedPreferencesAsync`. On Windows, new Pub downloads can stay project-local by setting `$env:PUB_CACHE = Join-Path (Get-Location) '.pub-cache'` in the current terminal before `flutter pub get`; `.pub-cache/` is ignored. This is a process-scoped setting, not a global environment change. Flutter's SDK lock/cache and the existing Gradle cache still require their normal external-directory access.
-
-Startup reads only `trustcue.onboarding.completed_version` (integer `1`), with a labeled loading state and Retry on read failure. Missing, invalid, or old values show onboarding. Successful acknowledgment waits for saving before replacing onboarding with Home; failures stay retryable. About's “Review safe-use guidance” action reuses the content without saving or asking again. Local report history, full-text search, and filtering are implemented on `/history`, and the temporary counter demonstration is retired.
-
-On Windows, run the focused navigation suite first with a bounded runner, then the unfiltered suite (both execute `flutter test --no-pub --reporter expanded`):
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tool/test.ps1 -Suite navigation -TimeoutSeconds 180
-powershell -NoProfile -ExecutionPolicy Bypass -File tool/test.ps1 -Suite all -TimeoutSeconds 180
-```
-
-Navigation widget tests also have explicit 20-second per-test limits. The runner stores logs in ignored `build/test-runner/`, propagates failures, and stops only its own process tree if the wall-clock limit expires. From the repository root, run `git diff --check` before checkpointing. Tests cover selected accessibility properties, not comprehensive accessibility certification.
-
-### Verified Toolchain
-- **Flutter:** 3.47.4 (stable channel)
-- **Dart SDK:** 3.13.3
-- **NDK:** 30.0.16138531 (installed metadata: r30-beta3; pinned in `frontend/android/app/build.gradle.kts`)
-- **Gradle Wrapper:** 9.3.1
-- **Java:** Eclipse Adoptium OpenJDK 21.0.12.1 (Temurin-21.0.12.1+1 LTS, hotspot) runtime, Java/Kotlin 17 compilation targets
-- **Android SDK:** Compile SDK 36, Target SDK 36, Minimum SDK 24 (verified via `aapt dump badging`, aligned with Google ML Kit requirements)
-- **Local SQLite Database:** `trustcue_local.db` (`database_constants.dart`)
-- **Platform limits:** iOS identity/build verification remains future work (scaffold bundle ID `com.trustcue.trustcueMobile` differs from Android). Internal route tests do not establish platform deep-link support.
-
-### Physical Phone Testing via VS Code
-1. Enable **Developer Options** and **USB Debugging** on your Android device.
-2. Connect your device via USB (select "File Transfer" or "PTP" mode if prompted).
-3. Open a terminal and run `flutter devices` to ensure your device is listed and authorized. If it says "unauthorized", check your phone screen to accept the USB debugging prompt.
-4. Open `trustcue-mobile` as the VS Code workspace root so `.vscode/launch.json` resolves `frontend/` correctly. Go to **Run and Debug** (`Ctrl+Shift+D`).
-5. Select **"TrustCue Mobile"** from the dropdown configuration and click the green Play button to launch.
-6. Verify the Home dashboard renders the headline ("Understand the signals."), development status notice, and three input option cards. Tap any input method card to inspect its preparation screen, return to Home via back arrow or system back gesture, and check safe-use guidance review. Background/resume should stay responsive while the process remains alive.
-
-### Running Integration Tests
-To run automated device integration tests, first get your device identifier by running:
-```bash
-flutter devices
-```
-Then run the integration test suite, replacing `<ACTUAL_DEVICE_ID>` with your specific device ID:
-```bash
-flutter test --no-pub integration_test/app_smoke_test.dart -d "<ACTUAL_DEVICE_ID>"
-```
-
-Stop an existing VS Code debug session through its Stop button before installing the integration-test build. For a bounded Windows run, use `powershell -NoProfile -ExecutionPolicy Bypass -File tool/test.ps1 -Suite device -DeviceId "<ACTUAL_DEVICE_ID>" -TimeoutSeconds 600`. The device test body has a two-minute timeout. Afterward, restore the normal application using the command below.
-
-Human confirmation is still needed for Home dashboard visual layout, input option navigation, return-to-home behavior, ordinary background/resume, native back animations, theme readability, enlarged text, rotation, and real keyboard/component-preview behavior. Report each observation explicitly; on failure provide the action, expected/actual result, terminal error, and screenshot or recording. Automated framework back tests do not verify native predictive-back visuals. Integration into `main` remains gated on outstanding verification.
-
-The device test preserves the previous onboarding value, changes only that key, and restores it in teardown. It verifies real-adapter save/read and startup reconstruction; that reconstruction is not a process restart. Widget tests use injected fake storage and never access developer preferences. For human onboarding checks, read/scroll the introduction, acknowledge and continue, normally stop/relaunch without clearing data, confirm onboarding is skipped, then review from About and return. Also check readability and background/resume. No clearing app data or uninstalling is needed.
-
-### Component Preview
-To launch the standalone component development preview on your connected phone:
-```bash
-flutter run -d "ACTUAL_DEVICE_ID" -t lib/dev/component_preview.dart
-```
-
-To restore the normal application after checking the preview:
-```bash
-flutter run -d "ACTUAL_DEVICE_ID" -t lib/main.dart
-```
-
----
-
-## License
-
-TrustCue is open-source software licensed under the [MIT License](LICENSE).
+<p align="center"><sub>Built with Flutter, FastAPI and Supabase · Made to help people pause before they reply.</sub></p>

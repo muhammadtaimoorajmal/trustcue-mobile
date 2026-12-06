@@ -7,9 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned
-- Phase 9 closeout: responsive tablet/landscape layouts, native share verification, and an accessibility acceptance matrix.
-- Phase 10: client-side security, KeyStore token resistance, and abuse-resistance audits.
+### Changed
+- Project documentation reorganised: review documents moved to `docs/reviews/`, release documents to `docs/release/`, and developer checks to `docs/DEVELOPMENT.md`.
+- README rewritten with animated demos, a feature overview and architecture diagrams.
+- Roadmap, completion register and project state now record that development is complete at v1.0.1.
 
 ## [1.0.1] - 2026-12-05
 

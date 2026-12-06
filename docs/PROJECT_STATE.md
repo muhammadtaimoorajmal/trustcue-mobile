@@ -1,5 +1,13 @@
 # TrustCue Project State
 
+> [!NOTE]
+> **Project status: complete — TrustCue v1.0.1 (December 2026).**
+> Development closed after Module 80. Every shipped feature is verified, all four branches are green,
+> `frontend`, `backend` and `database` are merged into `main`, and releases `v1.0.0` and `v1.0.1` are tagged.
+> Modules 81–100 below are kept as the record of the original plan: the integration, release, documentation
+> and quality-gate items were delivered by the v1.0.x release, and the remaining hardening ideas are tracked
+> as optional future work in [ROADMAP.md](ROADMAP.md#future-work-after-v10). No further modules are scheduled.
+
 ## Purpose & Workflow
 TrustCue is a mobile application designed to explain potential scam indicators in suspicious digital communication. It supports privacy-conscious analysis, providing evidence-based explanations and safe verification steps.
 **Core Workflow:** Screenshot/text input -> local extraction -> privacy review -> deterministic checks -> protected AI analysis -> evidence-linked explanations -> local history.
@@ -11,8 +19,8 @@ TrustCue is a mobile application designed to explain potential scam indicators i
 
 ## Repository Layout & Branch Workflow
 - `frontend/`: The complete Flutter application, including client-side services.
-- `backend/`: Future server APIs and protected AI integration.
-- `database/`: Database definitions, migrations, fixtures, and DB documentation.
+- `backend/`: FastAPI service (maintained on the `backend` branch, integrated on `main`).
+- `database/`: PostgreSQL migrations, RLS policies, SQL suites and MariaDB mirror (maintained on the `database` branch, integrated on `main`).
 - `docs/`: Shared project documentation.
 - `.vscode/`: Narrowly selected portable workspace configuration.
 - **Branch Workflow:** Development happens in isolated branches (`frontend`, `backend`, `database`) that map to module responsibilities. Commits are eventually integrated into `main` after verification.
@@ -25,13 +33,13 @@ TrustCue is a mobile application designed to explain potential scam indicators i
 - **Platform limits:** Android identity is `io.github.muhammadtaimoorajmal.trustcue`. The iOS scaffold still uses `com.trustcue.trustcueMobile`; iOS identity/build verification remains future work. Platform deep-link support has not been configured or verified.
 
 ## Implementation Status
-Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reconciliation of empirical inconsistencies, creation of the authoritative Acceptance Register and Technical Review Dossier (`docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`), strict four-branch repository restoration (`main`, `frontend`, `backend`, `database` with `main` untouched at `a785db8`), fail-safe cloud-configured release build script (`frontend/scripts/build_release.ps1`), verified CI run `39231846382` (100% PASS), and 1,136 automated tests passing across frontend, backend, and database implemented (Module 50 in progress).
+Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reconciliation of empirical inconsistencies, creation of the authoritative Acceptance Register and Technical Review Dossier (`docs/reviews/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`), strict four-branch repository restoration (`main`, `frontend`, `backend`, `database` with `main` untouched at `a785db8`), fail-safe cloud-configured release build script (`frontend/scripts/build_release.ps1`), verified CI run `39231846382` (100% PASS), and 1,136 automated tests passing across frontend, backend, and database implemented (Module 50 in progress).
 - **Checkpoints:** Modules 01-03 foundation committed (7578e65). Module 04 identity configuration committed (3db7ab5). Module 05 refactor committed (6e06bb3). Module 06 GetX foundation committed (e4bf1f2). Module 07 integration tests added (0fd789f). Module 08 design specification committed (815f029). Module 09 theme implementation committed (7ad3ecb). Module 10 reusable UI components committed (6c66557). Module 11 checkpoint `1dc5d3d` committed. Module 12 checkpoint `f62d35a` and Module 12A repair checkpoint `b133586` committed. Module 13 committed (`68aa084`). Module 13A reconciliation verified and documented (`9270341`). Module 14 dashboard and input navigation committed (`ed9e699`). Module 15 typed data contracts committed (`2fae68a`). Module 16 message text entry committed (`2c4149c`). Module 17 screenshot selection and preview committed (`1ac80c4`). Module 18 local OCR committed (`f73b920`). Module 19 text review and redaction committed (`490ff66`). Module 20 link inspection and QR destination opening committed (`c8a28e2`). Module 20A contract reconciliation, build verification, and physical device test completed on `frontend`. Module 21 incoming shares and lifecycle integration completed on `frontend` (`5b48dff`), followed by bounded pending-share retention fix (`ebe33d9`). Module 22 local scam-indicator taxonomy, rule engine, and evidence integrity completed on `frontend` (`19a5300`). Module 23 core warning-indicator rules pack completed on `frontend` (`7af4a35`). Module 24 extended local indicator rules completed on `frontend` (`97e4137`). Module 25 local assessment synthesis and educational guidance completed on `frontend` (`b5a307a`). Module 26 working local-analysis results and evidence trail interface completed on `frontend` (`027a0cc`). Module 27 backend architecture, privacy decisions, and API contracts completed on `backend` (`60745dc`). Module 28 backend foundation, configuration, health/readiness, and CI validation completed on `backend` (`766e61a`). Module 29 database schema, migrations, RLS policies, and PostgreSQL CI validation completed on `database` (`02db979`, layout and migration 00006 updated to `2660aef`, migration 00007 updated to `9b9028a`). Module 30 authentication integration and session-validation contracts completed on `backend` (`fa11d88`). Module 31 Flutter authentication, session management, and account flows completed on `frontend`. Module 32 backend request validation, authorization, abuse controls completed on `backend` (`0714bcd`) and `database` (`2660aef`). Module 33 protected AI provider integration completed on `backend` (`be2761b`). Module 34 AI output validation and evidence grounding completed on `backend` (`1f093f8`). Module 35 mobile upload consent and optional AI workflow completed on `frontend` and `backend` (`d1542c6`). Module 36 local report persistence and migrations completed on `frontend`. Module 37 history, search, report details, and deletion completed on `frontend`. Module 38 account profile and deletion completed on `backend` (`49b42b7`) and `frontend`. Module 39 database migration committed (`9b9028a`), backend sync routes committed (`c1507b7`), and frontend sync client/UI completed. Module 40 database migration committed (`ad261b8`) and repaired/verified (`ff2b3ae`, docs in `6cada28`), backend privacy/sync hardening committed (`2f4c37d`), and frontend privacy center completed. Module 41 education, examples, feedback, and localization completed on `frontend`. Module 42 user-controlled privacy-reviewed export and sharing completed on `frontend`. Module 43 workflow reliability and lifecycle handling completed on `frontend`. Module 44 security and privacy review, CI repair, and verification closeout completed across `database` (`84cbd61`), `backend` (`f5564a6`), and `frontend`. Module 45 accessibility and usability verification completed on `frontend`. Module 46 end-to-end device testing and performance benchmarks completed and verified on `frontend` (`5c817ef`). Module 47 CI pipelines, backend deployment configuration, and disaster recovery procedures completed across `frontend`, `backend`, and `database`. Module 48 Android release configuration, branding, signing, and AAB verification completed on `frontend` (`018ea0f`). Module 49 Play Console listing, Data Safety disclosures, privacy resources, and testing track strategy completed on `frontend`. Module 50 final audit, multi-worktree test suite verification (1,025 passing tests), four-branch restoration, CI repair, fail-safe cloud release configuration, and device verification completed on `frontend` (`67830ee` through `9d5e73e`). Module 51 current-state recovery, build verification, physical smoke check on Vivo V2207, and comprehensive completion register mapping the continuation roadmap to Module 100 completed on `frontend`. `main` branch remains untouched at initial commit `a785db8` awaiting final owner evaluation.
 - **Planned:** Progression into Phase 6 (Module 52: Full physical OCR corpus verification on Vivo V2207); live cloud auth/sync/AI physical testing (Phase 7); history/export/privacy (Phase 8); accessibility/localization (Phase 9); security/penetration (Phase 10); release packaging (Phase 11); and final documentation/handover (Phase 12, culminating at Module 100).
 - **Module 50 Verification & Architecture: Final Audit, Quality Gate Reconciliation, and Handover Dossier:**
   - **Comprehensive Audit, Verification & Quality Gate Architecture:**
     - Full details, granular 50-module acceptance register, technical review Q&A (12 questions & answers), storage matrices, and release candidate manifests are recorded in:
-      - `docs/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`
+      - `docs/reviews/FINAL_AUDIT_AND_ACCEPTANCE_REGISTER_MODULE_50.md`
       - `README.md`
     - Four-Branch Rule Enforcement:
       - Strictly maintains exactly four branches: `main` (`a785db8`), `frontend` (`67830ee`), `backend` (`b51c638`), and `database` (`534f66a`).
@@ -45,7 +53,7 @@ Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reco
       - Release Signing Proof: APK Signature Scheme v2 verified by `apksigner.bat verify --verbose`; verified OpenSSL PBKDF2 AES-256 keystore backup procedure.
       - Upgrade Persistence: Executed `adb install -r` on Vivo V2207 (Android 14 API 34), confirming `lastUpdateTime` updated while `firstInstallTime` and user data were preserved.
       - Connected Device Execution: Verified backgrounding, resume, incoming share intent delivery, and ContentProvider registration on physical hardware.
-      - Hardware Test Bed & Fixture Acceptance (`docs/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`):
+      - Hardware Test Bed & Fixture Acceptance (`docs/reviews/FIXTURE_ACCEPTANCE_MATRIX_MODULE_50.md`):
         - Transferred 19 screenshot fixtures to `/sdcard/Download/TrustCue_Testing/scam_messages/` and 9 QR fixtures to `/sdcard/Download/TrustCue_Testing/scam_qr/` on Vivo V2207 (`10AC9R1ABF0013A`, Android 14 API 34).
         - Repaired 5 heuristic rules (`UrgencyRule`, `AccountThreatRule`, `PaymentRequestRule`, `RewardClaimRule`, `JobOfferRule`) to improve real-world match coverage on supplied scam messages without overfitting.
         - Verified 6 benign everyday counterexamples with zero false-positive scam alarms: No indicators matched in the six tested benign fixtures.
@@ -76,11 +84,11 @@ Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reco
 - **Module 49 Verification & Architecture: Google Play Console Store Listing, Data Safety, and Testing Tracks:**
   - **Comprehensive Store Listing, Compliance & Track Strategy Architecture:**
     - Full details, graphic asset specs, screenshots, code-backed Data Safety section, privacy policies, account deletion web resource, and reviewer credentials guide are recorded in:
-      - `docs/PLAY_STORE_LISTING_MODULE_49.md`
-      - `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`
+      - `docs/release/PLAY_STORE_LISTING_MODULE_49.md`
+      - `docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`
       - `docs/privacy/PRIVACY_POLICY.md` & `docs/privacy/privacy_policy.html`
       - `docs/privacy/ACCOUNT_DELETION.md` & `docs/privacy/account_deletion.html`
-      - `docs/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`
+      - `docs/release/APP_ACCESS_AND_TESTING_PLAN_MODULE_49.md`
     - Store Assets & Brand Alignment:
       - App Icon (`docs/store_assets/icon_512.png`): 512x512 32-bit PNG (RGBA), full bleed without artificial OEM masking, Deep Navy (`#0A2540`), Dark Teal shield, Light Teal accents, verification cue mark, Caution Amber dot.
       - Feature Graphic (`docs/store_assets/feature_graphic_1024x500.png`): 1024x500 24-bit RGB PNG (no alpha), centered within 800x400 safe zone, zero promotional or store ranking claims.
@@ -112,7 +120,7 @@ Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reco
     - Status: Module 49 fully prepared and verified on `frontend`. Ready for Module 50.
 - **Module 48 Verification & Architecture: Android Release Configuration, Branding, Signing, and AAB:**
   - **Comprehensive Release Engineering & Verification Architecture:**
-    - Full details, asset inventory, ProGuard/R8 rules, cryptographic signing details, checksums, and physical device test evidence are recorded in `docs/RELEASE_CONFIGURATION_MODULE_48.md`.
+    - Full details, asset inventory, ProGuard/R8 rules, cryptographic signing details, checksums, and physical device test evidence are recorded in `docs/release/RELEASE_CONFIGURATION_MODULE_48.md`.
     - Package Identity & Android Policy Audit:
       - Application ID: `io.github.muhammadtaimoorajmal.trustcue`.
       - Version: `0.1.0` (versionCode `1`).
@@ -147,7 +155,7 @@ Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reco
     - Status: Module 48 fully verified on `frontend`. Ready for Module 49.
 - **Module 47 Verification & Architecture: CI, Deployment, Migrations, and Recovery Procedures:**
   - **Comprehensive Operational & Deployment Architecture:**
-    - Full details, cloud service topology, Dockerfile, Render Blueprint (`render.yaml`), migration manifest, and disaster recovery runbooks are recorded in `docs/DEPLOYMENT_AND_RECOVERY_MODULE_47.md`.
+    - Full details, cloud service topology, Dockerfile, Render Blueprint (`render.yaml`), migration manifest, and disaster recovery runbooks are recorded in `docs/release/DEPLOYMENT_AND_RECOVERY_MODULE_47.md`.
     - Automated CI Hardening: GitHub Actions workflows configured and verified across `frontend` (`frontend-ci.yml`, Java 21 Temurin LTS, Flutter 3.47.4, `flutter pub get --enforce-lockfile`, Dart format check, analyzer, 860 unit/widget tests, Android SDK licenses & NDK config, debug APK build; verified green in Run `39136531523` on `1b0fc87`), `backend` (`backend-ci.yml`, Python 3.13, Ruff linting, OpenAPI 3.1 schema validation, 142 Pytest tests; verified green in Run `39140238266` on `b51c638`), and `database` (`database-ci.yml`, Python 3.11 static schema suite with 13 tests, PostgreSQL 16 container, sequential migration apply `00001`–`00008`, seed loading, 8 SQL regression test suites, and real concurrent upload/purge bash race test; verified green in Run `39140127598` on `534f66a`). All jobs feature bounded timeouts (10–15 min), least-privilege `contents: read` permissions, and Node 20 standard actions.
     - Public Cloud Backend Deployment: Live Render Web Service (`srv-dbad39qjnfac73f8ma80`, deploy `dep-dbaemc3ncjis73d9htm0`, commit `b51c638`) active at `https://trustcue-backend.onrender.com` with `ENABLE_CLOUD_SYNC=true`. Dynamic `$PORT` binding to `0.0.0.0`, production security constraints, liveness probe (`/health` HTTP 200 `{"status":"ok","version":"0.1.0"}`), readiness probe (`/ready` HTTP 200 `{"status":"ready","dependencies":{"foundation":"ok","authProvider":"ok","database":"unconfigured","aiProvider":"ok"}}`), and auth protection (HTTP 401 on `/api/v1/account/profile` and `/api/v1/analysis/ai`) verified. Readiness indicator `database: unconfigured` documented as expected due to using stateless PostgREST HTTP queries rather than a direct connection pool `DATABASE_URL`.
     - Hosted Database Rollout & Verification: Hosted Supabase project (`yzqkmoqqvnhfmmrayfko`) successfully rolled out with migrations `00007_enforce_sync_opt_in.sql` and `00008_harden_sync_purge_and_allowlist.sql`. Postflight checks confirmed `sync_generation`, `sync_purged_at`, `sync_push_reports` RPC, `tr_validate_synced_report_write` trigger, and canonical category `<@` constraint.
@@ -165,7 +173,7 @@ Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reco
     - Status: Module 47 fully verified across `frontend`, `backend`, and `database`. Ready for Module 48.
 - **Module 46 Verification & Architecture: End-to-End, Real-Device, Performance, and Storage Verification:**
   - **Comprehensive Physical Device Verification & Benchmark Report:**
-    - Full details, unified verification register, empirical latency charts, and demonstrated defect remediations are recorded in `docs/E2E_AND_PERFORMANCE_MODULE_46.md`.
+    - Full details, unified verification register, empirical latency charts, and demonstrated defect remediations are recorded in `docs/reviews/E2E_AND_PERFORMANCE_MODULE_46.md`.
     - Physical Device: Vivo V2207 (`10AC9R1ABF0013A`, Android 14 API 34, `arm64-v8a`).
     - Empirical Benchmarks Measured on Device (Debug JIT):
       - App launch latency (debug JIT harness): 4,070 ms (AOT target budget < 2,000 ms; release build performance unmeasured until AOT release build).
@@ -195,7 +203,7 @@ Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reco
 - **Planned:** The project follows an authoritative 50-module roadmap (defined in `docs/ROADMAP.md`), culminating in Google Play Store preparation.
 - **Module 45 Verification & Architecture: Accessibility and Usability Review and Verification:**
   - **Comprehensive Accessibility Review & Remediation Matrix:**
-    - Full details, mathematical contrast formulas, touch target audits, 200% font scaling refactors, TalkBack semantic grouping, and bidirectional token isolation are recorded in `docs/ACCESSIBILITY_REVIEW_MODULE_45.md`.
+    - Full details, mathematical contrast formulas, touch target audits, 200% font scaling refactors, TalkBack semantic grouping, and bidirectional token isolation are recorded in `docs/reviews/ACCESSIBILITY_REVIEW_MODULE_45.md`.
     - Mathematical Color Contrast Ratios (WCAG 2.1 AA):
       - Light Mode (`#F8F9FA`): Primary text `#111111` achieves 17.5:1 (AAA); Secondary text `#555555` achieves 7.4:1 (AAA); Primary action `#00695C` on white achieves 5.8:1 (AA); Caution badge `#332200` on `#FFB300` achieves 10.1:1 (AAA); Error `#FFFFFF` on `#D32F2F` achieves 4.6:1 (AA).
       - Dark Mode (`#121212`): Primary text `#EEEEEE` achieves 13.9:1 (AAA); Secondary text `#AAAAAA` achieves 7.8:1 (AAA); Primary action `#0A2540` on `#4DB6AC` achieves 6.8:1 (AA); Caution badge `#332200` on `#FFCA28` achieves 11.8:1 (AAA); Error `#000000` on `#EF5350` achieves 7.5:1 (AAA).
@@ -223,7 +231,7 @@ Implemented: ... Module 49 completed ... and comprehensive 50-module audit, reco
 - **Planned:** The project follows an authoritative 50-module roadmap (defined in `docs/ROADMAP.md`), culminating in Google Play Store preparation.
 - **Module 44 Verification & Architecture: Security and Privacy Review and Remediation:**
   - **Comprehensive Threat Modeling & Remediation Matrix:**
-    - Full details, vulnerability reproduction steps, regression test coverage, and residual limitation notes are recorded in `docs/SECURITY_REVIEW_MODULE_44.md`.
+    - Full details, vulnerability reproduction steps, regression test coverage, and residual limitation notes are recorded in `docs/reviews/SECURITY_REVIEW_MODULE_44.md`.
     - Exact JSONB subtraction allowlist: replaced negative key check with `(report_payload - ARRAY['formatVersion', 'outcomeState', 'hasAiAnalysis', 'indicatorCount', 'categories', 'source']) = '{}'::jsonb`, enum validation for `outcomeState` and `source`, integer range constraints, and fail-closed three-valued logic (`00008_harden_sync_purge_and_allowlist.sql`).
     - Stale sync resurrection prevention: RLS `reports_insert_own` and `reports_update_own` require `reports.sync_generation >= profiles.sync_generation` and `reports.client_updated_at > profiles.sync_purged_at`; backend `sync_service.py` filters out stale items preceding `sync_purged_at` or older generations.
     - Opt-out tombstone deletion: permitted tombstone uploads (`is_deleted = true`) when `sync_enabled = false` in both RLS and backend services to prevent orphaned cloud data.
@@ -559,7 +567,7 @@ This register centralizes and tracks all required manual tasks, operational depe
 | **MAN-06** | Mobile / Reports | **Local Persistence Verification Across Process Restart**<br>Android Emulator / Physical Device | Save synthetic report on device in Results screen, verify in History, verify across process lifecycle, test search, and confirm single-report deletion. | Verified on Real Device across lifecycle |
 | **MAN-07** | Release / Packaging | **Self-Contained Signed Release AAB & APK Distribution**<br>`app-release.aab` & `app-release.apk` | Build signed AAB and APK with 4096-bit RSA keystore, R8 shrinking, ProGuard optimizations, pointing to live Render backend (`https://trustcue-backend.onrender.com`). Verified signature scheme v2, non-debuggable flag, zero secrets packaged, and live install/launch on physical Vivo V2207. | Verified Complete (Module 48) |
 | **MAN-08** | Google Play / Account | **Play Console Developer Registration & Fee Payment**<br>Google Play Console | Register personal developer account, pay one-time $25 registration fee, complete official identity verification (government ID). Handled out-of-band by repository owner. | Pending Owner Registration (OWN-01) |
-| **MAN-09** | Google Play / Listing | **Play Console Store Listing & Compliance Declarations**<br>Play Console Dashboard | Upload `app-release.aab`, 512x512 icon, 1024x500 feature graphic, 4 screenshots; fill Data Safety questionnaire matching `docs/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`; link Privacy Policy and Account Deletion URLs. | Staged & Prepared (Module 49; Pending OWN-04 to OWN-08) |
+| **MAN-09** | Google Play / Listing | **Play Console Store Listing & Compliance Declarations**<br>Play Console Dashboard | Upload `app-release.aab`, 512x512 icon, 1024x500 feature graphic, 4 screenshots; fill Data Safety questionnaire matching `docs/release/DATA_SAFETY_AND_DISCLOSURES_MODULE_49.md`; link Privacy Policy and Account Deletion URLs. | Staged & Prepared (Module 49; Pending OWN-04 to OWN-08) |
 | **MAN-10** | Google Play / Testing | **Closed Testing Track Execution (14 Days / 12–20 Testers)**<br>Play Console Closed Testing | Invite 12–20 opt-in testers, maintain continuous 14-day closed testing period, gather feedback, and request production access per Google Play 2026 personal developer requirements. | Staged & Planned (Module 49; Pending OWN-09) |
 
 
