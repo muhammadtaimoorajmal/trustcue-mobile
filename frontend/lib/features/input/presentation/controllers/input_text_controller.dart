@@ -1,3 +1,5 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -166,18 +168,21 @@ class InputTextController extends GetxController {
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Clear message?'),
-        content: const Text(
-          'This will remove the current message text from this screen.',
+        title: Text(trOr('ui_clear_message_ae9e80', 'Clear message?')),
+        content: Text(
+          trOr(
+            'ui_this_will_remove_the_current_message_5ab9d4',
+            'This will remove the current message text from this screen.',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Clear'),
+            child: Text(trOr('ui_clear_719ea3', 'Clear')),
           ),
         ],
       ),
@@ -190,18 +195,21 @@ class InputTextController extends GetxController {
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Discard message?'),
-        content: const Text(
-          'You have unsaved message text. If you leave now, your draft will be discarded.',
+        title: Text(trOr('ui_discard_message_e3698c', 'Discard message?')),
+        content: Text(
+          trOr(
+            'ui_you_have_unsaved_message_text_if_de819b',
+            'You have unsaved message text. If you leave now, your draft will be discarded.',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Keep editing'),
+            child: Text(trOr('ui_keep_editing_d4d9e3', 'Keep editing')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Discard'),
+            child: Text(trOr('ui_discard_36fff6', 'Discard')),
           ),
         ],
       ),

@@ -1,3 +1,5 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -345,19 +347,22 @@ class InputReviewController extends GetxController {
     // Prompt user to discard unconfirmed changes
     final discardConfirmed = await Get.dialog<bool>(
       AlertDialog(
-        title: const Text('Discard changes?'),
-        content: const Text(
-          'You have unconfirmed changes or redaction selections. Leaving now will discard your review work.',
+        title: Text(trOr('ui_discard_changes_d3f0b4', 'Discard changes?')),
+        content: Text(
+          trOr(
+            'ui_you_have_unconfirmed_changes_or_redactio_f6c865',
+            'You have unconfirmed changes or redaction selections. Leaving now will discard your review work.',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Get.back(result: false),
-            child: const Text('Keep reviewing'),
+            child: Text(trOr('ui_keep_reviewing_140daf', 'Keep reviewing')),
           ),
           TextButton(
             onPressed: () => Get.back(result: true),
             child: Text(
-              'Discard',
+              trOr('ui_discard_36fff6', 'Discard'),
               style: TextStyle(color: Get.theme.colorScheme.error),
             ),
           ),

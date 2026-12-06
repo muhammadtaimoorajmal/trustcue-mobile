@@ -107,7 +107,7 @@ flowchart LR
 ## 📦 Install
 
 1. Open the [latest release](https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest) on an Android 7.0 (API 24) or newer phone.
-2. Download `TrustCue-v1.0.1.apk` and open it. Allow installs from your browser or file manager if Android asks.
+2. Download `TrustCue-v1.0.2.apk` and open it. Allow installs from your browser or file manager if Android asks.
 3. Optionally, check the file against the SHA-256 hash published with the release.
 
 The app works fully offline. Signing in is only needed for the optional Cloud AI and sync features.

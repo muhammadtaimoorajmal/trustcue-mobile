@@ -75,20 +75,23 @@ class InputReviewScreen extends GetView<InputReviewController> {
               ),
               const SizedBox(height: AppSpacing.pagePaddingSmall),
               Text(
-                'No text to review',
+                trOr('ui_no_text_to_review_c3fc68', 'No text to review'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'There is no active message or OCR text ready for review. Prepare a message or select a screenshot first.',
+                trOr(
+                  'ui_there_is_no_active_message_or_b61f7b',
+                  'There is no active message or OCR text ready for review. Prepare a message or select a screenshot first.',
+                ),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: AppSpacing.pagePaddingSmall),
               AppButton.primary(
-                label: 'Back to Home',
+                label: trOr('ui_back_to_home_ce7472', 'Back to Home'),
                 onPressed: () => Get.offAllNamed(AppRoutes.home),
               ),
             ],
@@ -322,7 +325,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Screenshot comparison is unavailable; you can still review and edit the text.',
+                trOr(
+                  'ui_screenshot_comparison_is_unavailable_you_c530ea',
+                  'Screenshot comparison is unavailable; you can still review and edit the text.',
+                ),
                 style: theme.textTheme.bodySmall,
               ),
             ),
@@ -342,7 +348,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
             runSpacing: 4,
             children: [
               Text(
-                'Screenshot comparison',
+                trOr(
+                  'ui_screenshot_comparison_a0ea31',
+                  'Screenshot comparison',
+                ),
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -551,7 +560,10 @@ class InputReviewScreen extends GetView<InputReviewController> {
   TextSpan _buildHighlightedPreviewSpan(String text, ThemeData theme) {
     final baseStyle = theme.textTheme.bodyMedium;
     if (text.isEmpty) {
-      return TextSpan(text: '(No text entered)', style: baseStyle);
+      return TextSpan(
+        text: trOr('ui_no_text_entered_660906', '(No text entered)'),
+        style: baseStyle,
+      );
     }
 
     final spans = <InlineSpan>[];

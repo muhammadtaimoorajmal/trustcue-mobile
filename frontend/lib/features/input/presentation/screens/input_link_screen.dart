@@ -76,7 +76,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Link inspection and local checks are available. Results are indicators, not a verdict.',
+                  trOr(
+                    'ui_link_inspection_and_local_checks_are_cd7c20',
+                    'Link inspection and local checks are available. Results are indicators, not a verdict.',
+                  ),
                   style: theme.textTheme.bodyMedium,
                 ),
               ),
@@ -94,7 +97,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Avoid opening an unfamiliar destination just to check it. Scam messages frequently conceal destination addresses using URL shorteners, typosquatting, or QR codes.',
+                trOr(
+                  'ui_avoid_opening_an_unfamiliar_destination__b80fc6',
+                  'Avoid opening an unfamiliar destination just to check it. Scam messages frequently conceal destination addresses using URL shorteners, typosquatting, or QR codes.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
             ],
@@ -102,7 +108,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
         ),
         const SizedBox(height: AppSpacing.pagePaddingSmall),
         AppButton.secondary(
-          label: 'Review safe-use guidance',
+          label: trOr(
+            'ui_review_safe_use_guidance_bff38e',
+            'Review safe-use guidance',
+          ),
           onPressed: () {
             if (Get.currentRoute != AppRoutes.guidance) {
               Get.toNamed(AppRoutes.guidance);
@@ -117,15 +126,15 @@ class InputLinkScreen extends GetView<InputLinkController> {
     return Obx(() {
       final mode = controller.currentMode.value;
       return SegmentedButton<LinkIntakeMode>(
-        segments: const [
+        segments: [
           ButtonSegment(
             value: LinkIntakeMode.text,
-            label: Text('Web address'),
+            label: Text(trOr('ui_web_address_00cf69', 'Web address')),
             icon: Icon(Icons.link),
           ),
           ButtonSegment(
             value: LinkIntakeMode.qr,
-            label: Text('QR image'),
+            label: Text(trOr('ui_qr_image_ed8bf9', 'QR image')),
             icon: Icon(Icons.qr_code),
           ),
         ],
@@ -145,10 +154,13 @@ class InputLinkScreen extends GetView<InputLinkController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Web address', style: theme.textTheme.titleMedium),
+              Text(
+                trOr('ui_web_address_00cf69', 'Web address'),
+                style: theme.textTheme.titleMedium,
+              ),
               TextButton.icon(
                 icon: const Icon(Icons.content_paste, size: 18),
-                label: const Text('Paste'),
+                label: Text(trOr('ui_paste_db2483', 'Paste')),
                 onPressed: () async {
                   final data = await Clipboard.getData(Clipboard.kTextPlain);
                   if (data != null && data.text != null) {
@@ -161,14 +173,17 @@ class InputLinkScreen extends GetView<InputLinkController> {
           const SizedBox(height: 8),
           AppTextField(
             controller: controller.urlTextController,
-            label: 'Destination URL',
+            label: trOr('ui_destination_url_935336', 'Destination URL'),
             hint: 'e.g., https://example.com',
-            helperText: 'Type or paste a destination URL (up to 4,096 bytes). Explicit "http://" or "https://" required.',
+            helperText: trOr(
+              'ui_type_or_paste_a_destination_url_feeae2',
+              'Type or paste a destination URL (up to 4,096 bytes). Explicit "http://" or "https://" required.',
+            ),
             multiline: false,
           ),
           const SizedBox(height: 12),
           AppButton.primary(
-            label: 'Inspect link',
+            label: trOr('ui_inspect_link_890298', 'Inspect link'),
             icon: Icons.search,
             onPressed: controller.inspectTextLink,
           ),
@@ -199,13 +214,19 @@ class InputLinkScreen extends GetView<InputLinkController> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Select an image containing a QR code',
+                  trOr(
+                    'ui_select_an_image_containing_a_qr_d16cfb',
+                    'Select an image containing a QR code',
+                  ),
                   style: theme.textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'TrustCue inspects QR codes from existing screenshots or photos. Live camera scanning is not used to prevent unintended background actions.',
+                  trOr(
+                    'ui_trustcue_inspects_qr_codes_from_existing_9c2e91',
+                    'TrustCue inspects QR codes from existing screenshots or photos. Live camera scanning is not used to prevent unintended background actions.',
+                  ),
                   style: theme.textTheme.bodyMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -256,7 +277,7 @@ class InputLinkScreen extends GetView<InputLinkController> {
             children: [
               Expanded(
                 child: Text(
-                  'Selected QR image',
+                  trOr('ui_selected_qr_image_e5ff69', 'Selected QR image'),
                   style: theme.textTheme.titleMedium,
                 ),
               ),
@@ -307,7 +328,7 @@ class InputLinkScreen extends GetView<InputLinkController> {
             children: [
               Expanded(
                 child: AppButton.secondary(
-                  label: 'Replace image',
+                  label: trOr('ui_replace_image_bc0a10', 'Replace image'),
                   icon: Icons.photo_library_outlined,
                   onPressed: isDecoding ? null : controller.chooseQrImage,
                 ),
@@ -315,7 +336,7 @@ class InputLinkScreen extends GetView<InputLinkController> {
               const SizedBox(width: 8),
               Expanded(
                 child: AppButton.secondary(
-                  label: 'Remove',
+                  label: trOr('ui_remove_e96390', 'Remove'),
                   icon: Icons.delete_outline,
                   onPressed: isDecoding ? null : controller.removeQrImage,
                 ),
@@ -338,10 +359,16 @@ class InputLinkScreen extends GetView<InputLinkController> {
               color: theme.colorScheme.primary,
             ),
             const SizedBox(height: 8),
-            Text('No QR code detected', style: theme.textTheme.titleMedium),
+            Text(
+              trOr('ui_no_qr_code_detected_770b95', 'No QR code detected'),
+              style: theme.textTheme.titleMedium,
+            ),
             const SizedBox(height: 6),
             Text(
-              'No QR code found in the selected image. Please ensure the QR code is clearly visible, well-lit, and in focus.',
+              trOr(
+                'ui_no_qr_code_found_in_the_a8b2fe',
+                'No QR code found in the selected image. Please ensure the QR code is clearly visible, well-lit, and in focus.',
+              ),
               style: theme.textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
@@ -373,7 +400,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
           const SizedBox(height: 8),
           if (payloads.length > 1) ...[
             Text(
-              'Multiple QR codes were found in this image. Select one to review:',
+              trOr(
+                'ui_multiple_qr_codes_were_found_in_3722a1',
+                'Multiple QR codes were found in this image. Select one to review:',
+              ),
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 8),
@@ -470,12 +500,18 @@ class InputLinkScreen extends GetView<InputLinkController> {
             ),
             const SizedBox(height: 6),
             Text(
-              'TrustCue only inspects and opens standard web destinations. Wi-Fi connection, contact card saving, and external application intents are deliberately not executed.',
+              trOr(
+                'ui_trustcue_only_inspects_and_opens_standar_6a8ac0',
+                'TrustCue only inspects and opens standard web destinations. Wi-Fi connection, contact card saving, and external application intents are deliberately not executed.',
+              ),
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
             AppButton.secondary(
-              label: 'Review payload text',
+              label: trOr(
+                'ui_review_payload_text_a2e2c7',
+                'Review payload text',
+              ),
               icon: Icons.edit_note,
               onPressed: controller.reviewText,
             ),
@@ -496,14 +532,20 @@ class InputLinkScreen extends GetView<InputLinkController> {
               children: [
                 Icon(Icons.notes, color: theme.colorScheme.primary, size: 20),
                 const SizedBox(width: 8),
-                Text('Plain Text Payload', style: theme.textTheme.titleSmall),
+                Text(
+                  trOr('ui_plain_text_payload_e5ea8e', 'Plain Text Payload'),
+                  style: theme.textTheme.titleSmall,
+                ),
               ],
             ),
             const SizedBox(height: 6),
             Text(payload.rawValue, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 12),
             AppButton.secondary(
-              label: 'Review text in editor',
+              label: trOr(
+                'ui_review_text_in_editor_c304f1',
+                'Review text in editor',
+              ),
               icon: Icons.edit_note,
               onPressed: controller.reviewText,
             ),
@@ -533,7 +575,7 @@ class InputLinkScreen extends GetView<InputLinkController> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Destination Review',
+                  trOr('ui_destination_review_97e37a', 'Destination Review'),
                   style: theme.textTheme.titleMedium,
                 ),
               ),
@@ -549,7 +591,13 @@ class InputLinkScreen extends GetView<InputLinkController> {
           _buildFullUrlBox(inspection.rawInput, theme),
           if (inspection.observations.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Text('Structural Observations', style: theme.textTheme.titleSmall),
+            Text(
+              trOr(
+                'ui_structural_observations_6f4807',
+                'Structural Observations',
+              ),
+              style: theme.textTheme.titleSmall,
+            ),
             const SizedBox(height: 6),
             ...inspection.observations.map(
               (obs) => Padding(
@@ -578,7 +626,7 @@ class InputLinkScreen extends GetView<InputLinkController> {
             children: [
               Expanded(
                 child: AppButton.primary(
-                  label: 'Open externally',
+                  label: trOr('ui_open_externally_d666a3', 'Open externally'),
                   icon: Icons.open_in_browser,
                   onPressed: controller.canOpenExternally
                       ? controller.requestOpenExternal
@@ -588,7 +636,7 @@ class InputLinkScreen extends GetView<InputLinkController> {
               const SizedBox(width: 8),
               Expanded(
                 child: AppButton.secondary(
-                  label: 'Review text',
+                  label: trOr('ui_review_text_9fa54a', 'Review text'),
                   icon: Icons.edit_note,
                   onPressed: controller.reviewText,
                 ),
@@ -617,14 +665,17 @@ class InputLinkScreen extends GetView<InputLinkController> {
         child: Row(
           children: [
             Icon(
-              Icons.check_circle_outline,
+              Icons.info_outline,
               color: theme.colorScheme.primary,
               size: 20,
             ),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Destination is eligible for external opening.',
+                trOr(
+                  'ui_destination_is_eligible_for_external_ope_3d8d15',
+                  'Inspected in TrustCue, not opened. Only open it if you trust the sender.',
+                ),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: theme.colorScheme.primary,
@@ -658,7 +709,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Cannot be opened externally',
+                    trOr(
+                      'ui_cannot_be_opened_externally_f25a67',
+                      'Cannot be opened externally',
+                    ),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: theme.colorScheme.error,
@@ -762,10 +816,16 @@ class InputLinkScreen extends GetView<InputLinkController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Exact Destination URL', style: theme.textTheme.labelMedium),
+              Text(
+                trOr(
+                  'ui_exact_destination_url_ae2d3e',
+                  'Exact Destination URL',
+                ),
+                style: theme.textTheme.labelMedium,
+              ),
               IconButton(
                 icon: const Icon(Icons.copy, size: 16),
-                tooltip: 'Copy URL',
+                tooltip: trOr('ui_copy_url_1ad646', 'Copy URL'),
                 visualDensity: VisualDensity.compact,
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: rawUrl));
@@ -890,7 +950,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Open in external browser?',
+                    trOr(
+                      'ui_open_in_external_browser_2fb9cb',
+                      'Open in external browser?',
+                    ),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -900,7 +963,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
             ),
             const SizedBox(height: 8),
             Text(
-              'You are about to leave TrustCue and open this destination in an external browser app:',
+              trOr(
+                'ui_you_are_about_to_leave_trustcue_da5b97',
+                'You are about to leave TrustCue and open this destination in an external browser app:',
+              ),
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 8),
@@ -932,7 +998,10 @@ class InputLinkScreen extends GetView<InputLinkController> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Never provide passwords or authentication codes on an unverified website. External destinations are not analyzed or verified by TrustCue.',
+              trOr(
+                'ui_never_provide_passwords_or_authenticatio_e809ee',
+                'Never provide passwords or authentication codes on an unverified website. External destinations are not analyzed or verified by TrustCue.',
+              ),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -942,14 +1011,17 @@ class InputLinkScreen extends GetView<InputLinkController> {
               children: [
                 Expanded(
                   child: AppButton.secondary(
-                    label: 'Cancel',
+                    label: trOr('ui_cancel_77dfd2', 'Cancel'),
                     onPressed: controller.cancelOpenExternal,
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: AppButton.primary(
-                    label: 'Open destination',
+                    label: trOr(
+                      'ui_open_destination_4e63c0',
+                      'Open destination',
+                    ),
                     icon: Icons.open_in_new,
                     isLoading: controller.isOpeningExternal.value,
                     onPressed: controller.confirmOpenExternal,

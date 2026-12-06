@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
@@ -15,7 +16,9 @@ class VerifyEmailScreen extends GetView<VerifyEmailController> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Email verification')),
+      appBar: AppBar(
+        title: Text(trOr('ui_email_verification_a674e8', 'Email verification')),
+      ),
       body: AppPageBody(
         child: SingleChildScrollView(
           child: Column(
@@ -30,13 +33,16 @@ class VerifyEmailScreen extends GetView<VerifyEmailController> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Verify your email',
+                trOr('ui_verify_your_email_84fdc7', 'Verify your email'),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
               Text(
-                'A verification link has been sent to:',
+                trOr(
+                  'ui_a_verification_link_has_been_sent_932e0a',
+                  'A verification link has been sent to:',
+                ),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium,
               ),
@@ -54,22 +60,28 @@ class VerifyEmailScreen extends GetView<VerifyEmailController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Next steps',
+                      trOr('ui_next_steps_11fc14', 'Next steps'),
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '1. Open your email inbox.\n'
-                      '2. Tap the confirmation link to activate your account.\n'
-                      '3. Return to TrustCue and sign in.',
+                      trOr(
+                        'ui_1_open_your_email_inbox_n2_2a3eeb',
+                        '1. Open your email inbox.\n'
+                            '2. Tap the confirmation link to activate your account.\n'
+                            '3. Return to TrustCue and sign in.',
+                      ),
                       style: theme.textTheme.bodyMedium,
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Email delivery may take several minutes depending on provider traffic. '
-                      'Check your spam or junk folder if the link does not appear.',
+                      trOr(
+                        'ui_email_delivery_may_take_several_minutes_3c348c',
+                        'Email delivery may take several minutes depending on provider traffic. '
+                            'Check your spam or junk folder if the link does not appear.',
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -148,14 +160,19 @@ class VerifyEmailScreen extends GetView<VerifyEmailController> {
               }),
               const SizedBox(height: 16),
               AppButton.secondary(
-                label: 'Return to sign in',
+                label: trOr('ui_return_to_sign_in_58ee3a', 'Return to sign in'),
                 onPressed: () => Get.offNamed(AppRoutes.authLogin),
               ),
               const SizedBox(height: 8),
               Center(
                 child: TextButton(
                   onPressed: () => Get.offNamed(AppRoutes.authRegister),
-                  child: const Text('Change email address'),
+                  child: Text(
+                    trOr(
+                      'ui_change_email_address_2f66d9',
+                      'Change email address',
+                    ),
+                  ),
                 ),
               ),
             ],

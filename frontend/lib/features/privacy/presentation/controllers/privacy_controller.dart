@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/features/auth/presentation/controllers/auth_controller.dart';
@@ -114,7 +115,7 @@ class PrivacyController extends GetxController {
 
     final confirmed = await ScopeClearConfirmationDialog.show(
       context,
-      title: 'Prune Expired Reports',
+      title: trOr('ui_prune_expired_reports_ebd21a', 'Prune Expired Reports'),
       description:
           'Permanently remove local reports older than ${currentPolicy.value.label} from this device?',
       willDelete: [
@@ -125,7 +126,10 @@ class PrivacyController extends GetxController {
         'Cloud summaries (if sync is enabled)',
         'Account profile and preferences',
       ],
-      confirmLabel: 'Prune expired reports',
+      confirmLabel: trOr(
+        'ui_prune_expired_reports_b699e6',
+        'Prune expired reports',
+      ),
     );
 
     if (!confirmed) return;
@@ -201,7 +205,7 @@ class PrivacyController extends GetxController {
 
     final confirmed = await ScopeClearConfirmationDialog.show(
       context,
-      title: 'Clear Account Reports',
+      title: trOr('ui_clear_account_reports_107ce0', 'Clear Account Reports'),
       description:
           'Delete all local reports saved for this account on this device?',
       willDelete: [
@@ -214,7 +218,10 @@ class PrivacyController extends GetxController {
         'Cloud backup summaries',
         'Account login session and credentials',
       ],
-      confirmLabel: 'Delete account reports',
+      confirmLabel: trOr(
+        'ui_delete_account_reports_671b50',
+        'Delete account reports',
+      ),
     );
 
     if (!confirmed) return;
@@ -256,7 +263,7 @@ class PrivacyController extends GetxController {
   Future<void> clearGuestReports(BuildContext context) async {
     final confirmed = await ScopeClearConfirmationDialog.show(
       context,
-      title: 'Clear Guest Reports',
+      title: trOr('ui_clear_guest_reports_0a51f1', 'Clear Guest Reports'),
       description:
           'Delete all unauthenticated guest reports saved on this device?',
       willDelete: [
@@ -266,7 +273,10 @@ class PrivacyController extends GetxController {
         'Reports owned by authenticated accounts',
         'Onboarding acknowledgment and preferences',
       ],
-      confirmLabel: 'Delete guest reports',
+      confirmLabel: trOr(
+        'ui_delete_guest_reports_ae2536',
+        'Delete guest reports',
+      ),
     );
 
     if (!confirmed) return;
@@ -317,7 +327,7 @@ class PrivacyController extends GetxController {
 
     final confirmed = await ScopeClearConfirmationDialog.show(
       context,
-      title: 'Delete Cloud Summaries',
+      title: trOr('ui_delete_cloud_summaries_c82163', 'Delete Cloud Summaries'),
       description: 'Stop synchronization and permanently purge all report summaries stored in your cloud account?',
       willDelete: [
         'All cloud-stored metadata summaries for your account',
@@ -327,7 +337,10 @@ class PrivacyController extends GetxController {
         'Local reports stored on this device',
         'Account login profile and daily AI quota',
       ],
-      confirmLabel: 'Stop sync & purge cloud summaries',
+      confirmLabel: trOr(
+        'ui_stop_sync_purge_cloud_summaries_bfe9af',
+        'Stop sync & purge cloud summaries',
+      ),
     );
 
     if (!confirmed) return;

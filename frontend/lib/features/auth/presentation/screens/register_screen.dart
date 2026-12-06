@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
@@ -17,7 +18,9 @@ class RegisterScreen extends GetView<RegisterController> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Create account')),
+      appBar: AppBar(
+        title: Text(trOr('ui_create_account_aaf374', 'Create account')),
+      ),
       body: AppPageBody(
         child: SingleChildScrollView(
           child: Column(
@@ -35,7 +38,7 @@ class RegisterScreen extends GetView<RegisterController> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Join TrustCue',
+                      trOr('ui_join_trustcue_cb7714', 'Join TrustCue'),
                       style: theme.textTheme.headlineSmall,
                     ),
                   ),
@@ -43,7 +46,10 @@ class RegisterScreen extends GetView<RegisterController> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Create an account to manage your session and prepare for future features.',
+                trOr(
+                  'ui_create_an_account_to_manage_your_5bf30a',
+                  'Create an account to manage your session and prepare for future features.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: 6),
@@ -57,7 +63,10 @@ class RegisterScreen extends GetView<RegisterController> {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      'Account is optional. Local scam analysis works completely on your device without signing in.',
+                      trOr(
+                        'ui_account_is_optional_local_scam_analysis_cfe320',
+                        'Account is optional. Local scam analysis works completely on your device without signing in.',
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.primary,
                       ),
@@ -93,7 +102,7 @@ class RegisterScreen extends GetView<RegisterController> {
                 );
               }),
               AppTextField(
-                label: 'Email address',
+                label: trOr('ui_email_address_c94d31', 'Email address'),
                 hint: 'name@example.com',
                 controller: controller.emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -103,9 +112,12 @@ class RegisterScreen extends GetView<RegisterController> {
               const SizedBox(height: AppSpacing.pagePaddingMedium),
               Obx(
                 () => AppTextField(
-                  label: 'Password',
+                  label: trOr('ui_password_8be3c9', 'Password'),
                   hint: 'At least 6 characters',
-                  helperText: 'Minimum 6 characters',
+                  helperText: trOr(
+                    'ui_minimum_6_characters_925c18',
+                    'Minimum 6 characters',
+                  ),
                   controller: controller.passwordController,
                   obscureText: !controller.isPasswordVisible.value,
                   autofillHints: const [AutofillHints.newPassword],
@@ -126,7 +138,7 @@ class RegisterScreen extends GetView<RegisterController> {
               const SizedBox(height: AppSpacing.pagePaddingMedium),
               Obx(
                 () => AppTextField(
-                  label: 'Confirm password',
+                  label: trOr('ui_confirm_password_4a7c56', 'Confirm password'),
                   controller: controller.confirmPasswordController,
                   obscureText: !controller.isConfirmVisible.value,
                   autofillHints: const [AutofillHints.newPassword],
@@ -148,7 +160,7 @@ class RegisterScreen extends GetView<RegisterController> {
               const SizedBox(height: AppSpacing.pagePaddingLarge),
               Obx(
                 () => AppButton.primary(
-                  label: 'Create account',
+                  label: trOr('ui_create_account_aaf374', 'Create account'),
                   isLoading: controller.isSubmitting.value,
                   onPressed: controller.isSubmitting.value
                       ? null
@@ -161,12 +173,15 @@ class RegisterScreen extends GetView<RegisterController> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    'Already have an account?',
+                    trOr(
+                      'ui_already_have_an_account_855903',
+                      'Already have an account?',
+                    ),
                     style: theme.textTheme.bodyMedium,
                   ),
                   TextButton(
                     onPressed: () => Get.offNamed(AppRoutes.authLogin),
-                    child: const Text('Sign in'),
+                    child: Text(trOr('ui_sign_in_ada2e9', 'Sign in')),
                   ),
                 ],
               ),
@@ -174,7 +189,9 @@ class RegisterScreen extends GetView<RegisterController> {
               Center(
                 child: TextButton(
                   onPressed: () => Get.offAllNamed(AppRoutes.home),
-                  child: const Text('Continue as guest'),
+                  child: Text(
+                    trOr('ui_continue_as_guest_4baa1b', 'Continue as guest'),
+                  ),
                 ),
               ),
               const SizedBox(height: 16),

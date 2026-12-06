@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -315,7 +316,10 @@ class EducationTopicDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   AppButton.secondary(
-                    label: 'Open reference guidance',
+                    label: trOr(
+                      'ui_open_reference_guidance_b1d328',
+                      'Open reference guidance',
+                    ),
                     icon: Icons.open_in_new,
                     onPressed: () =>
                         _confirmOpenUrl(context, topic.primarySourceUrl),
@@ -331,19 +335,28 @@ class EducationTopicDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Was this topic helpful?',
+                    trOr(
+                      'ui_was_this_topic_helpful_76f43d',
+                      'Was this topic helpful?',
+                    ),
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Help us improve by leaving anonymous feedback stored locally on this device.',
+                    trOr(
+                      'ui_help_us_improve_by_leaving_anonymous_58a67c',
+                      'Help us improve by leaving anonymous feedback stored locally on this device.',
+                    ),
                     style: theme.textTheme.bodySmall,
                   ),
                   const SizedBox(height: 12),
                   AppButton.secondary(
-                    label: 'Leave anonymous feedback',
+                    label: trOr(
+                      'ui_leave_anonymous_feedback_5ee55b',
+                      'Leave anonymous feedback',
+                    ),
                     icon: Icons.rate_review_outlined,
                     onPressed: () {
                       FeedbackDialog.show(
@@ -370,13 +383,18 @@ class EducationTopicDetailScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        title: const Text('Open External Source'),
+        title: Text(
+          trOr('ui_open_external_source_8e9621', 'Open External Source'),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'You are opening an official reference website in your browser:',
+            Text(
+              trOr(
+                'ui_you_are_opening_an_official_reference_e0f772',
+                'You are opening an official reference website in your browser:',
+              ),
             ),
             const SizedBox(height: 8),
             Directionality(
@@ -391,10 +409,10 @@ class EducationTopicDetailScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogCtx).pop(false),
-            child: const Text('Cancel'),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
           ),
           AppButton.primary(
-            label: 'Open Website',
+            label: trOr('ui_open_website_1407e7', 'Open Website'),
             onPressed: () => Navigator.of(dialogCtx).pop(true),
           ),
         ],

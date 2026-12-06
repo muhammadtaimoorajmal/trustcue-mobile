@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/core/theme/app_spacing.dart';
@@ -16,7 +17,7 @@ class ProfileSetupScreen extends GetView<ProfileSetupController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Complete profile'),
+        title: Text(trOr('ui_complete_profile_fdb07f', 'Complete profile')),
         automaticallyImplyLeading: false,
       ),
       body: AppPageBody(
@@ -41,7 +42,7 @@ class ProfileSetupScreen extends GetView<ProfileSetupController> {
               ),
               const SizedBox(height: 20),
               Text(
-                'Welcome to TrustCue!',
+                trOr('ui_welcome_to_trustcue_dcf5b7', 'Welcome to TrustCue!'),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
@@ -49,7 +50,10 @@ class ProfileSetupScreen extends GetView<ProfileSetupController> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Your email is verified. Choose a display name to personalize your account.',
+                trOr(
+                  'ui_your_email_is_verified_choose_a_b898db',
+                  'Your email is verified. Choose a display name to personalize your account.',
+                ),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.hintColor,
@@ -86,9 +90,12 @@ class ProfileSetupScreen extends GetView<ProfileSetupController> {
               }),
 
               AppTextField(
-                label: 'Display Name',
+                label: trOr('ui_display_name_8d6b34', 'Display Name'),
                 hint: 'e.g. Alex M.',
-                helperText: 'Maximum 64 characters',
+                helperText: trOr(
+                  'ui_maximum_64_characters_14b613',
+                  'Maximum 64 characters',
+                ),
                 controller: controller.displayNameController,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => controller.saveProfile(),
@@ -97,7 +104,7 @@ class ProfileSetupScreen extends GetView<ProfileSetupController> {
 
               Obx(
                 () => AppButton.primary(
-                  label: 'Save & Continue',
+                  label: trOr('ui_save_continue_98329f', 'Save & Continue'),
                   isLoading: controller.isSubmitting.value,
                   onPressed: controller.isSubmitting.value
                       ? null
@@ -111,14 +118,17 @@ class ProfileSetupScreen extends GetView<ProfileSetupController> {
                   onPressed: controller.isSubmitting.value
                       ? null
                       : controller.skip,
-                  child: const Text('Skip for now'),
+                  child: Text(trOr('ui_skip_for_now_6fc096', 'Skip for now')),
                 ),
               ),
               const SizedBox(height: 24),
 
               Center(
                 child: Text(
-                  'You can change your display name anytime in Account Settings.',
+                  trOr(
+                    'ui_you_can_change_your_display_name_b80f37',
+                    'You can change your display name anytime in Account Settings.',
+                  ),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.hintColor,

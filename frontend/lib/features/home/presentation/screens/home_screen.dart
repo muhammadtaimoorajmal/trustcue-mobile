@@ -78,9 +78,6 @@ class HomeScreen extends GetView<HomeController> {
                     Get.toNamed(AppRoutes.privacy);
                   }
                   break;
-                case 'language':
-                  LanguageSelectorDialog.show(context);
-                  break;
               }
             },
             itemBuilder: (context) => [
@@ -120,19 +117,6 @@ class HomeScreen extends GetView<HomeController> {
                     ),
                     const SizedBox(width: 12),
                     Text(trOr('privacy_and_data', 'Privacy & Data')),
-                  ],
-                ),
-              ),
-              PopupMenuItem(
-                value: 'language',
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.language,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 12),
-                    Text(trOr('language', 'Language')),
                   ],
                 ),
               ),

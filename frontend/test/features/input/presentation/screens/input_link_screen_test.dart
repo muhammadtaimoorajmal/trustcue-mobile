@@ -165,7 +165,9 @@ void main() {
       expect(find.text('Destination Review'), findsOneWidget);
       expect(find.text('example.com'), findsOneWidget);
       expect(
-        find.text('Destination is eligible for external opening.'),
+        find.text(
+          'Inspected in TrustCue, not opened. Only open it if you trust the sender.',
+        ),
         findsOneWidget,
       );
       expect(find.text('Open externally'), findsOneWidget);

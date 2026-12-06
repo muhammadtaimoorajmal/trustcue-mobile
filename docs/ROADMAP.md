@@ -1,9 +1,9 @@
 # TrustCue Revised Roadmap (50 Modules)
 
 > [!NOTE]
-> **Project status: complete — TrustCue v1.0.1 (December 2026).**
+> **Project status: complete — TrustCue v1.0.2 (December 2026).**
 > Development closed after Module 80. Every shipped feature is verified, all four branches are green,
-> `frontend`, `backend` and `database` are merged into `main`, and releases `v1.0.0` and `v1.0.1` are tagged.
+> `frontend`, `backend` and `database` are merged into `main`, and releases `v1.0.0`–`v1.0.2` are tagged.
 > Modules 81–100 below are kept as the record of the original plan: the integration, release, documentation
 > and quality-gate items were delivered by the v1.0.x release, and the remaining hardening ideas are tracked
 > as optional future work in [ROADMAP.md](ROADMAP.md#future-work-after-v10). No further modules are scheduled.
@@ -270,7 +270,7 @@ To prevent divergent or conflicting project roadmaps across branches:
 
 ## Future work after v1.0
 
-TrustCue is feature-complete at v1.0.1. The following ideas are optional and are not scheduled:
+TrustCue is feature-complete at v1.0.2. The following ideas are optional and are not scheduled:
 
 - Tablet, landscape and split-screen layout verification, and single-image share-intent checks on more devices.
 - Extra security exercises: rate-limit stress tests, adversarial prompt-injection fixtures, TLS review and RLS concurrency audits.

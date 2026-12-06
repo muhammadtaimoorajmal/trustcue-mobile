@@ -54,12 +54,18 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                 const SizedBox(height: AppSpacing.pagePaddingSmall),
                 if (!controller.hasImage) ...[
                   Text(
-                    'Choose a screenshot of the message you want to review.',
+                    trOr(
+                      'ui_choose_a_screenshot_of_the_message_776b6e',
+                      'Choose a screenshot of the message you want to review.',
+                    ),
                     style: theme.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'For suspicious messages captured in an image.',
+                    trOr(
+                      'ui_for_suspicious_messages_captured_in_an_02aaa7',
+                      'For suspicious messages captured in an image.',
+                    ),
                     style: theme.textTheme.bodyMedium,
                   ),
                   const SizedBox(height: AppSpacing.pagePaddingLarge),
@@ -75,7 +81,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Image preview, text extraction, and local checks are available. Results are indicators, not a verdict.',
+                            trOr(
+                              'ui_image_preview_text_extraction_and_local_76ee90',
+                              'Image preview, text extraction, and local checks are available. Results are indicators, not a verdict.',
+                            ),
                             style: theme.textTheme.bodyMedium,
                           ),
                         ),
@@ -95,7 +104,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Supported formats: PNG, JPEG (up to 10 MB, 20 MP).',
+                            trOr(
+                              'ui_supported_formats_png_jpeg_up_to_98b7f2',
+                              'Supported formats: PNG, JPEG (up to 10 MB, 20 MP).',
+                            ),
                             style: theme.textTheme.bodyMedium,
                           ),
                         ),
@@ -131,7 +143,7 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                   ],
                   const SizedBox(height: AppSpacing.pagePaddingLarge),
                   AppButton.primary(
-                    label: 'Choose image',
+                    label: trOr('ui_choose_image_6c406b', 'Choose image'),
                     icon: Icons.photo_library_outlined,
                     isLoading: controller.isProcessing.value,
                     onPressed: controller.isProcessing.value
@@ -140,19 +152,25 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                   ),
                 ] else ...[
                   Text(
-                    'Screenshot preview',
+                    trOr('ui_screenshot_preview_3dc06a', 'Screenshot preview'),
                     style: theme.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Inspect the image before proceeding. Zoom and pan are available.',
+                    trOr(
+                      'ui_inspect_the_image_before_proceeding_zoom_0df4fb',
+                      'Inspect the image before proceeding. Zoom and pan are available.',
+                    ),
                     style: theme.textTheme.bodyMedium,
                   ),
                   const SizedBox(height: AppSpacing.pagePaddingLarge),
                   _buildPreviewArea(context, controller.selectedImage.value!),
                   const SizedBox(height: 8),
                   Text(
-                    'Pinch or drag to zoom and pan.',
+                    trOr(
+                      'ui_pinch_or_drag_to_zoom_and_bf045f',
+                      'Pinch or drag to zoom and pan.',
+                    ),
                     style: theme.textTheme.bodySmall,
                     textAlign: TextAlign.center,
                   ),
@@ -171,7 +189,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Selected for local preview. TrustCue has not uploaded or analyzed this image.',
+                            trOr(
+                              'ui_selected_for_local_preview_trustcue_has_374712',
+                              'Selected for local preview. TrustCue has not uploaded or analyzed this image.',
+                            ),
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.primary,
                               fontWeight: FontWeight.w600,
@@ -194,7 +215,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Text extraction currently supports Latin-script text, including English. Urdu and Arabic text in images are not supported yet.',
+                            trOr(
+                              'ui_text_extraction_currently_supports_latin_a2c507',
+                              'Text extraction currently supports Latin-script text, including English. Urdu and Arabic text in images are not supported yet.',
+                            ),
                             style: theme.textTheme.bodyMedium,
                           ),
                         ),
@@ -214,7 +238,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Text extraction can miss or misread words. Check the result against your screenshot.',
+                            trOr(
+                              'ui_text_extraction_can_miss_or_misread_e2ca8b',
+                              'Text extraction can miss or misread words. Check the result against your screenshot.',
+                            ),
                             style: theme.textTheme.bodyMedium,
                           ),
                         ),
@@ -255,7 +282,7 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
 
                   const SizedBox(height: AppSpacing.pagePaddingLarge),
                   AppButton.secondary(
-                    label: 'Replace image',
+                    label: trOr('ui_replace_image_bc0a10', 'Replace image'),
                     icon: Icons.refresh_outlined,
                     isLoading: controller.isProcessing.value,
                     onPressed:
@@ -266,7 +293,7 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                   ),
                   const SizedBox(height: AppSpacing.pagePaddingSmall),
                   AppButton.secondary(
-                    label: 'Remove image',
+                    label: trOr('ui_remove_image_5f94b0', 'Remove image'),
                     icon: Icons.delete_outline,
                     onPressed:
                         (controller.isProcessing.value ||
@@ -281,12 +308,15 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Safety reminder',
+                        trOr('ui_safety_reminder_6a2153', 'Safety reminder'),
                         style: theme.textTheme.titleMedium,
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Check the image for passwords, OTPs, account numbers, and personal details before reviewing.',
+                        trOr(
+                          'ui_check_the_image_for_passwords_otps_8487fb',
+                          'Check the image for passwords, OTPs, account numbers, and personal details before reviewing.',
+                        ),
                         style: theme.textTheme.bodyMedium,
                       ),
                     ],
@@ -294,7 +324,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                 ),
                 const SizedBox(height: AppSpacing.pagePaddingSmall),
                 AppButton.secondary(
-                  label: 'Review safe-use guidance',
+                  label: trOr(
+                    'ui_review_safe_use_guidance_bff38e',
+                    'Review safe-use guidance',
+                  ),
                   onPressed: () {
                     if (Get.currentRoute != AppRoutes.guidance) {
                       Get.toNamed(AppRoutes.guidance);
@@ -320,19 +353,25 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
             const CircularProgressIndicator(),
             const SizedBox(height: 16),
             Text(
-              'Extracting text on this device...',
+              trOr(
+                'ui_extracting_text_on_this_device_f282da',
+                'Extracting text on this device...',
+              ),
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 4),
             Text(
-              'Processing image with on-device Latin model.',
+              trOr(
+                'ui_processing_image_with_on_device_latin_cebda7',
+                'Processing image with on-device Latin model.',
+              ),
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
             AppButton.secondary(
-              label: 'Cancel extraction',
+              label: trOr('ui_cancel_extraction_89ecef', 'Cancel extraction'),
               icon: Icons.cancel_outlined,
               onPressed: () => controller.cancelExtraction(),
             ),
@@ -399,7 +438,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
               children: [
                 Expanded(
                   child: AppButton.secondary(
-                    label: 'Enter text manually',
+                    label: trOr(
+                      'ui_enter_text_manually_ea9d3b',
+                      'Enter text manually',
+                    ),
                     icon: Icons.edit_note_outlined,
                     onPressed: () => controller.navigateToMessageInput(),
                   ),
@@ -416,7 +458,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Extracted text', style: theme.textTheme.titleMedium),
+          Text(
+            trOr('ui_extracted_text_5ea632', 'Extracted text'),
+            style: theme.textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           AppCard(
             child: Column(
@@ -433,7 +478,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Extracted on this device. This text has not been reviewed or analyzed.',
+                        trOr(
+                          'ui_extracted_on_this_device_this_text_10fbb7',
+                          'Extracted on this device. This text has not been reviewed or analyzed.',
+                        ),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.primary,
                           fontWeight: FontWeight.w600,
@@ -464,7 +512,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
           ),
           const SizedBox(height: AppSpacing.pagePaddingSmall),
           AppButton.primary(
-            label: 'Review and correct text',
+            label: trOr(
+              'ui_review_and_correct_text_034a13',
+              'Review and correct text',
+            ),
             icon: Icons.rate_review_outlined,
             onPressed: () => controller.navigateToReview(),
           ),
@@ -481,7 +532,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Reviewed text confirmed on device.',
+                      trOr(
+                        'ui_reviewed_text_confirmed_on_device_31ca4c',
+                        'Reviewed text confirmed on device.',
+                      ),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -493,7 +547,7 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
           ],
           const SizedBox(height: AppSpacing.pagePaddingSmall),
           AppButton.secondary(
-            label: 'Extract text again',
+            label: trOr('ui_extract_text_again_1f2dcd', 'Extract text again'),
             icon: Icons.document_scanner_outlined,
             onPressed: controller.isNativeSettling.value
                 ? null
@@ -504,7 +558,7 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
     }
 
     return AppButton.primary(
-      label: 'Extract text',
+      label: trOr('ui_extract_text_fa5e79', 'Extract text'),
       icon: Icons.document_scanner_outlined,
       isLoading: controller.isProcessing.value,
       onPressed:
@@ -552,7 +606,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Unable to display image preview.',
+                            trOr(
+                              'ui_unable_to_display_image_preview_362e41',
+                              'Unable to display image preview.',
+                            ),
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.error,
                             ),
@@ -583,13 +640,19 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Image details', style: theme.textTheme.titleMedium),
+          Text(
+            trOr('ui_image_details_c131a3', 'Image details'),
+            style: theme.textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             runSpacing: 4,
             children: [
-              Text('Format', style: theme.textTheme.bodySmall),
+              Text(
+                trOr('ui_format_041a5d', 'Format'),
+                style: theme.textTheme.bodySmall,
+              ),
               Text(
                 formatLabel,
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -603,7 +666,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
             alignment: WrapAlignment.spaceBetween,
             runSpacing: 4,
             children: [
-              Text('Dimensions', style: theme.textTheme.bodySmall),
+              Text(
+                trOr('ui_dimensions_9f4ca9', 'Dimensions'),
+                style: theme.textTheme.bodySmall,
+              ),
               Text(
                 '${image.width} × ${image.height} px',
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -617,7 +683,10 @@ class InputScreenshotScreen extends GetView<InputScreenshotController> {
             alignment: WrapAlignment.spaceBetween,
             runSpacing: 4,
             children: [
-              Text('File size', style: theme.textTheme.bodySmall),
+              Text(
+                trOr('ui_file_size_45d0df', 'File size'),
+                style: theme.textTheme.bodySmall,
+              ),
               Text(
                 formattedSize,
                 style: theme.textTheme.bodyMedium?.copyWith(

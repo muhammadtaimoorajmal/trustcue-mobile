@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/app/routes/app_routes.dart';
@@ -16,7 +17,9 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Reset password')),
+      appBar: AppBar(
+        title: Text(trOr('ui_reset_password_5c4bc9', 'Reset password')),
+      ),
       body: AppPageBody(
         child: SingleChildScrollView(
           child: Obx(() {
@@ -43,7 +46,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
         ),
         const SizedBox(height: 16),
         Text(
-          'Check your inbox',
+          trOr('ui_check_your_inbox_48faa6', 'Check your inbox'),
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall,
         ),
@@ -53,20 +56,26 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Reset link requested',
+                trOr('ui_reset_link_requested_38495b', 'Reset link requested'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'If an account is associated with this email, password reset instructions '
-                'have been sent. Tap the link in your email to choose a new password.',
+                trOr(
+                  'ui_if_an_account_is_associated_with_18eb1e',
+                  'If an account is associated with this email, password reset instructions '
+                      'have been sent. Tap the link in your email to choose a new password.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: 12),
               Text(
-                'For security, we do not indicate whether an email address is registered.',
+                trOr(
+                  'ui_for_security_we_do_not_indicate_b6a7dd',
+                  'For security, we do not indicate whether an email address is registered.',
+                ),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -76,7 +85,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
         ),
         const SizedBox(height: AppSpacing.pagePaddingLarge),
         AppButton.primary(
-          label: 'Return to sign in',
+          label: trOr('ui_return_to_sign_in_58ee3a', 'Return to sign in'),
           onPressed: () => Get.offNamed(AppRoutes.authLogin),
         ),
       ],
@@ -87,10 +96,16 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Forgot your password?', style: theme.textTheme.headlineSmall),
+        Text(
+          trOr('ui_forgot_your_password_a2f060', 'Forgot your password?'),
+          style: theme.textTheme.headlineSmall,
+        ),
         const SizedBox(height: 8),
         Text(
-          'Enter your email address and we will send you instructions to reset your password.',
+          trOr(
+            'ui_enter_your_email_address_and_we_2b7796',
+            'Enter your email address and we will send you instructions to reset your password.',
+          ),
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.pagePaddingLarge),
@@ -118,7 +133,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
           );
         }),
         AppTextField(
-          label: 'Email address',
+          label: trOr('ui_email_address_c94d31', 'Email address'),
           hint: 'name@example.com',
           controller: controller.emailController,
           keyboardType: TextInputType.emailAddress,
@@ -129,7 +144,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
         const SizedBox(height: AppSpacing.pagePaddingLarge),
         Obx(
           () => AppButton.primary(
-            label: 'Send reset link',
+            label: trOr('ui_send_reset_link_b8ec55', 'Send reset link'),
             isLoading: controller.isSubmitting.value,
             onPressed: controller.isSubmitting.value
                 ? null
@@ -140,7 +155,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
         Center(
           child: TextButton(
             onPressed: () => Get.back(),
-            child: const Text('Back to sign in'),
+            child: Text(trOr('ui_back_to_sign_in_4da821', 'Back to sign in')),
           ),
         ),
       ],

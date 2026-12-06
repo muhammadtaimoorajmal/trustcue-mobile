@@ -1,3 +1,5 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -128,7 +130,7 @@ class IncomingShareCoordinator extends GetxController {
     onShareRejected?.call(message);
     if (Get.context != null && Get.overlayContext != null) {
       Get.rawSnackbar(
-        title: 'Share not processed',
+        title: trOr('ui_share_not_processed_79a915', 'Share not processed'),
         message: message,
         duration: const Duration(seconds: 4),
         snackPosition: SnackPosition.BOTTOM,

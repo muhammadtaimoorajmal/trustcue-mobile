@@ -1,3 +1,5 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -162,7 +164,10 @@ class ExportController extends GetxController {
         file: exportedFile,
         mimeType: format.mimeType,
         subject: 'TrustCue Scam Analysis Report (${currentData.reportId})',
-        text: 'TrustCue Scam Indicator Analysis Report',
+        text: trOr(
+          'ui_trustcue_scam_indicator_analysis_report_0bc93e',
+          'TrustCue Scam Indicator Analysis Report',
+        ),
         sharePositionOrigin: sharePositionOrigin,
       );
 

@@ -1,3 +1,5 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -128,7 +130,10 @@ class _IncomingShareDialogState extends State<IncomingShareDialog> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Both an image and text were received with this share. Choose which item you want to examine in TrustCue:',
+              trOr(
+                'ui_both_an_image_and_text_were_fe2383',
+                'Both an image and text were received with this share. Choose which item you want to examine in TrustCue:',
+              ),
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: AppSpacing.pagePaddingSmall),
@@ -166,7 +171,10 @@ class _IncomingShareDialogState extends State<IncomingShareDialog> {
         if (isUrl) ...[
           const SizedBox(height: 4),
           Text(
-            'This content is formatted as a single web address.',
+            trOr(
+              'ui_this_content_is_formatted_as_a_7eff6d',
+              'This content is formatted as a single web address.',
+            ),
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.primary,
               fontWeight: FontWeight.w500,
@@ -196,16 +204,29 @@ class _IncomingShareDialogState extends State<IncomingShareDialog> {
                 : Image.file(
                     file,
                     fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) => const Center(
-                      child: Text('Unable to preview shared image.'),
+                    errorBuilder: (_, _, _) => Center(
+                      child: Text(
+                        trOr(
+                          'ui_unable_to_preview_shared_image_76467d',
+                          'Unable to preview shared image.',
+                        ),
+                      ),
                     ),
                   ),
           )
         else
-          const Text('Shared image file not found.'),
+          Text(
+            trOr(
+              'ui_shared_image_file_not_found_3f0762',
+              'Shared image file not found.',
+            ),
+          ),
         const SizedBox(height: 6),
         Text(
-          'A temporary copy was created in TrustCue\'s app storage. Your original gallery photo was not modified.',
+          trOr(
+            'ui_a_temporary_copy_was_created_in_f258fc',
+            'A temporary copy was created in TrustCue\'s app storage. Your original gallery photo was not modified.',
+          ),
           style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
         ),
       ],
@@ -215,7 +236,7 @@ class _IncomingShareDialogState extends State<IncomingShareDialog> {
   Widget _buildActions(ThemeData theme, IncomingSharePayload payload) {
     if (payload.isUnsupported) {
       return AppButton.primary(
-        label: 'Dismiss',
+        label: trOr('ui_dismiss_70afe9', 'Dismiss'),
         isLoading: _isProcessing,
         onPressed: _handleDismiss,
       );
@@ -227,21 +248,21 @@ class _IncomingShareDialogState extends State<IncomingShareDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppButton.primary(
-            label: 'Use as message',
+            label: trOr('ui_use_as_message_cf25c1', 'Use as message'),
             isLoading: _isProcessing,
             onPressed: () => _handleUseAsMessage(payload.text ?? ''),
           ),
           if (isUrl) ...[
             const SizedBox(height: AppSpacing.pagePaddingSmall),
             AppButton.secondary(
-              label: 'Inspect as link',
+              label: trOr('ui_inspect_as_link_ffdd44', 'Inspect as link'),
               isLoading: _isProcessing,
               onPressed: () => _handleUseAsLink(payload.text ?? ''),
             ),
           ],
           const SizedBox(height: AppSpacing.pagePaddingSmall),
           AppButton.secondary(
-            label: 'Dismiss',
+            label: trOr('ui_dismiss_70afe9', 'Dismiss'),
             isLoading: _isProcessing,
             onPressed: _handleDismiss,
           ),
@@ -254,20 +275,20 @@ class _IncomingShareDialogState extends State<IncomingShareDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppButton.primary(
-            label: 'Use as screenshot',
+            label: trOr('ui_use_as_screenshot_366e16', 'Use as screenshot'),
             isLoading: _isProcessing,
             onPressed: () =>
                 _handleUseAsScreenshot(payload.stagedImagePath ?? ''),
           ),
           const SizedBox(height: AppSpacing.pagePaddingSmall),
           AppButton.secondary(
-            label: 'Use as QR image',
+            label: trOr('ui_use_as_qr_image_3f193a', 'Use as QR image'),
             isLoading: _isProcessing,
             onPressed: () => _handleUseAsQrImage(payload.stagedImagePath ?? ''),
           ),
           const SizedBox(height: AppSpacing.pagePaddingSmall),
           AppButton.secondary(
-            label: 'Dismiss',
+            label: trOr('ui_dismiss_70afe9', 'Dismiss'),
             isLoading: _isProcessing,
             onPressed: _handleDismiss,
           ),
@@ -281,41 +302,47 @@ class _IncomingShareDialogState extends State<IncomingShareDialog> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Choose an option:',
+          trOr('ui_choose_an_option_d8ce8f', 'Choose an option:'),
           style: theme.textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 8),
         AppButton.primary(
-          label: 'Use image as screenshot',
+          label: trOr(
+            'ui_use_image_as_screenshot_eeb6b6',
+            'Use image as screenshot',
+          ),
           isLoading: _isProcessing,
           onPressed: () =>
               _handleUseAsScreenshot(payload.stagedImagePath ?? ''),
         ),
         const SizedBox(height: 8),
         AppButton.secondary(
-          label: 'Use image as QR',
+          label: trOr('ui_use_image_as_qr_3da378', 'Use image as QR'),
           isLoading: _isProcessing,
           onPressed: () => _handleUseAsQrImage(payload.stagedImagePath ?? ''),
         ),
         const SizedBox(height: 8),
         AppButton.secondary(
-          label: 'Use text as message',
+          label: trOr('ui_use_text_as_message_f8f2ad', 'Use text as message'),
           isLoading: _isProcessing,
           onPressed: () => _handleUseAsMessage(payload.text ?? ''),
         ),
         if (isUrl) ...[
           const SizedBox(height: 8),
           AppButton.secondary(
-            label: 'Inspect text as link',
+            label: trOr(
+              'ui_inspect_text_as_link_802159',
+              'Inspect text as link',
+            ),
             isLoading: _isProcessing,
             onPressed: () => _handleUseAsLink(payload.text ?? ''),
           ),
         ],
         const SizedBox(height: 8),
         AppButton.secondary(
-          label: 'Dismiss',
+          label: trOr('ui_dismiss_70afe9', 'Dismiss'),
           isLoading: _isProcessing,
           onPressed: _handleDismiss,
         ),
@@ -462,18 +489,27 @@ class _IncomingShareDialogState extends State<IncomingShareDialog> {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        title: const Text('Replace existing draft?'),
+        title: Text(
+          trOr('ui_replace_existing_draft_583277', 'Replace existing draft?'),
+        ),
         content: Text(
           'TrustCue already has a ${conflict.existingDescription}. Would you like to keep your existing draft or replace it with the shared content?',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Keep current draft'),
+            child: Text(
+              trOr('ui_keep_current_draft_81fd30', 'Keep current draft'),
+            ),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Replace with shared content'),
+            child: Text(
+              trOr(
+                'ui_replace_with_shared_content_4bfc10',
+                'Replace with shared content',
+              ),
+            ),
           ),
         ],
       ),

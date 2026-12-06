@@ -78,7 +78,10 @@ class AccountScreen extends GetView<AuthController> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Cloud Service Not Configured',
+                      trOr(
+                        'ui_cloud_service_not_configured_021bad',
+                        'Cloud Service Not Configured',
+                      ),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -88,9 +91,12 @@ class AccountScreen extends GetView<AuthController> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Cloud authentication is not configured in this build. '
-                'All local scam analysis, text extraction, link inspection, and '
-                'evidence review features remain 100% operational on this device.',
+                trOr(
+                  'ui_cloud_authentication_is_not_configured_i_3a0f3c',
+                  'Cloud authentication is not configured in this build. '
+                      'All local scam analysis, text extraction, link inspection, and '
+                      'evidence review features remain 100% operational on this device.',
+                ),
                 style: theme.textTheme.bodyMedium,
               ),
             ],
@@ -98,7 +104,7 @@ class AccountScreen extends GetView<AuthController> {
         ),
         const SizedBox(height: AppSpacing.pagePaddingLarge),
         AppButton.secondary(
-          label: 'Return to Home',
+          label: trOr('ui_return_to_home_7d7083', 'Return to Home'),
           onPressed: () => Get.offAllNamed(AppRoutes.home),
         ),
       ],
@@ -451,7 +457,10 @@ class AccountScreen extends GetView<AuthController> {
                     Obx(() {
                       final isSyncing = controller.isSyncing.value;
                       return Semantics(
-                        label: 'Cloud Report Backup',
+                        label: trOr(
+                          'ui_cloud_report_backup_86fabe',
+                          'Cloud Report Backup',
+                        ),
                         child: Switch.adaptive(
                           value: syncEnabled,
                           onChanged: isSyncing
@@ -503,7 +512,10 @@ class AccountScreen extends GetView<AuthController> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Strict Privacy Protection: Raw message text, images, and evidence quotes are NEVER uploaded. Only metadata summaries (timestamps, category, indicator count) are synced.',
+                          trOr(
+                            'ui_strict_privacy_protection_raw_message_te_c8c00e',
+                            'Strict Privacy Protection: Raw message text, images, and evidence quotes are NEVER uploaded. Only metadata summaries (timestamps, category, indicator count) are synced.',
+                          ),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurface,
                             height: 1.3,
@@ -591,7 +603,12 @@ class AccountScreen extends GetView<AuthController> {
                                 ),
                               )
                             : const Icon(Icons.cloud_off, size: 16),
-                        label: const Text('Delete Cloud Backups'),
+                        label: Text(
+                          trOr(
+                            'ui_delete_cloud_backups_e7f0e3',
+                            'Delete Cloud Backups',
+                          ),
+                        ),
                       );
                     }),
                   ),
@@ -616,7 +633,10 @@ class AccountScreen extends GetView<AuthController> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Privacy & Data Controls',
+                        trOr(
+                          'ui_privacy_data_controls_df9d14',
+                          'Privacy & Data Controls',
+                        ),
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -626,12 +646,18 @@ class AccountScreen extends GetView<AuthController> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Manage local report retention periods, purge cloud backups, clear cached images, and review data boundaries.',
+                  trOr(
+                    'ui_manage_local_report_retention_periods_pu_ef4833',
+                    'Manage local report retention periods, purge cloud backups, clear cached images, and review data boundaries.',
+                  ),
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 16),
                 AppButton.secondary(
-                  label: 'Open Privacy Center',
+                  label: trOr(
+                    'ui_open_privacy_center_0b1cc9',
+                    'Open Privacy Center',
+                  ),
                   icon: Icons.privacy_tip_outlined,
                   onPressed: () => Get.toNamed(AppRoutes.privacy),
                 ),
@@ -646,15 +672,18 @@ class AccountScreen extends GetView<AuthController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Session Security',
+                  trOr('ui_session_security_95f6ab', 'Session Security'),
                   style: theme.textTheme.labelLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Session credentials are encrypted in local secure storage. '
-                  'Local analysis drafts and preferences remain isolated on this device.',
+                  trOr(
+                    'ui_session_credentials_are_encrypted_in_loc_63d1db',
+                    'Session credentials are encrypted in local secure storage. '
+                        'Local analysis drafts and preferences remain isolated on this device.',
+                  ),
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -674,7 +703,10 @@ class AccountScreen extends GetView<AuthController> {
                   runSpacing: 4,
                   children: [
                     Text(
-                      'Password & Security',
+                      trOr(
+                        'ui_password_security_c33356',
+                        'Password & Security',
+                      ),
                       style: theme.textTheme.labelLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -682,13 +714,16 @@ class AccountScreen extends GetView<AuthController> {
                     TextButton.icon(
                       onPressed: () => _showChangePasswordDialog(context),
                       icon: const Icon(Icons.lock_reset, size: 16),
-                      label: const Text('Change'),
+                      label: Text(trOr('ui_change_64fbd9', 'Change')),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Update your account password with fresh authentication verification.',
+                  trOr(
+                    'ui_update_your_account_password_with_fresh_82bf16',
+                    'Update your account password with fresh authentication verification.',
+                  ),
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 12),
@@ -718,8 +753,11 @@ class AccountScreen extends GetView<AuthController> {
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text(
-                              'Failed to send password reset email. Please try again.',
+                            content: Text(
+                              trOr(
+                                'ui_failed_to_send_password_reset_email_2c7785',
+                                'Failed to send password reset email. Please try again.',
+                              ),
                             ),
                             backgroundColor: theme.colorScheme.error,
                             behavior: SnackBarBehavior.floating,
@@ -734,7 +772,12 @@ class AccountScreen extends GetView<AuthController> {
                     }
                   },
                   icon: const Icon(Icons.mark_email_read_outlined, size: 16),
-                  label: const Text('Send Password Reset Email'),
+                  label: Text(
+                    trOr(
+                      'ui_send_password_reset_email_5ad992',
+                      'Send Password Reset Email',
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -793,7 +836,7 @@ class AccountScreen extends GetView<AuthController> {
           )
         : _buildFallbackAvatar(theme, profile, user, size);
     return Semantics(
-      label: 'Profile avatar',
+      label: trOr('ui_profile_avatar_167153', 'Profile avatar'),
       image: true,
       excludeSemantics: true,
       child: avatar,
@@ -868,7 +911,7 @@ class AccountScreen extends GetView<AuthController> {
 
     Get.dialog<void>(
       AlertDialog(
-        title: const Text('Edit Display Name'),
+        title: Text(trOr('ui_edit_display_name_525cba', 'Edit Display Name')),
         content: Form(
           key: formKey,
           child: Column(
@@ -878,9 +921,12 @@ class AccountScreen extends GetView<AuthController> {
                 controller: textController,
                 maxLength: 64,
                 autofocus: true,
-                decoration: const InputDecoration(
-                  labelText: 'Display Name',
-                  hintText: 'Enter a name (max 64 characters)',
+                decoration: InputDecoration(
+                  labelText: trOr('ui_display_name_8d6b34', 'Display Name'),
+                  hintText: trOr(
+                    'ui_enter_a_name_max_64_characters_f70d91',
+                    'Enter a name (max 64 characters)',
+                  ),
                   counterText: '',
                 ),
                 validator: (val) {
@@ -894,7 +940,10 @@ class AccountScreen extends GetView<AuthController> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
+          ),
           FilledButton(
             onPressed: () async {
               if (formKey.currentState?.validate() ?? false) {
@@ -913,7 +962,7 @@ class AccountScreen extends GetView<AuthController> {
                 }
               }
             },
-            child: const Text('Save'),
+            child: Text(trOr('ui_save_efc007', 'Save')),
           ),
         ],
       ),
@@ -932,7 +981,7 @@ class AccountScreen extends GetView<AuthController> {
 
     Get.dialog<void>(
       AlertDialog(
-        title: const Text('Change Password'),
+        title: Text(trOr('ui_change_password_49289d', 'Change Password')),
         content: Form(
           key: formKey,
           child: SingleChildScrollView(
@@ -959,8 +1008,14 @@ class AccountScreen extends GetView<AuthController> {
                     controller: currentPasswordController,
                     obscureText: !isCurrentVisible.value,
                     decoration: InputDecoration(
-                      labelText: 'Current Password',
-                      hintText: 'Enter current password',
+                      labelText: trOr(
+                        'ui_current_password_4d5967',
+                        'Current Password',
+                      ),
+                      hintText: trOr(
+                        'ui_enter_current_password_149b39',
+                        'Enter current password',
+                      ),
                       suffixIcon: IconButton(
                         icon: Icon(
                           isCurrentVisible.value
@@ -985,8 +1040,11 @@ class AccountScreen extends GetView<AuthController> {
                     controller: newPasswordController,
                     obscureText: !isNewVisible.value,
                     decoration: InputDecoration(
-                      labelText: 'New Password',
-                      hintText: 'Minimum 6 characters',
+                      labelText: trOr('ui_new_password_4894cb', 'New Password'),
+                      hintText: trOr(
+                        'ui_minimum_6_characters_925c18',
+                        'Minimum 6 characters',
+                      ),
                       suffixIcon: IconButton(
                         icon: Icon(
                           isNewVisible.value
@@ -1009,9 +1067,15 @@ class AccountScreen extends GetView<AuthController> {
                 TextFormField(
                   controller: confirmPasswordController,
                   obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Confirm New Password',
-                    hintText: 'Re-enter new password',
+                  decoration: InputDecoration(
+                    labelText: trOr(
+                      'ui_confirm_new_password_68dcd7',
+                      'Confirm New Password',
+                    ),
+                    hintText: trOr(
+                      'ui_re_enter_new_password_8b8d6a',
+                      'Re-enter new password',
+                    ),
                   ),
                   validator: (val) {
                     if (val != newPasswordController.text) {
@@ -1025,7 +1089,10 @@ class AccountScreen extends GetView<AuthController> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
+          ),
           Obx(
             () => FilledButton(
               onPressed: isSubmitting.value
@@ -1067,8 +1134,14 @@ class AccountScreen extends GetView<AuthController> {
                           success: (_) {
                             Get.back();
                             Get.rawSnackbar(
-                              title: 'Password Updated',
-                              message: 'Your account password has been changed successfully.',
+                              title: trOr(
+                                'ui_password_updated_abd28e',
+                                'Password Updated',
+                              ),
+                              message: trOr(
+                                'ui_your_account_password_has_been_changed_1c32dc',
+                                'Your account password has been changed successfully.',
+                              ),
                               duration: const Duration(seconds: 4),
                               snackPosition: SnackPosition.BOTTOM,
                             );
@@ -1085,7 +1158,7 @@ class AccountScreen extends GetView<AuthController> {
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Update'),
+                  : Text(trOr('ui_update_fb91e2', 'Update')),
             ),
           ),
         ],
@@ -1104,7 +1177,9 @@ class AccountScreen extends GetView<AuthController> {
           children: [
             Icon(Icons.warning_amber_rounded, color: theme.colorScheme.error),
             const SizedBox(width: 8),
-            const Expanded(child: Text('Delete Account')),
+            Expanded(
+              child: Text(trOr('ui_delete_account_ee1b9a', 'Delete Account')),
+            ),
           ],
         ),
         content: SingleChildScrollView(
@@ -1113,7 +1188,10 @@ class AccountScreen extends GetView<AuthController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'This action is irreversible. Please review what happens to your data:',
+                trOr(
+                  'ui_this_action_is_irreversible_please_revie_188edd',
+                  'This action is irreversible. Please review what happens to your data:',
+                ),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -1122,26 +1200,35 @@ class AccountScreen extends GetView<AuthController> {
               _buildDisclosureItem(
                 theme,
                 icon: Icons.cloud_outlined,
-                title: 'Hosted Cloud Data',
+                title: trOr('ui_hosted_cloud_data_e4d2ae', 'Hosted Cloud Data'),
                 description: 'Your server profile, daily AI quota allocation, and encrypted sync data will be permanently wiped from the database.',
               ),
               const SizedBox(height: 8),
               _buildDisclosureItem(
                 theme,
                 icon: Icons.phone_android_outlined,
-                title: 'This Device Storage',
+                title: trOr(
+                  'ui_this_device_storage_74bd8c',
+                  'This Device Storage',
+                ),
                 description: 'All saved analysis reports and history linked to this account on this device will be permanently purged. (Local guest reports remain safe).',
               ),
               const SizedBox(height: 8),
               _buildDisclosureItem(
                 theme,
                 icon: Icons.hub_outlined,
-                title: 'Third-Party AI Diagnostics',
+                title: trOr(
+                  'ui_third_party_ai_diagnostics_43bad5',
+                  'Third-Party AI Diagnostics',
+                ),
                 description: 'AI inference queries previously sent to Groq Cloud may have transient diagnostic logs retained up to 30 days per Groq policy, which cannot be erased immediately by TrustCue.',
               ),
               const SizedBox(height: 16),
               Text(
-                'Enter your password to authorize permanent deletion:',
+                trOr(
+                  'ui_enter_your_password_to_authorize_permane_90a66b',
+                  'Enter your password to authorize permanent deletion:',
+                ),
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -1150,8 +1237,11 @@ class AccountScreen extends GetView<AuthController> {
               TextField(
                 controller: passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(
-                  labelText: 'Current Password',
+                decoration: InputDecoration(
+                  labelText: trOr(
+                    'ui_current_password_4d5967',
+                    'Current Password',
+                  ),
                   border: OutlineInputBorder(),
                   isDense: true,
                 ),
@@ -1174,7 +1264,10 @@ class AccountScreen extends GetView<AuthController> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
+          ),
           Obx(() {
             final isDeleting = controller.isDeletingAccount.value;
             return FilledButton(
@@ -1213,7 +1306,12 @@ class AccountScreen extends GetView<AuthController> {
                         color: Colors.white,
                       ),
                     )
-                  : const Text('Delete Permanently'),
+                  : Text(
+                      trOr(
+                        'ui_delete_permanently_a9ec7c',
+                        'Delete Permanently',
+                      ),
+                    ),
             );
           }),
         ],
@@ -1259,19 +1357,27 @@ class AccountScreen extends GetView<AuthController> {
   void _confirmSignOut(ThemeData theme) {
     Get.dialog<void>(
       AlertDialog(
-        title: const Text('Sign out of TrustCue?'),
-        content: const Text(
-          'Your active session will be cleared on this device. '
-          'Your local analysis history, drafts, and preferences will be preserved.',
+        title: Text(
+          trOr('ui_sign_out_of_trustcue_d9e37d', 'Sign out of TrustCue?'),
+        ),
+        content: Text(
+          trOr(
+            'ui_your_active_session_will_be_cleared_061f9b',
+            'Your active session will be cleared on this device. '
+                'Your local analysis history, drafts, and preferences will be preserved.',
+          ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
+          ),
           FilledButton(
             onPressed: () async {
               Get.back();
               await controller.signOut();
             },
-            child: const Text('Sign out'),
+            child: Text(trOr('ui_sign_out_dc1649', 'Sign out')),
           ),
         ],
       ),
@@ -1300,14 +1406,22 @@ class AccountScreen extends GetView<AuthController> {
     final theme = Theme.of(context);
     Get.dialog<void>(
       AlertDialog(
-        title: const Text('Turn Off Cloud Backup?'),
-        content: const Text(
-          'Choose what you would like to do with previously synchronized cloud report summaries:\n\n'
-          '• Keep cloud copies: Existing summaries remain stored in your cloud account.\n'
-          '• Delete cloud copies: Cloud summaries are permanently wiped. Your local reports on this device are untouched.',
+        title: Text(
+          trOr('ui_turn_off_cloud_backup_f27fef', 'Turn Off Cloud Backup?'),
+        ),
+        content: Text(
+          trOr(
+            'ui_choose_what_you_would_like_to_a38232',
+            'Choose what you would like to do with previously synchronized cloud report summaries:\n\n'
+                '• Keep cloud copies: Existing summaries remain stored in your cloud account.\n'
+                '• Delete cloud copies: Cloud summaries are permanently wiped. Your local reports on this device are untouched.',
+          ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
+          ),
           OutlinedButton(
             onPressed: () async {
               Get.back();
@@ -1324,7 +1438,9 @@ class AccountScreen extends GetView<AuthController> {
                 );
               }
             },
-            child: const Text('Keep Cloud Copies'),
+            child: Text(
+              trOr('ui_keep_cloud_copies_c0598e', 'Keep Cloud Copies'),
+            ),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -1351,7 +1467,9 @@ class AccountScreen extends GetView<AuthController> {
                 );
               }
             },
-            child: const Text('Delete Cloud Copies'),
+            child: Text(
+              trOr('ui_delete_cloud_copies_a87fab', 'Delete Cloud Copies'),
+            ),
           ),
         ],
       ),
@@ -1362,13 +1480,21 @@ class AccountScreen extends GetView<AuthController> {
     final theme = Theme.of(context);
     Get.dialog<void>(
       AlertDialog(
-        title: const Text('Delete Cloud Backups?'),
-        content: const Text(
-          'This will permanently erase all synchronized report summaries from TrustCue cloud servers.\n\n'
-          'All reports saved locally on this device will be 100% preserved.',
+        title: Text(
+          trOr('ui_delete_cloud_backups_5cea02', 'Delete Cloud Backups?'),
+        ),
+        content: Text(
+          trOr(
+            'ui_this_will_permanently_erase_all_synchron_8bcf62',
+            'This will permanently erase all synchronized report summaries from TrustCue cloud servers.\n\n'
+                'All reports saved locally on this device will be 100% preserved.',
+          ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(trOr('ui_cancel_77dfd2', 'Cancel')),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: theme.colorScheme.error,
@@ -1391,7 +1517,9 @@ class AccountScreen extends GetView<AuthController> {
                 );
               }
             },
-            child: const Text('Delete Cloud Copies'),
+            child: Text(
+              trOr('ui_delete_cloud_copies_a87fab', 'Delete Cloud Copies'),
+            ),
           ),
         ],
       ),

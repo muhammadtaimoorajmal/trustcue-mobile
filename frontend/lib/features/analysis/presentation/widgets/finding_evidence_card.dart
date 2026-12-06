@@ -1,3 +1,4 @@
+import 'package:trustcue_mobile/features/localization/presentation/translations/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustcue_mobile/core/widgets/app_button.dart';
@@ -108,7 +109,10 @@ class _FindingEvidenceCardState extends State<FindingEvidenceCard> {
           // 3. Exact Supporting Excerpts
           if (finding.evidence.isNotEmpty) ...[
             Text(
-              'Exact supporting excerpt(s):',
+              trOr(
+                'ui_exact_supporting_excerpt_s_4cfe3a',
+                'Exact supporting excerpt(s):',
+              ),
               style: theme.textTheme.labelSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -172,7 +176,10 @@ class _FindingEvidenceCardState extends State<FindingEvidenceCard> {
                 },
               ),
               AppButton.secondary(
-                label: 'View in analyzed text',
+                label: trOr(
+                  'ui_view_in_analyzed_text_95d7c1',
+                  'View in analyzed text',
+                ),
                 icon: Icons.find_in_page_outlined,
                 onPressed: widget.onViewInAnalyzedText,
               ),
