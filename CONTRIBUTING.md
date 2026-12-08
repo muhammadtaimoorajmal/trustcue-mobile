@@ -1,15 +1,12 @@
 # Contributing to TrustCue
 
-Thanks for helping make scam awareness more accessible. Contributions of code, documentation, translations, and usability findings are all welcome.
+Thanks for helping make scam awareness more accessible. Contributions of mobile code, database migrations/tests, documentation, translations, and usability findings are all welcome.
 
-## Branches
+For the standalone FastAPI backend service, please open pull requests in [`muhammadtaimoorajmal/trustcue-backend`](https://github.com/muhammadtaimoorajmal/trustcue-backend).
 
-| Branch | Work on it when you change |
-| :--- | :--- |
-| `frontend` | The Flutter app in `frontend/`, or project docs in `docs/` |
-| `backend` | The FastAPI service in `backend/` or its Render deployment files |
-| `database` | Migrations, RLS policies, or SQL tests in `database/` |
-| `main` | Integrated releases only; changes arrive by merging the branches above |
+## Repository layout
+
+This repository uses a single `main` branch containing the Flutter Android application (`frontend/`), PostgreSQL migrations, RLS policies, SQL regression suites & MariaDB mirror (`database/`), and project documentation (`docs/`).
 
 ## Before you open a pull request
 
@@ -21,12 +18,7 @@ dart format --output=none --set-exit-if-changed lib test integration_test
 flutter analyze --no-pub
 flutter test --no-pub
 
-# backend/ (from the repository root)
-ruff check backend/src backend/tests
-python -m openapi_spec_validator backend/contracts/openapi.yaml
-pytest backend/tests
-
-# database/
+# database/ (from repository root)
 python -m unittest discover database/tests
 ```
 

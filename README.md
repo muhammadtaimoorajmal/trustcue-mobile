@@ -8,9 +8,9 @@
 
 <p align="center">
   <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/muhammadtaimoorajmal/trustcue-mobile?style=flat-square&label=release&color=0A2540"></a>
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/frontend-ci.yml"><img alt="App CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/frontend-ci.yml?branch=frontend&style=flat-square&label=app"></a>
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/backend-ci.yml"><img alt="Backend CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/backend-ci.yml?branch=backend&style=flat-square&label=backend"></a>
-  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml"><img alt="Database CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/database-ci.yml?branch=database&style=flat-square&label=database"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/frontend-ci.yml"><img alt="App CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/frontend-ci.yml?branch=main&style=flat-square&label=app"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-mobile/actions/workflows/database-ci.yml"><img alt="Database CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-mobile/database-ci.yml?branch=main&style=flat-square&label=database"></a>
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-backend/actions/workflows/backend-ci.yml"><img alt="Backend CI" src="https://img.shields.io/github/actions/workflow/status/muhammadtaimoorajmal/trustcue-backend/backend-ci.yml?branch=main&style=flat-square&label=backend"></a>
   <img alt="Android 7.0+" src="https://img.shields.io/badge/android-7.0%2B-3DDC84?style=flat-square">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
@@ -26,7 +26,8 @@
   <a href="#architecture">Architecture</a> ·
   <a href="#repository">Repository</a> ·
   <a href="#development">Development</a> ·
-  <a href="#documentation">Documentation</a>
+  <a href="#documentation">Documentation</a> ·
+  <a href="https://github.com/muhammadtaimoorajmal/trustcue-backend">Backend Repo</a>
 </p>
 
 ---
@@ -110,38 +111,35 @@ flowchart LR
         Engine --> Store[("SQLite<br/>history")]
     end
     subgraph Cloud["Optional cloud services"]
-        API["FastAPI<br/>Render"] --> DB[("PostgreSQL 17<br/>Supabase · RLS")]
+        API["FastAPI<br/>trustcue-backend (Render)"] --> DB[("PostgreSQL 17<br/>Supabase · RLS")]
         API --> LLM["LLM provider<br/>grounded output"]
     end
     UI -- "HTTPS, with consent" --> API
 ```
 
-| Component | Technology | Responsibility |
-| :--- | :--- | :--- |
-| Mobile app | Flutter, Dart, GetX, SQLite, ML Kit | Input, OCR, redaction, rule engine, evidence, history, export, localisation |
-| Backend API | FastAPI, Python 3.13, Docker on Render | Consent-gated AI analysis, daily quotas, profiles, sync, account deletion |
-| Database | Supabase PostgreSQL 17, Auth, Storage | Accounts and data isolated by row-level security; private avatar storage |
-| Local mirror | MariaDB with phpMyAdmin | Offline inspection copy of the schema with synthetic data |
+| Component | Repository | Technology | Responsibility |
+| :--- | :--- | :--- | :--- |
+| **Mobile app** | `trustcue-mobile` (`frontend/`) | Flutter, Dart, GetX, SQLite, ML Kit | Input, OCR, redaction, rule engine, evidence, history, export, localisation |
+| **Database** | `trustcue-mobile` (`database/`) | Supabase PostgreSQL 17, Auth, Storage | Accounts and data isolated by row-level security; private avatar storage |
+| **Local mirror** | `trustcue-mobile` (`database/`) | MariaDB with phpMyAdmin | Offline inspection copy of the schema with synthetic data |
+| **Backend API** | [`trustcue-backend`](https://github.com/muhammadtaimoorajmal/trustcue-backend) | FastAPI, Python 3.13, Docker on Render | Consent-gated AI analysis, daily quotas, profiles, sync, account deletion |
 
 ## Repository
 
-The app, the backend and the database each have their own branch and CI workflow. The `main` branch combines all three for each release.
-
-| Branch | Contents | Continuous integration |
-| :--- | :--- | :--- |
-| [`main`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/main) | Integrated release of all components | All workflows |
-| [`frontend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/frontend) | Flutter Android app and project documentation | Format, analyze, tests, APK build |
-| [`backend`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/backend) | FastAPI service, OpenAPI contract, Docker and Render configuration | Ruff, OpenAPI validation, Pytest, container image |
-| [`database`](https://github.com/muhammadtaimoorajmal/trustcue-mobile/tree/database) | PostgreSQL migrations, row-level security, SQL test suites, MariaDB mirror | Static checks, PostgreSQL RLS suites |
+This repository tracks the Android client, database schema/RLS suite, and project documentation on a single `main` branch. The backend API is maintained in its own dedicated repository: **[`muhammadtaimoorajmal/trustcue-backend`](https://github.com/muhammadtaimoorajmal/trustcue-backend)**.
 
 ```text
 trustcue-mobile/
 ├── frontend/     Flutter Android app (lib, test, integration_test, android)
-├── backend/      FastAPI service (src, tests, contracts, docs)
-├── database/     Migrations, policies, SQL suites, MariaDB mirror
+├── database/     PostgreSQL migrations, RLS policies, SQL suites, MariaDB mirror
 ├── docs/         Architecture, data contracts, design, privacy, release notes
-└── .github/      CI workflows, issue and pull request templates
+└── .github/      CI workflows (frontend-ci, database-ci), issue and PR templates
 ```
+
+| Repository | Branch | Scope | Continuous integration |
+| :--- | :--- | :--- | :--- |
+| **`trustcue-mobile`** | `main` | Flutter Android app, database migrations & RLS suites, docs | App CI (`frontend-ci.yml`), Database CI (`database-ci.yml`) |
+| [**`trustcue-backend`**](https://github.com/muhammadtaimoorajmal/trustcue-backend) | `main` | Standalone FastAPI service, OpenAPI contract, Docker & Render config | Backend CI (`backend-ci.yml`), container image (`backend-image.yml`) |
 
 ## Development
 
@@ -153,9 +151,9 @@ flutter test
 flutter run
 ```
 
-The app builds and runs without any backend. To enable the cloud features, see:
+The app builds and runs without any backend. To enable the optional cloud features or inspect the database, see:
 
-- [Backend setup](backend/docs/SETUP_GUIDE.md)
+- [Backend API repository & setup guide](https://github.com/muhammadtaimoorajmal/trustcue-backend/blob/main/backend/docs/SETUP_GUIDE.md)
 - [Database setup](database/docs/SETUP_AND_MIGRATION_GUIDE.md)
 - [Development guide](docs/DEVELOPMENT.md), which also covers signed release builds
 
@@ -164,8 +162,8 @@ The app builds and runs without any backend. To enable the cloud features, see:
 | Area | Status |
 | :--- | :--- |
 | Mobile app | 1,191 tests passing; `flutter analyze` reports no issues |
-| Backend | 193 tests passing; Ruff clean; OpenAPI 3.1 contract valid |
 | Database | 16 static checks; 10 PostgreSQL row-level-security suites |
+| Backend API ([`trustcue-backend`](https://github.com/muhammadtaimoorajmal/trustcue-backend)) | 193 tests passing; Ruff clean; OpenAPI 3.1 contract valid |
 | OCR accuracy | 98.96% of characters read correctly across 19 real screenshots |
 | Startup | 1,414 ms cold launch of the release build |
 

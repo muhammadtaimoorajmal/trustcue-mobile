@@ -3,3 +3,6 @@ contact_links:
   - name: Report a security vulnerability
     url: https://github.com/muhammadtaimoorajmal/trustcue-mobile/security/advisories/new
     about: Please report security problems privately.
+  - name: Report a Backend API issue
+    url: https://github.com/muhammadtaimoorajmal/trustcue-backend/issues/new/choose
+    about: Issues with the FastAPI backend service belong in trustcue-backend.

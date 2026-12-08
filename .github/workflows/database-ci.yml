@@ -3,14 +3,12 @@ name: Database CI
 on:
   push:
     branches:
-      - database
       - main
     paths:
       - 'database/**'
       - '.github/workflows/database-ci.yml'
   pull_request:
     branches:
-      - database
       - main
     paths:
       - 'database/**'
